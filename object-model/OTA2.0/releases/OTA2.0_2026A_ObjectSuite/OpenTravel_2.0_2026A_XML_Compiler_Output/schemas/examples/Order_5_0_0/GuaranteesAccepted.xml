@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?><order-0500:GuaranteesAccepted xmlns:order-0500="http://www.opentravel.org/OTM/order/v5" addressReqInd="true" bookingSourceAllowedInd="true" corpDiscountNbrAllowedInd="true" interbankNbrReqInd="true" nameReqInd="true" noCardHolderInfoReqInd="true" phoneReqInd="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.opentravel.org/OTM/order/v5 ../../Order_5_0_0.xsd">
+    <order-0500:Type>Air travel card</order-0500:Type>
+    <order-0500:PaymentCardCode>VI</order-0500:PaymentCardCode>
+</order-0500:GuaranteesAccepted>

@@ -1,0 +1,51 @@
+{
+  "checks": {
+    "XML parsing": {
+      "checked": 1558,
+      "failed": 0
+    },
+    "XSD compilation": {
+      "checked": 188,
+      "failed": 0
+    },
+    "JSON parsing": {
+      "checked": 1165,
+      "failed": 0
+    },
+    "JSON metaschema": {
+      "checked": 131,
+      "failed": 0
+    },
+    "API conformance": {
+      "checked": 18,
+      "failed": 0
+    },
+    "Local references": {
+      "checked": 28381,
+      "failed": 0
+    },
+    "Designated examples": {
+      "checked": 8,
+      "failed": 0
+    }
+  },
+  "errors": {},
+  "validators": {
+    "python": "3.11.12",
+    "libxml2": "2.14.6",
+    "jsonschema": "4.26.0",
+    "openapi-spec-validator": "0.7.2"
+  },
+  "integrity_score": 100,
+  "readiness_score": 25.0,
+  "release_gate": "HOLD",
+  "reviewed": {},
+  "unreviewed": {
+    "Migration and compatibility": "Needs documented assessment",
+    "Examples and conformance evidence": "Needs documented assessment",
+    "Reproducible build and release control": "Needs documented assessment",
+    "Adoption by a new customer": "Needs documented assessment",
+    "Business and technical change explanation": "Needs documented assessment",
+    "Annotation and code semantics": "Needs documented assessment"
+  }
+}

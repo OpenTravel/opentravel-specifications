@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?><prod-0600:Product xmlns:prod-0600="http://www.opentravel.org/OTM/product/v6" objID="product_1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.opentravel.org/OTM/product/v6 ../../Product_6_0_0.xsd">
+    <prod-0600:Identifier organization="Acme" system="sysABC3344" url="http://www.w3.org/2001/XMLSchema">guid12345</prod-0600:Identifier>
+    <prod-0600:ProductRef>product_1</prod-0600:ProductRef>
+    <prod-0600:AssociatedProductIdentifier objID="associatedProduct_1">
+        <prod-0600:Identifier organization="Acme" system="sysABC3344" url="http://www.OpenTravel.org/ns/OTA2/Common_v01_00">guid12345</prod-0600:Identifier>
+        <prod-0600:ProductRef>product_1</prod-0600:ProductRef>
+    </prod-0600:AssociatedProductIdentifier>
+</prod-0600:Product>

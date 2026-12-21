@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?><orghs-0500:DistributionSystem xmlns:orghs-0500="http://www.opentravel.org/OTM/organization/hospitality/v5" xmlns:ota2-0501="http://www.opentravel.org/OTM/Common/v5_1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.opentravel.org/OTM/organization/hospitality/v5 ../../OrganizationHospitality_5_0_0.xsd">
+    <ota2-0501:BasicHotelPropertyInfo brandCode="FS" chainCode="MC" cityCode="WAS" code="WASJW" name="JW Marriott Washington DC"/>
+    <orghs-0500:CompanyName code="AI" codeContext="Example String Value" department="Adventure department" description="Example String Value" division="Travel Division" listURI="Example String Value" quantity="1234" shortName="Adventure Inc">Travel Adventure Partners Incorporated</orghs-0500:CompanyName>
+</orghs-0500:DistributionSystem>

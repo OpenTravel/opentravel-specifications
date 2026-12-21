@@ -1,0 +1,110 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "title": "HospitalityFacility",
+  "x-otm-library": {
+    "LibraryName": "HospitalityFacility",
+    "LibraryVersion": "2.0.0",
+    "LibraryStatus": "FINAL",
+    "SourceFile": "/HospitalityFacility_2_0_0.otm",
+    "CompilerVersion": "5.0-SNAPSHOT",
+    "CompileDate": "2026-12-10T19:46:48.092+0100"
+  },
+  "description": "Creation of resources library for Hospitality.",
+  "definitions": {
+    "FacilityQueryFacilitySearch": {
+      "x-otm-entity": {
+        "EntityType": "BusinessObject",
+        "EntityName": "Facility"
+      },
+      "properties": {
+        "@type": {
+          "type": "string"
+        },
+        "BasePayload": {
+          "description": "Assigned Type: ota2-0500:BasePayload_Summary",
+          "$ref": "Common_5_Trim.schema.json#/definitions/BasePayload"
+        },
+        "FacilityQueryHotel": {
+          "description": "Assigned Type: orghs-0400:Facility_Query_Hotel",
+          "$ref": "OrganizationHospitality_4_Trim.schema.json#/definitions/FacilityQueryHotel"
+        },
+        "ExtensionPoint": {
+          "$ref": "built-ins/OTM_BuiltIns.schema.json#/definitions/ExtensionPoint"
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "discriminator": {
+        "propertyName": "@type"
+      }
+    },
+    "FacilityQueryFindHospitalityAvailability": {
+      "x-otm-entity": {
+        "EntityType": "BusinessObject",
+        "EntityName": "Facility"
+      },
+      "properties": {
+        "@type": {
+          "type": "string"
+        },
+        "BasePayload": {
+          "description": "Assigned Type: ota2-0500:BasePayload_Summary",
+          "$ref": "Common_5_Trim.schema.json#/definitions/BasePayload"
+        },
+        "FacilityQueryHotelAvail": {
+          "description": "Assigned Type: orghs-0400:Facility_Query_HotelAvail",
+          "$ref": "OrganizationHospitality_4_Trim.schema.json#/definitions/FacilityQueryHotelAvail"
+        },
+        "ExtensionPoint": {
+          "$ref": "built-ins/OTM_BuiltIns.schema.json#/definitions/ExtensionPoint"
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "discriminator": {
+        "propertyName": "@type"
+      }
+    },
+    "FacilityQueryRetrieveHospitalityAvailability": {
+      "x-otm-entity": {
+        "EntityType": "BusinessObject",
+        "EntityName": "Facility"
+      },
+      "properties": {
+        "@type": {
+          "type": "string"
+        },
+        "BasePayload": {
+          "description": "Assigned Type: ota2-0500:BasePayload_Summary",
+          "$ref": "Common_5_Trim.schema.json#/definitions/BasePayload"
+        },
+        "FacilityQueryHotelAvailRetrieve": {
+          "description": "Assigned Type: orghs-0400:Facility_Query_HotelAvailRetrieve",
+          "$ref": "OrganizationHospitality_4_Trim.schema.json#/definitions/FacilityQueryHotelAvailRetrieve"
+        },
+        "ExtensionPoint": {
+          "$ref": "built-ins/OTM_BuiltIns.schema.json#/definitions/ExtensionPoint"
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "discriminator": {
+        "propertyName": "@type"
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/definitions/FacilityQueryFacilitySearch"
+    },
+    {
+      "$ref": "#/definitions/FacilityQueryFindHospitalityAvailability"
+    },
+    {
+      "$ref": "#/definitions/FacilityQueryRetrieveHospitalityAvailability"
+    }
+  ]
+}

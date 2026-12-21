@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PetPolicy xmlns="http://www.opentravel.org/OTM/organization/hospitality/v6" xmlns:common="http://www.opentravel.org/OTM/Common/v6"><common:FeeSchedule minNumberOfDays="1" maxNumberOfDays="3" refundableInd="false"/><common:FeeSchedule minNumberOfDays="4" refundableInd="true"/></PetPolicy>

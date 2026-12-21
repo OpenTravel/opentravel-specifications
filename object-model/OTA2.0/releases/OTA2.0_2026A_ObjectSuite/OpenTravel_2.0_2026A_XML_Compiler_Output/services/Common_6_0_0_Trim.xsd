@@ -1,0 +1,3115 @@
+<?xml version="1.0" encoding="UTF-8"?><xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://www.opentravel.org/OTM/Common/v6" version="6.0.0" xmlns:order-0400="http://www.opentravel.org/OTM/order/v4" xmlns:org-0400="http://www.opentravel.org/OTM/organization/v4" xmlns:org-0500="http://www.opentravel.org/OTM/organization/v5" xmlns:orggf-0300="http://www.opentravel.org/OTM/organization/golf/v3" xmlns:orghs-0400="http://www.opentravel.org/OTM/organization/hospitality/v4" xmlns:orghs-0500="http://www.opentravel.org/OTM/organization/hospitality/v5" xmlns:ota2="http://www.opentravel.org/OTM/Common/v0" xmlns:ota2-0400="http://www.opentravel.org/OTM/Common/v4" xmlns:ota2-0401="http://www.opentravel.org/OTM/Common/v4_1" xmlns:ota2-0402="http://www.opentravel.org/OTM/Common/v4_2" xmlns:ota2-0500="http://www.opentravel.org/OTM/Common/v5" xmlns:ota2-0501="http://www.opentravel.org/OTM/Common/v5_1" xmlns:ota2-0600="http://www.opentravel.org/OTM/Common/v6" xmlns:otm="http://www.OpenTravel.org/ns/OTA2/AppInfo_v01_00" xmlns:pg-0300="http://www.opentravel.org/OTM/product/golf/v3" xmlns:pgt-0300="http://www.opentravel.org/OTM/product/Ground/v3" xmlns:ph-0200="http://www.opentravel.org/OTM/product/hospitality/v2" xmlns:ph-0300="http://www.opentravel.org/OTM/product/hospitality/v3" xmlns:prod-0500="http://www.opentravel.org/OTM/product/v5" xmlns:prod-0600="http://www.opentravel.org/OTM/product/v6">
+    
+    <xsd:annotation>
+        <xsd:appinfo>
+            <otm:Library>
+                <otm:ProjectName>model.otp</otm:ProjectName>
+                <otm:LibraryName>Common</otm:LibraryName>
+                <otm:LibraryVersion>6.0.0</otm:LibraryVersion>
+                <otm:LibraryStatus>FINAL</otm:LibraryStatus>
+                <otm:SourceFile>/Common_6_0_0.otm</otm:SourceFile>
+                <otm:CompilerVersion>5.0-SNAPSHOT</otm:CompilerVersion>
+                <otm:CompileDate>2026-12-10T19:46:10.919+01:00</otm:CompileDate>
+            </otm:Library>
+        </xsd:appinfo>
+    </xsd:annotation>
+    
+    <xsd:import namespace="http://www.opentravel.org/OTM/Common/v0" schemaLocation="built-ins/OTM_BuiltIns.xsd"/>
+    <xsd:import namespace="http://www.opentravel.org/OTM/Common/v4" schemaLocation="CodeList_4_0_0_Trim.xsd"/>
+    <xsd:import namespace="http://www.opentravel.org/OTM/Common/v4_1" schemaLocation="CodeList_4_1_0_Trim.xsd"/>
+    <xsd:import namespace="http://www.opentravel.org/OTM/Common/v4_2" schemaLocation="CodeList_4_2_0_Trim.xsd"/>
+    <xsd:import namespace="http://www.opentravel.org/OTM/Common/v5" schemaLocation="ota2-0500_imports.xsd"/>
+    <xsd:import namespace="http://www.opentravel.org/OTM/Common/v5" schemaLocation="ota2-0500_imports.xsd"/>
+    <xsd:import namespace="http://www.opentravel.org/OTM/Common/v5_1" schemaLocation="Common_5_1_0_Trim.xsd"/>
+    <xsd:import namespace="http://www.opentravel.org/OTM/order/v4" schemaLocation="Order_4_0_0_Trim.xsd"/>
+    <xsd:import namespace="http://www.opentravel.org/OTM/organization/v4" schemaLocation="Organization_4_0_0_Trim.xsd"/>
+    <xsd:import namespace="http://www.opentravel.org/OTM/organization/v5" schemaLocation="Organization_5_0_0_Trim.xsd"/>
+    <xsd:import namespace="http://www.opentravel.org/OTM/organization/golf/v3" schemaLocation="OrganizationGolf_3_0_0_Trim.xsd"/>
+    <xsd:import namespace="http://www.opentravel.org/OTM/organization/hospitality/v4" schemaLocation="OrganizationHospitality_4_0_0_Trim.xsd"/>
+    <xsd:import namespace="http://www.opentravel.org/OTM/organization/hospitality/v5" schemaLocation="OrganizationHospitality_5_0_0_Trim.xsd"/>
+    <xsd:import namespace="http://www.opentravel.org/OTM/product/Ground/v3" schemaLocation="Ground_3_0_0_Trim.xsd"/>
+    <xsd:import namespace="http://www.opentravel.org/OTM/product/v5" schemaLocation="Product_5_0_0_Trim.xsd"/>
+    <xsd:import namespace="http://www.opentravel.org/OTM/product/v6" schemaLocation="Product_6_0_0_Trim.xsd"/>
+    <xsd:import namespace="http://www.opentravel.org/OTM/product/golf/v3" schemaLocation="Golf_3_0_0_Trim.xsd"/>
+    <xsd:import namespace="http://www.opentravel.org/OTM/product/hospitality/v2" schemaLocation="Hospitality_2_0_0_Trim.xsd"/>
+    <xsd:import namespace="http://www.opentravel.org/OTM/product/hospitality/v3" schemaLocation="Hospitality_3_0_0_Trim.xsd"/>
+    <xsd:import namespace="http://www.OpenTravel.org/ns/OTA2/AppInfo_v01_00" schemaLocation="built-ins/OTA2_AppInfo_v1.0.0.xsd"/>
+    
+    <xsd:simpleType name="CountryCode_ISO3166">
+        <xsd:annotation>
+            <xsd:documentation source="Description">Specifies a 2 character country code as defined in ISO3166.</xsd:documentation>
+            <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}string</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="Simple">CountryCode_ISO3166</otm:OTA2Entity>
+                <otm:Equivalent context="Common">ISO3166</otm:Equivalent>
+                <otm:Example context="Common">IR</otm:Example>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:restriction base="xsd:string">
+            <xsd:pattern value="[a-zA-Z]{2}"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    
+    <xsd:simpleType name="CurrencyCode_ISO4217">
+        <xsd:annotation>
+            <xsd:documentation source="Description">An ISO 4217 (3) alpha character code that specifies a monetary unit.</xsd:documentation>
+            <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}string</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="Simple">CurrencyCode_ISO4217</otm:OTA2Entity>
+                <otm:Equivalent context="Common">OntologyCurrencyType_CurrencyCode</otm:Equivalent>
+                <otm:Example context="Common">USD</otm:Example>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:restriction base="xsd:string">
+            <xsd:pattern value="[a-zA-Z]{3}"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    
+    <xsd:simpleType name="GUID">
+        <xsd:annotation>
+            <xsd:documentation source="Description">A globally unique ID for an object. Objects will typically use the full identifier which includes system context information. This form should only be used when the system that recognizes the GUID is easily determined.</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="Simple">GUID</otm:OTA2Entity>
+                <otm:Example context="Common">E5348603fk54390945486gkdfkdioe</otm:Example>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:restriction base="ota2-0600:StringShort"/>
+    </xsd:simpleType>
+    
+    <xsd:simpleType name="ListOfTinyStrings">
+        <xsd:annotation>
+            <xsd:documentation source="Description">A list of tiny strings.</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="Simple">ListOfTinyStrings</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:list itemType="ota2-0600:StringTiny"/>
+    </xsd:simpleType>
+    
+    <xsd:simpleType name="Money">
+        <xsd:annotation>
+            <xsd:documentation source="Description">Specifies an amount, max 3 decimals.</xsd:documentation>
+            <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}decimal</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="Simple">Money</otm:OTA2Entity>
+                <otm:Equivalent context="Common">Money</otm:Equivalent>
+                <otm:Example context="Common">100.00</otm:Example>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:restriction base="xsd:decimal">
+            <xsd:fractionDigits value="4"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    
+    <xsd:simpleType name="NameType">
+        <xsd:annotation>
+            <xsd:documentation source="Description">OTA Code list: Name Type	NAM	
+OTA Code 
+OTA Code li
+OTA Code lis
+OTA Code</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="EnumerationClosed">NameType</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="Alternate"/>
+            <xsd:enumeration value="Former"/>
+            <xsd:enumeration value="Maiden"/>
+            <xsd:enumeration value="Nickname"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    
+    <xsd:simpleType name="NonNegativeInteger">
+        <xsd:annotation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="Simple">NonNegativeInteger</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:restriction base="xsd:integer">
+            <xsd:minInclusive value="0"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    
+    <xsd:simpleType name="OptInStatus_Enum">
+        <xsd:annotation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="EnumerationClosed">OptInStatus_Enum</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="OptedIn">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Opted in.</xsd:documentation>
+                </xsd:annotation>
+            </xsd:enumeration>
+            <xsd:enumeration value="OptedOut">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Opted out.</xsd:documentation>
+                </xsd:annotation>
+            </xsd:enumeration>
+            <xsd:enumeration value="Unknown">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Opt in status is unknown.</xsd:documentation>
+                </xsd:annotation>
+            </xsd:enumeration>
+        </xsd:restriction>
+    </xsd:simpleType>
+    
+    <xsd:simpleType name="Percent">
+        <xsd:annotation>
+            <xsd:documentation source="Description">A decimal number that indicated percentage.</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="Simple">Percent</otm:OTA2Entity>
+                <otm:Example context="Common">10</otm:Example>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:restriction base="xsd:decimal">
+            <xsd:minInclusive value="0.00"/>
+            <xsd:maxInclusive value="100.00"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    
+    <xsd:simpleType name="RuralRouteNumber">
+        <xsd:annotation>
+            <xsd:documentation source="Implementer">Example value: Imported5 = 2564</xsd:documentation>
+            <xsd:documentation source="Implementer">Example value: Imported4 = 2564</xsd:documentation>
+            <xsd:documentation source="Implementer">Example value: Imported2 = 2564</xsd:documentation>
+            <xsd:documentation source="Implementer">Example value: Imported67 = 2564</xsd:documentation>
+            <xsd:documentation source="Implementer">Example value: Imported123 = 2564</xsd:documentation>
+            <xsd:documentation source="Implementer">Example value: Imported34 = 2564</xsd:documentation>
+            <xsd:documentation source="Implementer">Example value: ca1 = 25645</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="Simple">RuralRouteNumber</otm:OTA2Entity>
+                <otm:Example context="Common">2564</otm:Example>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:restriction base="xsd:string">
+            <xsd:pattern value="[0-9]{1,5}"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    
+    <xsd:simpleType name="StateProvCode">
+        <xsd:annotation>
+            <xsd:documentation source="Description">The standard code or abbreviation for the state, province, or region.</xsd:documentation>
+            <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}StringLength1to8</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="Simple">StateProvCode</otm:OTA2Entity>
+                <otm:Equivalent context="Common">StateProvCodeType</otm:Equivalent>
+                <otm:Example context="Common">PA</otm:Example>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:restriction base="xsd:string">
+            <xsd:minLength value="2"/>
+            <xsd:maxLength value="8"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    
+    <xsd:simpleType name="TelephoneExtension">
+        <xsd:annotation>
+            <xsd:documentation source="Description">Extension to reach a specific party at the phone number</xsd:documentation>
+            <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}string</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="Simple">TelephoneExtension</otm:OTA2Entity>
+                <otm:Equivalent context="Common">NumericStringLength1to5</otm:Equivalent>
+                <otm:Example context="Common">237</otm:Example>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:restriction base="xsd:string">
+            <xsd:pattern value="[0-9]{1,5}"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    
+    <xsd:simpleType name="TelephoneAreaCityCode">
+        <xsd:annotation>
+            <xsd:documentation source="Description">Code assigned for telephones in a specific region, city, or area.</xsd:documentation>
+            <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}string</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="Simple">TelephoneAreaCityCode</otm:OTA2Entity>
+                <otm:Equivalent context="Common">NumericStringLength1to8</otm:Equivalent>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:restriction base="xsd:string">
+            <xsd:pattern value="[0-9]{1,8}"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    
+    <xsd:simpleType name="TelephoneNumber">
+        <xsd:annotation>
+            <xsd:documentation source="Description">Central office and subscriber number.</xsd:documentation>
+            <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}string</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="Simple">TelephoneNumber</otm:OTA2Entity>
+                <otm:Example context="Common">2358878</otm:Example>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:restriction base="xsd:string">
+            <xsd:pattern value="[0-9]{7,20}"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    
+    <xsd:simpleType name="TelephoneCountryAccessCode">
+        <xsd:annotation>
+            <xsd:documentation source="Description">Used for Numeric Strings length 1 to 3.</xsd:documentation>
+            <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}string</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="Simple">TelephoneCountryAccessCode</otm:OTA2Entity>
+                <otm:Equivalent context="Common">NumericStringLength1to3</otm:Equivalent>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:restriction base="xsd:string">
+            <xsd:pattern value="[0-9]{1,3}"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    
+    <xsd:simpleType name="TextFormatType">
+        <xsd:annotation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="EnumerationClosed">TextFormatType</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="PlainText">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Textual data that is in ASCII format.</xsd:documentation>
+                </xsd:annotation>
+            </xsd:enumeration>
+            <xsd:enumeration value="HTML">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">HTML formatted text.</xsd:documentation>
+                </xsd:annotation>
+            </xsd:enumeration>
+        </xsd:restriction>
+    </xsd:simpleType>
+    
+    <xsd:simpleType name="YesNoInherit_Enum">
+        <xsd:annotation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="EnumerationClosed">YesNoInherit_Enum</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="Yes"/>
+            <xsd:enumeration value="No"/>
+            <xsd:enumeration value="Inherit">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Value to be inherited from closest set ancestor.</xsd:documentation>
+                </xsd:annotation>
+            </xsd:enumeration>
+        </xsd:restriction>
+    </xsd:simpleType>
+    
+    <xsd:complexType name="AddressBldgRoom">
+        <xsd:annotation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="ValueWithAttributes">AddressBldgRoom</otm:OTA2Entity>
+                <otm:Example context="Common">Bldg H</otm:Example>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:simpleContent>
+            <xsd:extension base="ota2-0600:String">
+                <xsd:attribute name="buldingInd" type="xsd:boolean" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">When true, the information is a building name.</xsd:documentation>
+                    </xsd:annotation>
+                </xsd:attribute>
+            </xsd:extension>
+        </xsd:simpleContent>
+    </xsd:complexType>
+    
+    <xsd:complexType name="AddressStreetNumber">
+        <xsd:annotation>
+            <xsd:documentation source="Implementer">Extension: StreetNmbrType</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="ValueWithAttributes">AddressStreetNumber</otm:OTA2Entity>
+                <otm:Example context="Common">563</otm:Example>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:simpleContent>
+            <xsd:extension base="ota2-0600:StringShort">
+                <xsd:attribute name="streetNmbrSuffix" type="ota2-0600:StringTiny" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">Usually a letter right after the street number (A in 66-A, B in 123-B etc).</xsd:documentation>
+                        <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}StringLength1to8</xsd:documentation>
+                        <xsd:appinfo>
+                            <otm:Equivalent context="Common">StreetNmbrSuffix</otm:Equivalent>
+                            <otm:Example context="Common">B</otm:Example>
+                        </xsd:appinfo>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="streetDirection" type="ota2-0600:StringTiny" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">Street direction of an address (e.g., N, E, S, NW, SW).</xsd:documentation>
+                        <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}StringLength1to8</xsd:documentation>
+                        <xsd:appinfo>
+                            <otm:Equivalent context="Common">StreetDirection</otm:Equivalent>
+                            <otm:Example context="Common">NNW</otm:Example>
+                        </xsd:appinfo>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="ruralRouteNmbr" type="ota2-0600:RuralRouteNumber" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">Numerical equivalent of a rural township as defined within a given area (e.g., 12, 99).</xsd:documentation>
+                        <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}NumericStringLength1to5</xsd:documentation>
+                        <xsd:appinfo>
+                            <otm:Equivalent context="Common">RuralRouteNmbr</otm:Equivalent>
+                            <otm:Example context="Common">88</otm:Example>
+                        </xsd:appinfo>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="pO_Box" type="ota2-0600:StringShort" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">Defines a Post Office Box number.</xsd:documentation>
+                        <xsd:appinfo>
+                            <otm:Example context="Common">98567499</otm:Example>
+                        </xsd:appinfo>
+                    </xsd:annotation>
+                </xsd:attribute>
+            </xsd:extension>
+        </xsd:simpleContent>
+    </xsd:complexType>
+    
+    <xsd:complexType name="Country">
+        <xsd:annotation>
+            <xsd:documentation source="Description">ISO 3166 code for a country.</xsd:documentation>
+            <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}ISO3166</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="ValueWithAttributes">Country</otm:OTA2Entity>
+                <otm:Equivalent context="Common">CountryNameType</otm:Equivalent>
+                <otm:Example context="Common">IR</otm:Example>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:simpleContent>
+            <xsd:extension base="ota2-0600:CountryCode_ISO3166">
+                <xsd:attribute name="name" type="ota2-0600:StringShort" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">The name or code of a country (e.g. as used in an address or to specify citizenship of a traveller).</xsd:documentation>
+                        <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}StringLength0to64</xsd:documentation>
+                        <xsd:appinfo>
+                            <otm:Example context="Common">Ireland</otm:Example>
+                        </xsd:appinfo>
+                    </xsd:annotation>
+                </xsd:attribute>
+            </xsd:extension>
+        </xsd:simpleContent>
+    </xsd:complexType>
+    
+    <xsd:complexType name="CurrencyAmount">
+        <xsd:annotation>
+            <xsd:documentation source="Description">A monetary amount.</xsd:documentation>
+            <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}Money</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="ValueWithAttributes">CurrencyAmount</otm:OTA2Entity>
+                <otm:Equivalent context="Common">CurrencyAmountGroup</otm:Equivalent>
+                <otm:Example context="Common">80000</otm:Example>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:simpleContent>
+            <xsd:extension base="ota2-0600:Money">
+                <xsd:attribute name="currencyCode" type="ota2-0600:CurrencyCode_ISO4217" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">An ISO 4217 (3) alpha character code that specifies a monetary unit.</xsd:documentation>
+                        <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}AlphaLength3</xsd:documentation>
+                        <xsd:appinfo>
+                            <otm:Equivalent context="Common">CurrencyCode</otm:Equivalent>
+                            <otm:Example context="Common">USD</otm:Example>
+                        </xsd:appinfo>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="minorUnit" type="ota2-0600:NonNegativeInteger" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">Implementer: The ISO 4217 standard &amp;Implementer: Th&amp;Implementer: The ISO 4217 standard &quot;minor unit&quot; is typically used when the amount provided includes the minor unit of currency without &amp;Implem&amp;Implementer: The ISO 421</xsd:documentation>
+                        <xsd:documentation source="Implementer">Changed type from {http://www.w3.org/2001/XMLSchema}nonNegativeInteger.</xsd:documentation>
+                        <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}string</xsd:documentation>
+                        <xsd:appinfo>
+                            <otm:Equivalent context="Common">DecimalPlaces</otm:Equivalent>
+                            <otm:Example context="Common">2</otm:Example>
+                        </xsd:appinfo>
+                    </xsd:annotation>
+                </xsd:attribute>
+            </xsd:extension>
+        </xsd:simpleContent>
+    </xsd:complexType>
+    
+    <xsd:complexType name="DateTimeStamp">
+        <xsd:annotation>
+            <xsd:documentation source="Description">Time stamp of the creation.</xsd:documentation>
+            <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}dateTime</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="ValueWithAttributes">DateTimeStamp</otm:OTA2Entity>
+                <otm:Equivalent context="Common">DateTimeStampGroup</otm:Equivalent>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:simpleContent>
+            <xsd:extension base="xsd:dateTime">
+                <xsd:attribute name="create" type="xsd:dateTime" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">Time stamp of the creation.</xsd:documentation>
+                        <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}dateTime</xsd:documentation>
+                        <xsd:appinfo>
+                            <otm:Equivalent context="Common">CreateDateTime</otm:Equivalent>
+                        </xsd:appinfo>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="creatorID" type="ota2-0600:StringShort" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">ID of creator. The creator could be a software system identifier or an identifier of an employee resposible for the creation.</xsd:documentation>
+                        <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}StringLength1to32</xsd:documentation>
+                        <xsd:appinfo>
+                            <otm:Equivalent context="Common">CreatorID</otm:Equivalent>
+                            <otm:Example context="Common">c123456789</otm:Example>
+                        </xsd:appinfo>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="lastModify" type="xsd:dateTime" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">Time stamp of last modification.</xsd:documentation>
+                        <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}dateTime</xsd:documentation>
+                        <xsd:appinfo>
+                            <otm:Equivalent context="Common">LastModifyDateTime</otm:Equivalent>
+                        </xsd:appinfo>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="lastModifierID" type="ota2-0600:StringShort" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">Identifies the last software system or person to modify a record.</xsd:documentation>
+                        <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}StringLength1to32</xsd:documentation>
+                        <xsd:appinfo>
+                            <otm:Equivalent context="Common">LastModifierID</otm:Equivalent>
+                            <otm:Example context="Common">m987654321</otm:Example>
+                        </xsd:appinfo>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="purge" type="xsd:date" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">Date an item will be purged from a database (e.g., from a live database to an archive).</xsd:documentation>
+                        <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}date</xsd:documentation>
+                        <xsd:appinfo>
+                            <otm:Equivalent context="Common">PurgeDate</otm:Equivalent>
+                        </xsd:appinfo>
+                    </xsd:annotation>
+                </xsd:attribute>
+            </xsd:extension>
+        </xsd:simpleContent>
+    </xsd:complexType>
+    
+    <xsd:complexType name="DateEffectiveExpire">
+        <xsd:annotation>
+            <xsd:documentation source="Description">Used to identify the effective date and/or expiration date.</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="ValueWithAttributes">DateEffectiveExpire</otm:OTA2Entity>
+                <otm:Equivalent context="Common">EffectiveExpireOptionalDateGroup</otm:Equivalent>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:simpleContent>
+            <xsd:extension base="ota2:Empty">
+                <xsd:attribute name="effective" type="xsd:date" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">Indicates the starting date.</xsd:documentation>
+                        <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}date</xsd:documentation>
+                        <xsd:appinfo>
+                            <otm:Equivalent context="Common">EffectiveDate</otm:Equivalent>
+                        </xsd:appinfo>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="expire" type="xsd:date" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">Indicates the ending date.</xsd:documentation>
+                        <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}date</xsd:documentation>
+                        <xsd:appinfo>
+                            <otm:Equivalent context="Common">ExpireDate</otm:Equivalent>
+                        </xsd:appinfo>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="expireDateExclusiveInd" type="xsd:boolean" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">When true, indicates that the ExpireDate is the first day after the applicable period (e.g. when expire date is Oct 15  the last date of the period is Oct 14).</xsd:documentation>
+                        <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}boolean</xsd:documentation>
+                    </xsd:annotation>
+                </xsd:attribute>
+            </xsd:extension>
+        </xsd:simpleContent>
+    </xsd:complexType>
+    
+    <xsd:complexType name="Identifier">
+        <xsd:annotation>
+            <xsd:documentation source="Description">Identifier provides the ability to create a globally unique identifier.   This could be GUID a UUID or any other string that an organization that distinctly identifies the specific object.
+
+Identifier provides the ability to create a globally unique identifier.   This could be GUID a UUID or any other string that an organization that distinctly identifies the specific object.
+
+Identifier provides the ability to create a globally unique identifier.   This could be GUID a UUID or any other string that an organization that distinctly identifie
+
+Identifier provides the ability to create a globally unique identifier.   This could be GUID a UUID or any other string that an or</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="ValueWithAttributes">Identifier</otm:OTA2Entity>
+                <otm:Example context="Common">guid12345</otm:Example>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:simpleContent>
+            <xsd:extension base="ota2-0600:GUID">
+                <xsd:attribute name="url" type="xsd:anyURI" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">Uri of the creating system. The URI should be an URL and be globally unique. Should only be omitted when the context is clearly implied for the containing document.</xsd:documentation>
+                        <xsd:documentation source="Implementer">Identifier provides the ability to create a globally unique identifier. For the identifier to be globally unique it must have a system provided identifier and the system must be identified using a global naming authority. System identification uses the domain naming system (DNS) to assure they are globally unique and should be an URL. The system provided ID will typically be a primary or surrogate key in a database.</xsd:documentation>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="system" type="ota2-0600:StringShort" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">Name or identifier for the creating system.</xsd:documentation>
+                        <xsd:appinfo>
+                            <otm:Example context="Common">sysABC3344</otm:Example>
+                        </xsd:appinfo>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="organization" type="ota2-0600:StringShort" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">Name of the company that manages the reference system.</xsd:documentation>
+                        <xsd:appinfo>
+                            <otm:Example context="Common">Acme</otm:Example>
+                        </xsd:appinfo>
+                    </xsd:annotation>
+                </xsd:attribute>
+            </xsd:extension>
+        </xsd:simpleContent>
+    </xsd:complexType>
+    
+    <xsd:element abstract="true" name="PersonNameSubGrp" type="ota2-0600:PersonName">
+        <xsd:annotation>
+            <xsd:documentation source="Description">This provides name information for a person.</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="CoreObject">PersonName</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+    </xsd:element>
+    <xsd:element name="PersonName" substitutionGroup="ota2-0600:PersonNameSubGrp" type="ota2-0600:PersonName"/>
+    <xsd:element name="PersonNameSummary" type="ota2-0600:PersonName"/>
+    <xsd:element name="PersonNameDetail" substitutionGroup="ota2-0600:PersonNameSubGrp" type="ota2-0600:PersonName_Detail"/>
+    
+    <xsd:simpleType name="PersonName_Simple">
+        <xsd:annotation>
+            <xsd:documentation source="Description">Full name.</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="CoreObject">PersonName</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:restriction base="ota2-0600:String"/>
+    </xsd:simpleType>
+    
+    <xsd:simpleType name="PersonName_Simple_List">
+        <xsd:list itemType="ota2-0600:PersonName_Simple"/>
+    </xsd:simpleType>
+    
+    <xsd:complexType name="PersonName">
+        <xsd:annotation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="CoreObject">PersonName</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element maxOccurs="3" minOccurs="0" name="Prefix" type="ota2-0600:StringTiny">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Salutation of honorific (e.g. Mr., Mrs., Ms., Miss, Dr.)</xsd:documentation>
+                    <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}StringLength1to16</xsd:documentation>
+                    <xsd:appinfo>
+                        <otm:Equivalent context="Common">NamePrefix</otm:Equivalent>
+                    </xsd:appinfo>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element maxOccurs="5" minOccurs="0" name="Given" type="ota2-0600:StringShort">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Given name, first name or names.</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element maxOccurs="5" minOccurs="0" name="Middle" type="ota2-0600:StringShort">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">The middle name of the person name.</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element minOccurs="1" name="Surname" type="ota2-0600:StringShort">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Family name, last name. 
+Family name, last name. 
+Family name, last name. 
+Family name, las
+Family name, last name. 
+Family name, last name. 
+Family name, last name. 
+Family name, las
+Family name, last name. 
+Family name, last name. 
+Family name, last name. 
+Family name</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element minOccurs="0" ref="ota2:ExtensionPoint"/>
+        </xsd:sequence>
+    </xsd:complexType>
+    
+    <xsd:complexType name="PersonName_Detail">
+        <xsd:annotation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="CoreObject">PersonName</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:complexContent>
+            <xsd:extension base="ota2-0600:PersonName">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="1" minOccurs="0" name="SurnamePrefix" type="ota2-0600:StringTiny">
+                        <xsd:annotation>
+                            <xsd:documentation source="Description">The surname prefix, e.g &amp;The surname &amp;The sur&amp;The surn&amp;The sur&amp;The sur&amp;The su</xsd:documentation>
+                            <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}StringLength1to16</xsd:documentation>
+                            <xsd:appinfo>
+                                <otm:Equivalent context="Common">SurnamePrefix</otm:Equivalent>
+                            </xsd:appinfo>
+                        </xsd:annotation>
+                    </xsd:element>
+                    <xsd:element maxOccurs="3" minOccurs="0" name="Suffix" type="ota2-0600:StringTiny">
+                        <xsd:annotation>
+                            <xsd:documentation source="Description">Hold various name suffixes and letters (e.g. Jr., Sr., III, Ret., Esq.)</xsd:documentation>
+                        </xsd:annotation>
+                    </xsd:element>
+                    <xsd:element maxOccurs="3" minOccurs="0" name="Title" type="ota2-0600:StringTiny">
+                        <xsd:annotation>
+                            <xsd:documentation source="Description">Degree or honors (e.g., Ph.D., M.D.)</xsd:documentation>
+                        </xsd:annotation>
+                    </xsd:element>
+                    <xsd:element maxOccurs="1" minOccurs="0" ref="ota2-0600:PersonDocument">
+                        <xsd:annotation>
+                            <xsd:documentation source="Description">Document  information for verification purposes and also used for additional filtering for common names.</xsd:documentation>
+                            <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}Document</xsd:documentation>
+                            <xsd:appinfo>
+                                <otm:Equivalent context="Common">Document</otm:Equivalent>
+                            </xsd:appinfo>
+                        </xsd:annotation>
+                    </xsd:element>
+                    <xsd:element minOccurs="0" name="Privacy" type="ota2-0600:Privacy">
+                        <xsd:annotation>
+                            <xsd:documentation source="Description">Allows for control of the sharing of access data between parties.</xsd:documentation>
+                        </xsd:annotation>
+                    </xsd:element>
+                    <xsd:element minOccurs="0" ref="ota2:ExtensionPoint_Detail"/>
+                </xsd:sequence>
+                <xsd:attribute name="type" type="ota2-0600:NameType" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">Type of name of the individual, such as former, nickname, alternate or alias name. Refer to OpenTravel Code List Name Type (NAM).</xsd:documentation>
+                        <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}OTA_CodeType</xsd:documentation>
+                        <xsd:appinfo>
+                            <otm:Equivalent context="Common">NameType</otm:Equivalent>
+                        </xsd:appinfo>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="language" type="xsd:language" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">The language the name is represented in, e.g. an Eastern name versus a Western name.</xsd:documentation>
+                        <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}language</xsd:documentation>
+                        <xsd:appinfo>
+                            <otm:Equivalent context="Common">Language</otm:Equivalent>
+                            <otm:Example context="Common">en</otm:Example>
+                        </xsd:appinfo>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="defaultInd" type="xsd:boolean" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">If true, this is the default or primary name within a collection of names.</xsd:documentation>
+                    </xsd:annotation>
+                </xsd:attribute>
+            </xsd:extension>
+        </xsd:complexContent>
+    </xsd:complexType>
+    
+    <xsd:complexType name="RoomPrice">
+        <xsd:annotation>
+            <xsd:documentation source="Description">Specifies price after all applicable taxes of a product such as the rate for a room or fare for a flight.</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="ValueWithAttributes">RoomPrice</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:simpleContent>
+            <xsd:extension base="xsd:decimal">
+                <xsd:attribute name="amountBeforeTax" type="xsd:decimal" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">The price before taxes are applied.</xsd:documentation>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="currencyCode" type="ota2-0600:CurrencyCode_ISO4217" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">The currency code for the amount.</xsd:documentation>
+                    </xsd:annotation>
+                </xsd:attribute>
+            </xsd:extension>
+        </xsd:simpleContent>
+    </xsd:complexType>
+    
+    <xsd:complexType name="Privacy">
+        <xsd:annotation>
+            <xsd:documentation source="Description">Allows for control of the sharing of data between parties.</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="ValueWithAttributes">Privacy</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:simpleContent>
+            <xsd:extension base="ota2:Empty">
+                <xsd:attribute name="shareMarketInd" type="ota2-0600:YesNoInherit_Enum" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">Permission for sharing data for marketing purposes.</xsd:documentation>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="shareSyncInd" type="ota2-0600:YesNoInherit_Enum" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">Permission for sharing data for synchronization of information held by other travel service providers.</xsd:documentation>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="optInStatus" type="ota2-0600:OptInStatus_Enum" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">If present and set to opt out, a customer has explicitly opted out of marketing communication. When set to opt out it overrides the ShareMarketInd.</xsd:documentation>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="optInDate" type="xsd:dateTime" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">The date and time of opt in.</xsd:documentation>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="optOutDate" type="xsd:dateTime" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">The date and time of opt out.</xsd:documentation>
+                    </xsd:annotation>
+                </xsd:attribute>
+            </xsd:extension>
+        </xsd:simpleContent>
+    </xsd:complexType>
+    
+    <xsd:complexType name="StateProv">
+        <xsd:annotation>
+            <xsd:documentation source="Description">The standard code or abbreviation for the state, province, or region.</xsd:documentation>
+            <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}StateProvCodeType</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="ValueWithAttributes">StateProv</otm:OTA2Entity>
+                <otm:Equivalent context="Common">StateProvType</otm:Equivalent>
+                <otm:Example context="Common">TX</otm:Example>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:simpleContent>
+            <xsd:extension base="ota2-0600:StateProvCode">
+                <xsd:attribute name="name" type="ota2-0600:StringShort" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">State, province, or region name or code needed to identify location.</xsd:documentation>
+                        <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}StringLength0to64</xsd:documentation>
+                        <xsd:appinfo>
+                            <otm:Example context="Common">Texas</otm:Example>
+                        </xsd:appinfo>
+                    </xsd:annotation>
+                </xsd:attribute>
+            </xsd:extension>
+        </xsd:simpleContent>
+    </xsd:complexType>
+    
+    <xsd:element abstract="true" name="TelephoneSubGrp" type="ota2-0600:Telephone">
+        <xsd:annotation>
+            <xsd:documentation source="Description">Information about a telephone number, including the actual number and its usage.</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="CoreObject">Telephone</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+    </xsd:element>
+    <xsd:element name="Telephone" substitutionGroup="ota2-0600:TelephoneSubGrp" type="ota2-0600:Telephone"/>
+    <xsd:element name="TelephoneSummary" type="ota2-0600:Telephone"/>
+    <xsd:element name="TelephoneDetail" substitutionGroup="ota2-0600:TelephoneSubGrp" type="ota2-0600:Telephone_Detail"/>
+    
+    <xsd:simpleType name="Telephone_Simple">
+        <xsd:annotation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="CoreObject">Telephone</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:restriction base="ota2-0600:StringShort"/>
+    </xsd:simpleType>
+    
+    <xsd:simpleType name="Telephone_Simple_List">
+        <xsd:list itemType="ota2-0600:Telephone_Simple"/>
+    </xsd:simpleType>
+    
+    <xsd:complexType name="Telephone">
+        <xsd:annotation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="CoreObject">Telephone</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element minOccurs="0" ref="ota2:ExtensionPoint"/>
+        </xsd:sequence>
+        <xsd:attribute name="countryAccessCode" type="ota2-0600:TelephoneCountryAccessCode" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">Code assigned by telecommunications authorities for international country access identifier.</xsd:documentation>
+                <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}NumericStringLength1to3</xsd:documentation>
+                <xsd:appinfo>
+                    <otm:Equivalent context="Common">CountryAccessCode</otm:Equivalent>
+                    <otm:Example context="Common">01</otm:Example>
+                </xsd:appinfo>
+            </xsd:annotation>
+        </xsd:attribute>
+        <xsd:attribute name="areaCityCode" type="ota2-0600:TelephoneAreaCityCode" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">Code assigned for telephones in a specific region, city, or area.</xsd:documentation>
+                <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}NumericStringLength1to8</xsd:documentation>
+                <xsd:appinfo>
+                    <otm:Equivalent context="Common">AreaCityCode</otm:Equivalent>
+                    <otm:Example context="Common">202</otm:Example>
+                </xsd:appinfo>
+            </xsd:annotation>
+        </xsd:attribute>
+        <xsd:attribute name="phoneNumber" type="ota2-0600:TelephoneNumber" use="required">
+            <xsd:annotation>
+                <xsd:documentation source="Description">Telephone number assigned to a single location.</xsd:documentation>
+                <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}StringLength1to32</xsd:documentation>
+                <xsd:appinfo>
+                    <otm:Equivalent context="Common">PhoneNumber</otm:Equivalent>
+                    <otm:Example context="Common">5555555</otm:Example>
+                </xsd:appinfo>
+            </xsd:annotation>
+        </xsd:attribute>
+        <xsd:attribute name="extension" type="ota2-0600:TelephoneExtension" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">Extension to reach a specific party at the phone number.</xsd:documentation>
+                <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}NumericStringLength1to5</xsd:documentation>
+                <xsd:appinfo>
+                    <otm:Equivalent context="Common">Extension</otm:Equivalent>
+                    <otm:Example context="Common">237</otm:Example>
+                </xsd:appinfo>
+            </xsd:annotation>
+        </xsd:attribute>
+        <xsd:attribute name="id" type="xsd:ID" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">Used elsewhere in the message to reference a specific telephone number (including faxes).</xsd:documentation>
+                <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}RPH_Type</xsd:documentation>
+                <xsd:appinfo>
+                    <otm:Equivalent context="Common">RPH</otm:Equivalent>
+                </xsd:appinfo>
+            </xsd:annotation>
+        </xsd:attribute>
+        <xsd:attribute name="role" type="ota2-0600:Enum_TelephoneRole_Base"/>
+    </xsd:complexType>
+    
+    <xsd:complexType name="Telephone_Detail">
+        <xsd:annotation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="CoreObject">Telephone</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:complexContent>
+            <xsd:extension base="ota2-0600:Telephone">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="Privacy" type="ota2-0600:Privacy">
+                        <xsd:annotation>
+                            <xsd:documentation source="Description">Allows for control of the sharing of data between parties.</xsd:documentation>
+                        </xsd:annotation>
+                    </xsd:element>
+                    <xsd:element minOccurs="0" name="PhoneLocationType" type="ota2-0400:PhoneLocation_Enum">
+                        <xsd:annotation>
+                            <xsd:documentation source="Description">Describes the location of the phone, such as Home, Office, Property Reservation Office, etc.</xsd:documentation>
+                            <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}OTA_CodeType</xsd:documentation>
+                            <xsd:appinfo>
+                                <otm:Equivalent context="Common">PhoneLocationType</otm:Equivalent>
+                            </xsd:appinfo>
+                        </xsd:annotation>
+                    </xsd:element>
+                    <xsd:element minOccurs="0" name="PhoneTechType" type="ota2-0400:PhoneTechType_Enum">
+                        <xsd:annotation>
+                            <xsd:documentation source="Description">Indicates type of technology associated with this telephone number, such as Voice, Data, Fax, Pager, Mobile, TTY, etc.</xsd:documentation>
+                            <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}OTA_CodeType</xsd:documentation>
+                            <xsd:appinfo>
+                                <otm:Equivalent context="Common">PhoneTechType</otm:Equivalent>
+                            </xsd:appinfo>
+                        </xsd:annotation>
+                    </xsd:element>
+                    <xsd:element minOccurs="0" name="PhoneUseType" type="ota2-0400:PhoneUseType_Enum">
+                        <xsd:annotation>
+                            <xsd:documentation source="Description">Describes the type of telephone number, in the context of its general use (e.g. Home, Business, Emergency Contact, Travel Arranger, Day, Evening). Refer to OpenTravel Code List Phone Use Type (PUT).</xsd:documentation>
+                            <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}OTA_CodeType</xsd:documentation>
+                            <xsd:appinfo>
+                                <otm:Equivalent context="Common">PhoneUseType</otm:Equivalent>
+                            </xsd:appinfo>
+                        </xsd:annotation>
+                    </xsd:element>
+                    <xsd:element minOccurs="0" ref="ota2:ExtensionPoint_Detail"/>
+                </xsd:sequence>
+                <xsd:attribute name="pIN" type="ota2-0600:StringTiny" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">Additional codes used for pager or telephone access rights.</xsd:documentation>
+                        <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}StringLength1to8</xsd:documentation>
+                        <xsd:appinfo>
+                            <otm:Equivalent context="Common">PIN</otm:Equivalent>
+                            <otm:Example context="Common">1234</otm:Example>
+                        </xsd:appinfo>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="remark" type="ota2-0600:StringText" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">A remark associated with the telephone number.</xsd:documentation>
+                        <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}StringLength1to128</xsd:documentation>
+                        <xsd:appinfo>
+                            <otm:Equivalent context="Common">Remark</otm:Equivalent>
+                            <otm:Example context="Common">Don't call after 10:00PM</otm:Example>
+                        </xsd:appinfo>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="defaultInd" type="xsd:boolean" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">When true, indicates a default value should be used.</xsd:documentation>
+                        <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}boolean</xsd:documentation>
+                    </xsd:annotation>
+                </xsd:attribute>
+            </xsd:extension>
+        </xsd:complexContent>
+    </xsd:complexType>
+    
+    <xsd:complexType name="Enum_TelephoneRole">
+        <xsd:annotation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="CoreObject">Telephone</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:simpleContent>
+            <xsd:extension base="ota2-0600:Enum_TelephoneRole_Open">
+                <xsd:attribute name="extension" type="ota2:String_EnumExtension"/>
+            </xsd:extension>
+        </xsd:simpleContent>
+    </xsd:complexType>
+    
+    <xsd:simpleType name="Enum_TelephoneRole_Base">
+        <xsd:restriction base="ota2-0600:Enum_TelephoneRole_Open">
+            <xsd:enumeration value="Home"/>
+            <xsd:enumeration value="Office"/>
+            <xsd:enumeration value="Mobile"/>
+            <xsd:enumeration value="Other"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    
+    <xsd:simpleType name="Enum_TelephoneRole_Open">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="Home"/>
+            <xsd:enumeration value="Office"/>
+            <xsd:enumeration value="Mobile"/>
+            <xsd:enumeration value="Other"/>
+            <xsd:enumeration value="Other_"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    
+    <xsd:complexType name="TextFree">
+        <xsd:annotation>
+            <xsd:documentation source="Description">Textual information to provide descriptions and/or additional information.</xsd:documentation>
+            <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}string</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="ValueWithAttributes">TextFree</otm:OTA2Entity>
+                <otm:Equivalent context="Common">FreeTextType</otm:Equivalent>
+                <otm:Example context="Common">Some fee text.</otm:Example>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:simpleContent>
+            <xsd:extension base="ota2-0600:StringText">
+                <xsd:attribute name="language" type="xsd:language" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">Language of the text.</xsd:documentation>
+                        <xsd:documentation source="Implementer">AttributeGroup: LanguageGroup</xsd:documentation>
+                        <xsd:appinfo>
+                            <otm:Example context="Common">en</otm:Example>
+                        </xsd:appinfo>
+                    </xsd:annotation>
+                </xsd:attribute>
+            </xsd:extension>
+        </xsd:simpleContent>
+    </xsd:complexType>
+    
+    <xsd:complexType name="Text">
+        <xsd:annotation>
+            <xsd:documentation source="Description">Provides text and indicates whether it is formatted or not.</xsd:documentation>
+            <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}string</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="ValueWithAttributes">Text</otm:OTA2Entity>
+                <otm:Example context="Common">Formatted text example.</otm:Example>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:simpleContent>
+            <xsd:extension base="ota2-0600:StringText">
+                <xsd:attribute name="language" type="xsd:language" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">The language in which the text is provided.</xsd:documentation>
+                        <xsd:documentation source="Implementer">AttributeGroup: LanguageGroup</xsd:documentation>
+                        <xsd:appinfo>
+                            <otm:Example context="Common">en</otm:Example>
+                        </xsd:appinfo>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="textFormat" type="ota2-0600:TextFormatType" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">Indicates the format of text used in the description e.g. unformatted  or html.</xsd:documentation>
+                        <xsd:documentation source="Implementer">LocalAnonymousType: FormattedTextTextType_TextFormat</xsd:documentation>
+                        <xsd:appinfo>
+                            <otm:Equivalent context="Common">TextFormat</otm:Equivalent>
+                            <otm:Example context="Common">Sample Formatted text</otm:Example>
+                        </xsd:appinfo>
+                    </xsd:annotation>
+                </xsd:attribute>
+            </xsd:extension>
+        </xsd:simpleContent>
+    </xsd:complexType>
+    
+    <xsd:element name="TextParagraph" type="ota2-0600:TextParagraph"/>
+    <xsd:element name="Comment" type="ota2-0600:TextParagraph"/>
+    <xsd:element name="Description" type="ota2-0600:TextParagraph"/>
+    
+    <xsd:simpleType name="TextParagraph_Simple">
+        <xsd:annotation>
+            <xsd:documentation source="Description">Simple text content.</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="CoreObject">TextParagraph</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:restriction base="ota2-0600:StringText"/>
+    </xsd:simpleType>
+    
+    <xsd:simpleType name="TextParagraph_Simple_List">
+        <xsd:list itemType="ota2-0600:TextParagraph_Simple"/>
+    </xsd:simpleType>
+    
+    <xsd:complexType name="TextParagraph">
+        <xsd:annotation>
+            <xsd:documentation source="Description">An indication of a new paragraph for a sub-section of a formatted text message.</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="CoreObject">TextParagraph</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element maxOccurs="1000" minOccurs="0" name="Text" type="ota2-0600:Text">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Text content.</xsd:documentation>
+                    <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}FormattedTextTextType</xsd:documentation>
+                    <xsd:appinfo>
+                        <otm:Equivalent context="Common">Text</otm:Equivalent>
+                    </xsd:appinfo>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element maxOccurs="1000" minOccurs="0" ref="ota2-0600:ImageSubGrp">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">An image for this paragraph.</xsd:documentation>
+                    <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}string</xsd:documentation>
+                    <xsd:appinfo>
+                        <otm:Equivalent context="Common">Image</otm:Equivalent>
+                    </xsd:appinfo>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element maxOccurs="1000" minOccurs="0" name="URL" type="xsd:anyURI">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">A URL for this paragraph.</xsd:documentation>
+                    <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}anyURI</xsd:documentation>
+                    <xsd:appinfo>
+                        <otm:Equivalent context="Common">URL</otm:Equivalent>
+                    </xsd:appinfo>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element maxOccurs="1000" minOccurs="0" name="ParagraphListItem" type="ota2-0600:ParagraphListItem">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Formatted text content and an associated item or sequence number.</xsd:documentation>
+                    <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}ListItem</xsd:documentation>
+                    <xsd:appinfo>
+                        <otm:Equivalent context="Common">ListItem</otm:Equivalent>
+                    </xsd:appinfo>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element minOccurs="0" name="DateTimeStamp" type="ota2-0600:DateTimeStamp">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Creation date time, Creator ID, last modification date time and last modifier ID for the paragraph.</xsd:documentation>
+                    <xsd:documentation source="Implementer">AttributeGroup: DateTimeStampGroup</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element minOccurs="0" ref="ota2:ExtensionPoint"/>
+        </xsd:sequence>
+        <xsd:attribute name="name" type="ota2-0600:StringTiny" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">This will allow you to define the information that is being sent, typically used when multiple occurrences of ParagraphType are being sent.</xsd:documentation>
+                <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}StringLength1to64</xsd:documentation>
+                <xsd:appinfo>
+                    <otm:Equivalent context="Common">Name</otm:Equivalent>
+                </xsd:appinfo>
+            </xsd:annotation>
+        </xsd:attribute>
+        <xsd:attribute name="number" type="xsd:positiveInteger" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">The sequence number for the paragraph.</xsd:documentation>
+                <xsd:documentation source="Implementer">Changed type from {http://www.w3.org/2001/XMLSchema}nonNegativeInteger.</xsd:documentation>
+                <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}string</xsd:documentation>
+                <xsd:appinfo>
+                    <otm:Equivalent context="Common">ParagraphNumber</otm:Equivalent>
+                </xsd:appinfo>
+            </xsd:annotation>
+        </xsd:attribute>
+    </xsd:complexType>
+    
+    <xsd:complexType name="TimeSpan">
+        <xsd:annotation>
+            <xsd:documentation source="Description">Specifies the arrival date and departure date which covers the whole Reservation.</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="ValueWithAttributes">TimeSpan</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:simpleContent>
+            <xsd:extension base="ota2:Empty">
+                <xsd:attribute name="start" type="ota2-0600:DateTime" use="required">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">Specifies the start date for the booking as a whole.</xsd:documentation>
+                        <xsd:appinfo>
+                            <otm:Example context="Common">2016-08-22T19:32:52Z</otm:Example>
+                        </xsd:appinfo>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="end" type="ota2-0600:DateTime" use="required">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">Specifies the end date for the booking as a whole.</xsd:documentation>
+                        <xsd:appinfo>
+                            <otm:Example context="Common">2016-08-28T04:32:52Z</otm:Example>
+                        </xsd:appinfo>
+                    </xsd:annotation>
+                </xsd:attribute>
+            </xsd:extension>
+        </xsd:simpleContent>
+    </xsd:complexType>
+    
+    <xsd:complexType name="ParagraphListItem">
+        <xsd:annotation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="ValueWithAttributes">ParagraphListItem</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:simpleContent>
+            <xsd:extension base="ota2:Empty">
+                <xsd:attribute name="listItem" type="xsd:integer" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">The item or sequence number.</xsd:documentation>
+                        <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}integer</xsd:documentation>
+                        <xsd:appinfo>
+                            <otm:Equivalent context="Common">ListItem</otm:Equivalent>
+                        </xsd:appinfo>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="text2" type="ota2-0600:StringText" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">Provides text and indicates whether it is formatted or not.</xsd:documentation>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="language" type="xsd:language" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">The language in which the text is provided.</xsd:documentation>
+                        <xsd:documentation source="Implementer">AttributeGroup: LanguageGroup</xsd:documentation>
+                        <xsd:appinfo>
+                            <otm:Example context="Common">en</otm:Example>
+                        </xsd:appinfo>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="textFormat" type="ota2-0600:TextFormatType" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">Indicates the format of text used in the description e.g. unformatted  or html.</xsd:documentation>
+                        <xsd:documentation source="Implementer">LocalAnonymousType: FormattedTextTextType_TextFormat</xsd:documentation>
+                        <xsd:appinfo>
+                            <otm:Equivalent context="Common">TextFormat</otm:Equivalent>
+                            <otm:Example context="Common">Sample Formatted text</otm:Example>
+                        </xsd:appinfo>
+                    </xsd:annotation>
+                </xsd:attribute>
+            </xsd:extension>
+        </xsd:simpleContent>
+    </xsd:complexType>
+    
+    <xsd:element abstract="true" name="DateTimeSpanWindowsSubGrp" type="ota2-0600:DateTimeSpanWindows">
+        <xsd:annotation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="CoreObject">DateTimeSpanWindows</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+    </xsd:element>
+    <xsd:element name="DateTimeSpanWindows" substitutionGroup="ota2-0600:DateTimeSpanWindowsSubGrp" type="ota2-0600:DateTimeSpanWindows"/>
+    <xsd:element name="DateTimeSpanWindowsSummary" type="ota2-0600:DateTimeSpanWindows"/>
+    <xsd:element name="DateTimeSpanWindowsDetail" substitutionGroup="ota2-0600:DateTimeSpanWindowsSubGrp" type="ota2-0600:DateTimeSpanWindows_Detail"/>
+    
+    <xsd:complexType name="DateTimeSpanWindows">
+        <xsd:annotation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="CoreObject">DateTimeSpanWindows</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element minOccurs="0" name="TimeSpan" type="ota2-0600:TimeSpan">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Start and end dates.</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element minOccurs="0" ref="ota2:ExtensionPoint"/>
+        </xsd:sequence>
+    </xsd:complexType>
+    
+    <xsd:complexType name="DateTimeSpanWindows_Detail">
+        <xsd:annotation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="CoreObject">DateTimeSpanWindows</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:complexContent>
+            <xsd:extension base="ota2-0600:DateTimeSpanWindows">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="StartWindow" type="ota2-0600:TimeSpan">
+                        <xsd:annotation>
+                            <xsd:documentation source="Description">The earliest and latest dates acceptable for the start date.</xsd:documentation>
+                        </xsd:annotation>
+                    </xsd:element>
+                    <xsd:element minOccurs="0" name="EndWindow" type="ota2-0600:TimeSpan">
+                        <xsd:annotation>
+                            <xsd:documentation source="Description">The earliest and latest dates acceptable for the end date.</xsd:documentation>
+                        </xsd:annotation>
+                    </xsd:element>
+                    <xsd:element maxOccurs="100" minOccurs="0" name="Duration" type="xsd:duration">
+                        <xsd:annotation>
+                            <xsd:documentation source="Description">The duration data type represents a combination of year, month, day and time values representing a single duration of time, encoded as a single string.</xsd:documentation>
+                        </xsd:annotation>
+                    </xsd:element>
+                    <xsd:element minOccurs="0" name="DurationUnit" type="ota2-0400:DurationUnit_Enum">
+                        <xsd:annotation>
+                            <xsd:documentation source="Description">The unit of elapsed time or the day of the week applied to the value.</xsd:documentation>
+                        </xsd:annotation>
+                    </xsd:element>
+                    <xsd:element minOccurs="0" ref="ota2:ExtensionPoint_Detail"/>
+                </xsd:sequence>
+            </xsd:extension>
+        </xsd:complexContent>
+    </xsd:complexType>
+    
+    <xsd:complexType name="Code">
+        <xsd:annotation>
+            <xsd:documentation source="Description">Any code used to specify an item, for example, type of traveler, service code, room amenity, etc.  May be used to reference the OpenTravel RMA Codelist.</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="ValueWithAttributes">Code</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:simpleContent>
+            <xsd:extension base="ota2-0600:StringTiny">
+                <xsd:attribute name="codeContext" type="ota2-0600:StringTiny" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">Identifies the source authority for the code.</xsd:documentation>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="description" type="ota2-0600:String" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">Description of the code.</xsd:documentation>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="quantity" type="ota2-0600:NonNegativeInteger" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">Specifies the number of the item expressed in the code attribute.</xsd:documentation>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="listURI" type="ota2-0600:String" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">Identifies the location of the code table.</xsd:documentation>
+                    </xsd:annotation>
+                </xsd:attribute>
+            </xsd:extension>
+        </xsd:simpleContent>
+    </xsd:complexType>
+    
+    <xsd:element name="PersonDocument" type="ota2-0600:PersonDocument"/>
+    
+    <xsd:simpleType name="PersonDocument_Simple">
+        <xsd:annotation>
+            <xsd:documentation source="Description">Unique number assigned by authorities to document.</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="CoreObject">PersonDocument</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:restriction base="ota2-0600:String"/>
+    </xsd:simpleType>
+    
+    <xsd:simpleType name="PersonDocument_Simple_List">
+        <xsd:list itemType="ota2-0600:PersonDocument_Simple"/>
+    </xsd:simpleType>
+    
+    <xsd:complexType name="PersonDocument">
+        <xsd:annotation>
+            <xsd:documentation source="Description">Unique number assigned by authorities to document.</xsd:documentation>
+            <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}StringLength1to32</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="CoreObject">PersonDocument</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element minOccurs="0" name="DocType" type="ota2-0400:DocumentType_Enum">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Indicates the type of document (e.g. Passport, Military ID, Drivers License, national ID, Vaccination Certificate). Refer to OpenTravel Code List Document Type (DOC).</xsd:documentation>
+                    <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}OTA_CodeType</xsd:documentation>
+                    <xsd:appinfo>
+                        <otm:Equivalent context="Common">DocType</otm:Equivalent>
+                    </xsd:appinfo>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element minOccurs="0" ref="ota2:ExtensionPoint"/>
+        </xsd:sequence>
+    </xsd:complexType>
+    
+    <xsd:simpleType name="OTA_Code">
+        <xsd:annotation>
+            <xsd:documentation source="Description">Used for codes in the OpenTravel Code tables. Possible values of this pattern are 1, 101, 1001, 101.EQP, 1001.EQP or 1001.EQP.X.</xsd:documentation>
+            <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}string</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="Simple">OTA_Code</otm:OTA2Entity>
+                <otm:Equivalent context="Common">OTA_CodeType</otm:Equivalent>
+                <otm:Example context="Common">2</otm:Example>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:restriction base="xsd:string">
+            <xsd:pattern value="[0-9A-Z]{1,4}(\.[A-Z]{3}(\.X){0,1}){0,1}"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    
+    <xsd:complexType name="Geolocation">
+        <xsd:annotation>
+            <xsd:documentation source="Description">Used to specify the geographic coordinates of a location.</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="ValueWithAttributes">Geolocation</otm:OTA2Entity>
+                <otm:Equivalent context="Common">PositionGroup</otm:Equivalent>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:simpleContent>
+            <xsd:extension base="ota2:Empty">
+                <xsd:attribute name="latitude" type="ota2-0600:StringTiny" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">The measure of the angular distance on a meridian north or south of the equator.</xsd:documentation>
+                        <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}StringLength1to16</xsd:documentation>
+                        <xsd:appinfo>
+                            <otm:Equivalent context="Common">Latitude</otm:Equivalent>
+                        </xsd:appinfo>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="longitude" type="ota2-0600:StringTiny" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">The measure of the angular distance on a meridian east or west of the prime meridian.</xsd:documentation>
+                        <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}StringLength1to16</xsd:documentation>
+                        <xsd:appinfo>
+                            <otm:Equivalent context="Common">Longitude</otm:Equivalent>
+                        </xsd:appinfo>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="altitude" type="ota2-0600:StringTiny" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">The height of an item, typically above sea level.</xsd:documentation>
+                        <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}StringLength1to16</xsd:documentation>
+                        <xsd:appinfo>
+                            <otm:Equivalent context="Common">Altitude</otm:Equivalent>
+                        </xsd:appinfo>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="altitudeUnitOfMeasure_Enum" type="ota2-0400:UnitOfMeasure_Enum" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">Provides the unit of measure for the altitude (e.g., feet, meters, miles, kilometers). Refer to OpenTravel Code List Unit of Measure Code (UOM).</xsd:documentation>
+                        <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}OTA_CodeType</xsd:documentation>
+                        <xsd:appinfo>
+                            <otm:Equivalent context="Common">AltitudeUnitOfMeasureCode</otm:Equivalent>
+                        </xsd:appinfo>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="mapURL" type="xsd:anyURI" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">The URL of a map image.</xsd:documentation>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="formatURL" type="xsd:anyURI" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">The URL to the format for the latitude and longitude for this location.</xsd:documentation>
+                    </xsd:annotation>
+                </xsd:attribute>
+            </xsd:extension>
+        </xsd:simpleContent>
+    </xsd:complexType>
+    
+    <xsd:element abstract="true" name="PersonSubGrp" type="ota2-0600:Person_ID">
+        <xsd:annotation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="BusinessObject">Person</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+    </xsd:element>
+    <xsd:element name="PersonID" substitutionGroup="ota2-0600:PersonSubGrp" type="ota2-0600:Person_ID"/>
+    <xsd:element name="PersonIdentifier" type="ota2-0600:Person_ID"/>
+    <xsd:element name="Person" substitutionGroup="ota2-0600:PersonSubGrp" type="ota2-0600:Person"/>
+    <xsd:element name="PersonSummary" type="ota2-0600:Person"/>
+    
+    <xsd:complexType name="Person_ID">
+        <xsd:annotation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="BusinessObject">Person</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element minOccurs="1" name="Identifier" type="ota2-0600:Identifier">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">A unique identifier defined by the external authority which created this object.</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element maxOccurs="5" minOccurs="0" name="OtherID" type="ota2-0600:Identifier">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">These identifiers are assigned by systems other than the system that generated this record.</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element minOccurs="0" name="PersonRef" type="xsd:IDREF">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Refers to the obj ID on an object defined elsewhere in the current document.</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+        </xsd:sequence>
+        <xsd:attribute name="objID" type="xsd:ID" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">A unique identifier within this document for this object.</xsd:documentation>
+                <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}RPH_Type</xsd:documentation>
+                <xsd:appinfo>
+                    <otm:Equivalent context="Common">RPH</otm:Equivalent>
+                </xsd:appinfo>
+            </xsd:annotation>
+        </xsd:attribute>
+    </xsd:complexType>
+    
+    <xsd:complexType name="Person">
+        <xsd:annotation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="BusinessObject">Person</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:complexContent>
+            <xsd:extension base="ota2-0600:Person_ID">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="1" minOccurs="1" ref="ota2-0600:PersonNameSubGrp">
+                        <xsd:annotation>
+                            <xsd:documentation source="Description">Name information for a person.</xsd:documentation>
+                            <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}PersonNameType</xsd:documentation>
+                            <xsd:appinfo>
+                                <otm:Equivalent context="Common">PersonName</otm:Equivalent>
+                            </xsd:appinfo>
+                        </xsd:annotation>
+                    </xsd:element>
+                    <xsd:element maxOccurs="5" minOccurs="0" ref="ota2-0600:AddressSubGrp">
+                        <xsd:annotation>
+                            <xsd:documentation source="Description">Information about an address that identifies a location for a specific purposes.</xsd:documentation>
+                            <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}AddressInfoType</xsd:documentation>
+                            <xsd:appinfo>
+                                <otm:Equivalent context="Common">Address</otm:Equivalent>
+                            </xsd:appinfo>
+                        </xsd:annotation>
+                    </xsd:element>
+                    <xsd:element maxOccurs="10" minOccurs="0" ref="ota2-0600:TelephoneSubGrp">
+                        <xsd:annotation>
+                            <xsd:documentation source="Description">Information about a telephone number, including the actual number and its usage.</xsd:documentation>
+                            <xsd:documentation source="Implementer">Example value: p = 555-555-5555</xsd:documentation>
+                        </xsd:annotation>
+                    </xsd:element>
+                    <xsd:element maxOccurs="5" minOccurs="0" ref="ota2-0600:Email">
+                        <xsd:annotation>
+                            <xsd:documentation source="Description">Electronic email addresses, in IETF specified format.</xsd:documentation>
+                            <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}EmailType</xsd:documentation>
+                            <xsd:documentation source="Implementer">Example value: p = john.smith@email.com</xsd:documentation>
+                            <xsd:appinfo>
+                                <otm:Equivalent context="Common">Email</otm:Equivalent>
+                            </xsd:appinfo>
+                        </xsd:annotation>
+                    </xsd:element>
+                    <xsd:element minOccurs="0" name="Privacy" type="ota2-0600:Privacy">
+                        <xsd:annotation>
+                            <xsd:documentation source="Description">Allows for control of the sharing of data between parties.</xsd:documentation>
+                        </xsd:annotation>
+                    </xsd:element>
+                    <xsd:element minOccurs="0" name="Comments" type="ota2-0600:TextFree">
+                        <xsd:annotation>
+                            <xsd:documentation source="Description">Textual information about the person.</xsd:documentation>
+                        </xsd:annotation>
+                    </xsd:element>
+                    <xsd:element minOccurs="0" ref="ota2:ExtensionPoint"/>
+                </xsd:sequence>
+                <xsd:attribute name="gender" type="ota2-0400:Gender_Enum" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">The gender of the person.</xsd:documentation>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="maritalStatus_Enum" type="ota2-0400:MaritalStatus_Enum" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">Specifies the marital status of the person.</xsd:documentation>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="birthDate" type="xsd:date" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">The birth date of the person.</xsd:documentation>
+                        <xsd:documentation source="Implementer">AttributeGroup: BirthDateGroup</xsd:documentation>
+                    </xsd:annotation>
+                </xsd:attribute>
+            </xsd:extension>
+        </xsd:complexContent>
+    </xsd:complexType>
+    
+    <xsd:element abstract="true" name="AddressSubGrp" type="ota2-0600:Address">
+        <xsd:annotation>
+            <xsd:documentation source="Description">Provides address information. Unformatted addresses are captured using the simple facet.</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="CoreObject">Address</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+    </xsd:element>
+    <xsd:element name="Address" substitutionGroup="ota2-0600:AddressSubGrp" type="ota2-0600:Address"/>
+    <xsd:element name="AddressSummary" type="ota2-0600:Address"/>
+    <xsd:element name="AddressDetail" substitutionGroup="ota2-0600:AddressSubGrp" type="ota2-0600:Address_Detail"/>
+    
+    <xsd:simpleType name="Address_Simple">
+        <xsd:annotation>
+            <xsd:documentation source="Description">When the address is unformatted (FormattedInd=&amp;When the a&amp;When the address is unformatted (FormattedInd=&quot;false&quot;) these lines will contain free form address details. When the address is formatted and street number and street name must be sent independently, the street number will be sent using StreetNmbr, and the str</xsd:documentation>
+            <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}StringLength1to255</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="CoreObject">Address</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:restriction base="ota2-0600:StringLong"/>
+    </xsd:simpleType>
+    
+    <xsd:simpleType name="Address_Simple_List">
+        <xsd:list itemType="ota2-0600:Address_Simple"/>
+    </xsd:simpleType>
+    
+    <xsd:complexType name="Address">
+        <xsd:annotation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="CoreObject">Address</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element maxOccurs="4" minOccurs="0" name="AddressLine" type="ota2-0600:StringShort">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Address in an unstructured format.</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element maxOccurs="2" minOccurs="0" name="BldgRoom" type="ota2-0600:AddressBldgRoom">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Building name, room, apartment, or suite number.</xsd:documentation>
+                    <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}BldgRoom</xsd:documentation>
+                    <xsd:appinfo>
+                        <otm:Equivalent context="Common">BldgRoom</otm:Equivalent>
+                    </xsd:appinfo>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element maxOccurs="1" minOccurs="0" name="Number" type="ota2-0600:AddressStreetNumber">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">May contain the street number and optionally the street name.</xsd:documentation>
+                    <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}StreetNmbr</xsd:documentation>
+                    <xsd:appinfo>
+                        <otm:Equivalent context="Common">StreetNmbr</otm:Equivalent>
+                    </xsd:appinfo>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element maxOccurs="1" minOccurs="0" name="Street" type="ota2-0600:StringShort">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">May contain the street number when the Street number element is missing.</xsd:documentation>
+                    <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}StringLength1to255</xsd:documentation>
+                    <xsd:appinfo>
+                        <otm:Equivalent context="Common">AddressLine</otm:Equivalent>
+                    </xsd:appinfo>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element maxOccurs="1" minOccurs="0" name="City" type="ota2-0600:StringShort">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">City (e.g., Dublin), town, or postal station (i.e., a postal service territory, often used in a military address).</xsd:documentation>
+                    <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}StringLength1to64</xsd:documentation>
+                    <xsd:appinfo>
+                        <otm:Equivalent context="Common">CityName</otm:Equivalent>
+                    </xsd:appinfo>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element maxOccurs="1" minOccurs="0" name="County" type="ota2-0600:StringShort">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">County or Region Name (e.g., Fairfax).</xsd:documentation>
+                    <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}StringLength1to32</xsd:documentation>
+                    <xsd:appinfo>
+                        <otm:Equivalent context="Common">County</otm:Equivalent>
+                    </xsd:appinfo>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element maxOccurs="1" minOccurs="0" name="StateProv" type="ota2-0600:StateProv">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">State or Province name (e.g., Texas).</xsd:documentation>
+                    <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}StateProvType</xsd:documentation>
+                    <xsd:appinfo>
+                        <otm:Equivalent context="Common">StateProv</otm:Equivalent>
+                    </xsd:appinfo>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element maxOccurs="1" minOccurs="0" name="Country" type="ota2-0600:Country">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Country name (e.g., Ireland).</xsd:documentation>
+                    <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}CountryNameType</xsd:documentation>
+                    <xsd:appinfo>
+                        <otm:Equivalent context="Common">CountryName</otm:Equivalent>
+                    </xsd:appinfo>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element maxOccurs="1" minOccurs="0" name="PostalCode" type="ota2-0600:StringShort">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Post Office Code number.</xsd:documentation>
+                    <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}StringLength1to16</xsd:documentation>
+                    <xsd:appinfo>
+                        <otm:Equivalent context="Common">PostalCode</otm:Equivalent>
+                    </xsd:appinfo>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element minOccurs="0" ref="ota2:ExtensionPoint"/>
+        </xsd:sequence>
+        <xsd:attribute name="role" type="ota2-0600:Enum_AddressRole_Base"/>
+    </xsd:complexType>
+    
+    <xsd:complexType name="Address_Detail">
+        <xsd:annotation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="CoreObject">Address</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:complexContent>
+            <xsd:extension base="ota2-0600:Address">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="Remark" type="ota2-0600:StringText">
+                        <xsd:annotation>
+                            <xsd:documentation source="Description">A remark associated with this address.</xsd:documentation>
+                            <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}StringLength1to128</xsd:documentation>
+                            <xsd:appinfo>
+                                <otm:Equivalent context="Common">Remark</otm:Equivalent>
+                            </xsd:appinfo>
+                        </xsd:annotation>
+                    </xsd:element>
+                    <xsd:element minOccurs="0" name="Privacy" type="ota2-0600:Privacy">
+                        <xsd:annotation>
+                            <xsd:documentation source="Description">Allows for control of the sharing of address information between parties.</xsd:documentation>
+                            <xsd:documentation source="Implementer">AttributeGroup: PrivacyGroup</xsd:documentation>
+                        </xsd:annotation>
+                    </xsd:element>
+                    <xsd:element minOccurs="0" name="Type" type="ota2-0400:CommunicationLocation_Enum">
+                        <xsd:annotation>
+                            <xsd:documentation source="Description">Defines the type of address (e.g. home, business, other). Refer to OpenTravel Code List Communication Location Type (CLT).</xsd:documentation>
+                            <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}OTA_CodeType</xsd:documentation>
+                            <xsd:appinfo>
+                                <otm:Equivalent context="Common">Type</otm:Equivalent>
+                            </xsd:appinfo>
+                        </xsd:annotation>
+                    </xsd:element>
+                    <xsd:element minOccurs="0" name="Use" type="ota2-0400:AddressUse_Enum">
+                        <xsd:annotation>
+                            <xsd:documentation source="Description">Describes the use of the address (e.g. mailing, delivery, billing, etc.). Refer to OpenTravel Code List Address Use Type (AUT).</xsd:documentation>
+                        </xsd:annotation>
+                    </xsd:element>
+                    <xsd:element minOccurs="0" ref="ota2:ExtensionPoint_Detail"/>
+                </xsd:sequence>
+                <xsd:attribute name="language" type="xsd:language" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">Example: en</xsd:documentation>
+                        <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}language</xsd:documentation>
+                        <xsd:appinfo>
+                            <otm:Equivalent context="Common">Language</otm:Equivalent>
+                            <otm:Example context="Common">en</otm:Example>
+                        </xsd:appinfo>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="validInd" type="xsd:boolean" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">If true, this is a valid and complete mailing address that has been verified through an address verification service or previously mailed materials have not been returned.</xsd:documentation>
+                    </xsd:annotation>
+                </xsd:attribute>
+            </xsd:extension>
+        </xsd:complexContent>
+    </xsd:complexType>
+    
+    <xsd:complexType name="Enum_AddressRole">
+        <xsd:annotation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="CoreObject">Address</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:simpleContent>
+            <xsd:extension base="ota2-0600:Enum_AddressRole_Open">
+                <xsd:attribute name="extension" type="ota2:String_EnumExtension"/>
+            </xsd:extension>
+        </xsd:simpleContent>
+    </xsd:complexType>
+    
+    <xsd:simpleType name="Enum_AddressRole_Base">
+        <xsd:restriction base="ota2-0600:Enum_AddressRole_Open">
+            <xsd:enumeration value="Home"/>
+            <xsd:enumeration value="Business"/>
+            <xsd:enumeration value="Destination"/>
+            <xsd:enumeration value="Other"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    
+    <xsd:simpleType name="Enum_AddressRole_Open">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="Home"/>
+            <xsd:enumeration value="Business"/>
+            <xsd:enumeration value="Destination"/>
+            <xsd:enumeration value="Other"/>
+            <xsd:enumeration value="Other_"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    
+    <xsd:element name="Location" type="ota2-0600:Location"/>
+    
+    <xsd:complexType name="Location">
+        <xsd:annotation>
+            <xsd:documentation source="Description">Address and geocoding information for the facility.</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="CoreObject">Location</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element maxOccurs="1" minOccurs="1" ref="ota2-0600:AddressSubGrp">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Public address of the property.</xsd:documentation>
+                    <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}AddressInfoType</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element maxOccurs="1" minOccurs="0" name="Position" type="ota2-0600:Geolocation">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">An element that identifies the geographic position of the facility. The Position element uses the representation defined by ISO Standard 6709 to define a geographic point location.</xsd:documentation>
+                    <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}Position</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element minOccurs="0" ref="ota2:ExtensionPoint"/>
+        </xsd:sequence>
+    </xsd:complexType>
+    
+    <xsd:element name="Email" type="ota2-0600:Email"/>
+    
+    <xsd:simpleType name="Email_Simple">
+        <xsd:annotation>
+            <xsd:documentation source="Description">Just the email address.</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="CoreObject">Email</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:restriction base="ota2-0600:String"/>
+    </xsd:simpleType>
+    
+    <xsd:simpleType name="Email_Simple_List">
+        <xsd:list itemType="ota2-0600:Email_Simple"/>
+    </xsd:simpleType>
+    
+    <xsd:complexType name="Email">
+        <xsd:annotation>
+            <xsd:documentation source="Description">Electronic email addresses, in IETF specified format.</xsd:documentation>
+            <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}StringLength1to128</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="CoreObject">Email</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element minOccurs="1" name="Address" type="ota2-0600:String">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">The email address.  IETF RFC 2821</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element minOccurs="0" name="Type" type="ota2-0400:EmailAddressType_Enum">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Defines the purpose of the e-mail address (e.g. personal, business, listserve). Refer to OpenTravel Code List Email Address Type (EAT).</xsd:documentation>
+                    <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}OTA_CodeType</xsd:documentation>
+                    <xsd:appinfo>
+                        <otm:Equivalent context="Common">EmailType</otm:Equivalent>
+                    </xsd:appinfo>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element minOccurs="0" name="Privacy" type="ota2-0600:Privacy">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Allows for control of the sharing of access data between parties.</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element minOccurs="0" ref="ota2:ExtensionPoint"/>
+        </xsd:sequence>
+        <xsd:attribute name="remark" type="ota2-0600:StringText" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">A remark associated with the e-mail address.</xsd:documentation>
+                <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}StringLength1to128</xsd:documentation>
+                <xsd:appinfo>
+                    <otm:Equivalent context="Common">Remark</otm:Equivalent>
+                </xsd:appinfo>
+            </xsd:annotation>
+        </xsd:attribute>
+        <xsd:attribute name="textFormat" type="ota2-0600:StringShort" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">Example: text/plain</xsd:documentation>
+                <xsd:documentation source="Implementer">LocalAnonymousType: EmailType_TextFormat</xsd:documentation>
+                <xsd:appinfo>
+                    <otm:Equivalent context="Common">TextFormat</otm:Equivalent>
+                </xsd:appinfo>
+            </xsd:annotation>
+        </xsd:attribute>
+        <xsd:attribute name="validInd" type="xsd:boolean" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">If true, this is a valid email address that has been system verified via a successful email transmission.</xsd:documentation>
+                <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}boolean</xsd:documentation>
+            </xsd:annotation>
+        </xsd:attribute>
+        <xsd:attribute name="defaultInd" type="xsd:boolean" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">If true, this identifies this is the default email address.</xsd:documentation>
+                <xsd:documentation source="Implementer">AttributeGroup: DefaultIndGroup</xsd:documentation>
+            </xsd:annotation>
+        </xsd:attribute>
+    </xsd:complexType>
+    
+    <xsd:simpleType name="DateTime">
+        <xsd:annotation>
+            <xsd:documentation source="Description">XSD DateTime allows either a time-zone specification or allows the time-zone to be omitted. 
+XSD DateTime allows either a time-zone specification or allows the time-zone to be omitted. 
+XSD DateTime allows either a time-zone specification or allows the time-zone to be omitted. 
+XSD DateTime allows either a time-zone specification or allows the time-zone to be omitted. 
+XSD DateT</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="Simple">DateTime</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:restriction base="xsd:dateTime"/>
+    </xsd:simpleType>
+    
+    <xsd:simpleType name="String">
+        <xsd:annotation>
+            <xsd:documentation source="Description">A string with a minimum length of 0 and a maximum length of 512.</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="Simple">String</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:restriction base="xsd:string">
+            <xsd:maxLength value="512"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    
+    <xsd:simpleType name="StringLong">
+        <xsd:annotation>
+            <xsd:documentation source="Description">A long string  
+A long string  
+A long string  
+A long string</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="Simple">StringLong</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:restriction base="xsd:string">
+            <xsd:maxLength value="4096"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    
+    <xsd:simpleType name="StringShort">
+        <xsd:annotation>
+            <xsd:documentation source="Description">A short string  
+A short string  
+A short string  
+A short strin</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="Simple">StringShort</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:restriction base="xsd:string">
+            <xsd:maxLength value="128"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    
+    <xsd:simpleType name="StringText">
+        <xsd:annotation>
+            <xsd:documentation source="Description">A string intended for free text 
+A string intended for free text 
+A string inte</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="Simple">StringText</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:restriction base="xsd:string">
+            <xsd:maxLength value="4096"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    
+    <xsd:simpleType name="StringTiny">
+        <xsd:annotation>
+            <xsd:documentation source="Description">A tiny string  
+A tiny string  
+A tiny string  
+A tiny string</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="Simple">StringTiny</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:restriction base="xsd:string">
+            <xsd:maxLength value="32"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    
+    <xsd:element name="MultimediaDescription" type="ota2-0600:MultimediaDescription"/>
+    
+    <xsd:complexType name="MultimediaDescription">
+        <xsd:annotation>
+            <xsd:documentation source="Description">Warning:  To be redesigned in the next release.  The description associated with the video in a specific language.</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="CoreObject">MultimediaDescription</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element maxOccurs="99" minOccurs="1" ref="ota2-0600:FormattedTextSubSection">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Subsection formatted text information.</xsd:documentation>
+                    <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}FormattedTextSubSectionType</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element minOccurs="0" ref="ota2:ExtensionPoint"/>
+        </xsd:sequence>
+        <xsd:attribute name="title" type="ota2-0600:StringShort" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">This attribute may be used to provide a title for the formatted free text, for example, Driving Directions. Each of the sub sections that are defined to be a part of the formatted text would provide detailed information about the subject identified by the title.</xsd:documentation>
+                <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}StringLength1to64</xsd:documentation>
+            </xsd:annotation>
+        </xsd:attribute>
+        <xsd:attribute name="language" type="xsd:language" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">The language in which the content is provided.</xsd:documentation>
+                <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}language</xsd:documentation>
+                <xsd:appinfo>
+                    <otm:Example context="Common">en</otm:Example>
+                </xsd:appinfo>
+            </xsd:annotation>
+        </xsd:attribute>
+        <xsd:attribute name="caption" type="ota2-0600:StringShort" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">Example:  The Empire State Building at sunset.</xsd:documentation>
+                <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}StringLength1to128</xsd:documentation>
+                <xsd:documentation source="Implementer">Example value: ca1 = The Empire State Building at sunset.</xsd:documentation>
+                <xsd:documentation source="Implementer">Example value: tns = The Empire State Building at sunset.</xsd:documentation>
+                <xsd:appinfo>
+                    <otm:Equivalent context="Common">Caption</otm:Equivalent>
+                    <otm:Example context="Common">The Empire State Building at sunset.</otm:Example>
+                </xsd:appinfo>
+            </xsd:annotation>
+        </xsd:attribute>
+    </xsd:complexType>
+    
+    <xsd:complexType name="MultimediaDetails">
+        <xsd:annotation>
+            <xsd:documentation source="Description">Warning:  To be redesigned in the next release. The title of the multimedia object.</xsd:documentation>
+            <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}StringLength1to64</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="ValueWithAttributes">MultimediaDetails</otm:OTA2Entity>
+                <otm:Equivalent context="Common">MultimediaDescriptionGroup</otm:Equivalent>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:simpleContent>
+            <xsd:extension base="ota2-0600:StringShort">
+                <xsd:attribute name="author" type="ota2-0600:StringShort" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">The author of the multimedia object.</xsd:documentation>
+                        <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}StringLength1to64</xsd:documentation>
+                        <xsd:appinfo>
+                            <otm:Equivalent context="Common">Author</otm:Equivalent>
+                        </xsd:appinfo>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="copyrightNotice" type="ota2-0600:StringShort" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">A copyright notice for the multimedia object.</xsd:documentation>
+                        <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}StringLength1to64</xsd:documentation>
+                        <xsd:appinfo>
+                            <otm:Equivalent context="Common">CopyrightNotice</otm:Equivalent>
+                        </xsd:appinfo>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="copyrightOwner" type="ota2-0600:StringShort" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">Owner of the copyright for the multimedia content.</xsd:documentation>
+                        <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}StringLength1to64</xsd:documentation>
+                        <xsd:appinfo>
+                            <otm:Equivalent context="Common">CopyrightOwner</otm:Equivalent>
+                        </xsd:appinfo>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="copyrightStart" type="ota2-0600:DateTime" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">The start date for which the multimedia content rights are claimed.</xsd:documentation>
+                        <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}DateOrDateTimeType</xsd:documentation>
+                        <xsd:appinfo>
+                            <otm:Equivalent context="Common">CopyrightStart</otm:Equivalent>
+                        </xsd:appinfo>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="copyrightEnd" type="ota2-0600:DateTime" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">The end date for which the multimedia content rights are claimed.</xsd:documentation>
+                        <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}DateOrDateTimeType</xsd:documentation>
+                        <xsd:appinfo>
+                            <otm:Equivalent context="Common">CopyrightEnd</otm:Equivalent>
+                        </xsd:appinfo>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="effectiveStart" type="ota2-0600:DateTime" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">The start date for which the content is considered valid.</xsd:documentation>
+                        <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}DateOrDateTimeType</xsd:documentation>
+                        <xsd:appinfo>
+                            <otm:Equivalent context="Common">EffectiveStart</otm:Equivalent>
+                        </xsd:appinfo>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="effectiveEnd" type="ota2-0600:DateTime" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">The end date for which the content is considered valid.</xsd:documentation>
+                        <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}DateOrDateTimeType</xsd:documentation>
+                        <xsd:appinfo>
+                            <otm:Equivalent context="Common">EffectiveEnd</otm:Equivalent>
+                        </xsd:appinfo>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="applicableStart" type="xsd:date" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">Start month and day or date for which the multimedia content is relevent (e.g. the start of a season or the start of an event). When a year is not used (i.e. only the month and day) it signifies a recurring event.</xsd:documentation>
+                        <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}DateOrMonthDay</xsd:documentation>
+                        <xsd:appinfo>
+                            <otm:Equivalent context="Common">ApplicableStart</otm:Equivalent>
+                        </xsd:appinfo>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="applicableEnd" type="xsd:date" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">End month and day or date for which the multimedia content is relevent (e.g. the end of a season or the start of an event). When a year is not used (i.e. only the month and day) it signifies a recurring event.</xsd:documentation>
+                        <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}DateOrMonthDay</xsd:documentation>
+                        <xsd:appinfo>
+                            <otm:Equivalent context="Common">ApplicableEnd</otm:Equivalent>
+                        </xsd:appinfo>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="dimensionCategory" type="ota2-0500:StringTiny" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">Associates the image size to a given category (e.g., 70x70, 100x100, 480x480, thumbnail). For example, if an image with a dimension of 72x73 is sent, it may be categorized as a 70x70 image.</xsd:documentation>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="sortOrder" type="xsd:positiveInteger" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">Used to define the display order.</xsd:documentation>
+                    </xsd:annotation>
+                </xsd:attribute>
+            </xsd:extension>
+        </xsd:simpleContent>
+    </xsd:complexType>
+    
+    <xsd:element abstract="true" name="ImageSubGrp" type="ota2-0600:Image_ID">
+        <xsd:annotation>
+            <xsd:documentation source="Description">Warning:  This will be redesigned in the next release.</xsd:documentation>
+            <xsd:documentation source="Implementer">Extension: VideoItemType</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="BusinessObject">Image</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+    </xsd:element>
+    <xsd:element name="ImageID" substitutionGroup="ota2-0600:ImageSubGrp" type="ota2-0600:Image_ID"/>
+    <xsd:element name="ImageIdentifier" type="ota2-0600:Image_ID"/>
+    <xsd:element name="Image" substitutionGroup="ota2-0600:ImageSubGrp" type="ota2-0600:Image"/>
+    <xsd:element name="ImageSummary" type="ota2-0600:Image"/>
+    
+    <xsd:complexType name="Image_ID">
+        <xsd:annotation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="BusinessObject">Image</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element minOccurs="0" name="Identifier" type="ota2-0600:Identifier">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">A unique identifier defined by an external authority for this object.</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element minOccurs="0" name="ImageRef" type="xsd:IDREF">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Refers to the obj ID on an object defined elsewhere in the current document.</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+        </xsd:sequence>
+        <xsd:attribute name="objID" type="xsd:ID" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">A unique identifier within this document for this object.</xsd:documentation>
+            </xsd:annotation>
+        </xsd:attribute>
+    </xsd:complexType>
+    
+    <xsd:complexType name="Image">
+        <xsd:annotation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="BusinessObject">Image</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:complexContent>
+            <xsd:extension base="ota2-0600:Image_ID">
+                <xsd:sequence>
+                    <xsd:element maxOccurs="1" minOccurs="0" name="URL" type="xsd:anyURI">
+                        <xsd:annotation>
+                            <xsd:documentation source="Description">URL of the multimedia item for a specific format.</xsd:documentation>
+                            <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}anyURI</xsd:documentation>
+                        </xsd:annotation>
+                    </xsd:element>
+                    <xsd:element minOccurs="0" name="Details" type="ota2-0600:MultimediaDetails">
+                        <xsd:annotation>
+                            <xsd:documentation source="Description">Metadata about the multimedia</xsd:documentation>
+                        </xsd:annotation>
+                    </xsd:element>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" ref="ota2-0600:MultimediaDescription">
+                        <xsd:annotation>
+                            <xsd:documentation source="Description">Descriptions of the Image in different languages</xsd:documentation>
+                        </xsd:annotation>
+                    </xsd:element>
+                    <xsd:element minOccurs="0" name="DateTimeStamp" type="ota2-0600:DateTimeStamp">
+                        <xsd:annotation>
+                            <xsd:documentation source="Description">Creation and modification information for this video item.</xsd:documentation>
+                            <xsd:documentation source="Implementer">AttributeGroup: DateTimeStampGroup</xsd:documentation>
+                        </xsd:annotation>
+                    </xsd:element>
+                    <xsd:element minOccurs="0" ref="ota2-0600:Email">
+                        <xsd:annotation>
+                            <xsd:documentation source="Description">TODO - (seems like a contact object would be good, this was a string) Example:  email address - John@company.com</xsd:documentation>
+                            <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}string</xsd:documentation>
+                            <xsd:documentation source="Implementer">Example value: ca1 = John@company.com</xsd:documentation>
+                            <xsd:documentation source="Implementer">Example value: tns = John@company.com</xsd:documentation>
+                        </xsd:annotation>
+                    </xsd:element>
+                    <xsd:element minOccurs="0" name="Dimensions" type="ota2-0600:Dimensions">
+                        <xsd:annotation>
+                            <xsd:documentation source="Description">Describes the dimensions of the image.</xsd:documentation>
+                        </xsd:annotation>
+                    </xsd:element>
+                    <xsd:element minOccurs="0" name="File" type="ota2-0600:File">
+                        <xsd:annotation>
+                            <xsd:documentation source="Description">Properties of the file containing the image.</xsd:documentation>
+                        </xsd:annotation>
+                    </xsd:element>
+                    <xsd:element minOccurs="0" name="Geolocation" type="ota2-0600:Geolocation">
+                        <xsd:annotation>
+                            <xsd:documentation source="Description">Provides the location of the subject of the image.</xsd:documentation>
+                        </xsd:annotation>
+                    </xsd:element>
+                    <xsd:element minOccurs="0" ref="ota2:ExtensionPoint"/>
+                </xsd:sequence>
+                <xsd:attribute name="version" type="xsd:string" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">The version of the video item.</xsd:documentation>
+                        <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}string</xsd:documentation>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="format" type="ota2-0600:OTA_Code" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">The code associated with the format of the multimedia item. Refer to OpenTravel Code list Content Format Code (CFC).</xsd:documentation>
+                        <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}OTA_CodeType</xsd:documentation>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="dimensionCategory" type="ota2-0600:StringTiny" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">Associates the image size to a given category (e.g., 70x70, 100x100, 480x480, thumbnail). For example, if an image with a dimension of 72x73 is sent, it may be categorized as a 70x70 image.</xsd:documentation>
+                        <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}StringLength1to16</xsd:documentation>
+                        <xsd:documentation source="Implementer">Example value: ca1 = 100x100</xsd:documentation>
+                        <xsd:documentation source="Implementer">Example value: tns = 100x100</xsd:documentation>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="sort" type="xsd:positiveInteger" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">Example: 1</xsd:documentation>
+                        <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}positiveInteger</xsd:documentation>
+                        <xsd:documentation source="Implementer">Example value: ca1 = !</xsd:documentation>
+                        <xsd:documentation source="Implementer">Example value: tns = !</xsd:documentation>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="resolution" type="xsd:positiveInteger" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">Example: 600</xsd:documentation>
+                        <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}positiveInteger</xsd:documentation>
+                        <xsd:documentation source="Implementer">Example value: ca1 = 600</xsd:documentation>
+                        <xsd:documentation source="Implementer">Example value: tns = 600</xsd:documentation>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="colorSpace" type="ota2-0600:StringShort" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">Implementers: A color model is an abstract mathematical model describing the way colors can be represented as multiples of numbers, typically as three or four values or color components.</xsd:documentation>
+                        <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}StringLength1to64</xsd:documentation>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="originalIndicatorInd" type="xsd:boolean" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">When true, the image is the original file and format. When false, the image is not the original file and format.</xsd:documentation>
+                    </xsd:annotation>
+                </xsd:attribute>
+            </xsd:extension>
+        </xsd:complexContent>
+    </xsd:complexType>
+    
+    <xsd:element name="FormattedTextSubSection" type="ota2-0600:FormattedTextSubSection"/>
+    
+    <xsd:complexType name="FormattedTextSubSection">
+        <xsd:annotation>
+            <xsd:documentation source="Description">Used to provide subsection formatted text information.</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="CoreObject">FormattedTextSubSection</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element maxOccurs="99" minOccurs="1" ref="ota2-0600:TextParagraph">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Details and content of a paragraph for a formatted text message.</xsd:documentation>
+                    <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}ParagraphType</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element minOccurs="0" ref="ota2:ExtensionPoint"/>
+        </xsd:sequence>
+        <xsd:attribute name="subTitle" type="ota2-0600:StringShort" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">This attribute may be used to provide a title for a sub-section of the formatted free text. A sub-section may have multiple related paragraphs of information. For example, if used to provide driving directions there may be multiple paragraphs, and these paragraphs may be grouped into a sub-section called &amp;This attribute may be used &amp;This attribute may be used to provide a t&amp;This attribute may be used &amp;This attribute may be used to provide a title for a sub-section of the formatted free text. A sub-section</xsd:documentation>
+                <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}StringLength1to64</xsd:documentation>
+            </xsd:annotation>
+        </xsd:attribute>
+        <xsd:attribute name="subCode" type="ota2-0600:StringTiny" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">An optional code that may be assigned to this sub-section of formatted free text.</xsd:documentation>
+                <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}StringLength1to8</xsd:documentation>
+            </xsd:annotation>
+        </xsd:attribute>
+        <xsd:attribute name="subSectionNumber" type="xsd:positiveInteger" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">This attribute may be used when there is a need to number all of the sub-sections of information that is to be presented.</xsd:documentation>
+                <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}Numeric1to999</xsd:documentation>
+            </xsd:annotation>
+        </xsd:attribute>
+    </xsd:complexType>
+    
+    <xsd:element name="LoyaltyProgram" type="ota2-0600:LoyaltyProgram"/>
+    
+    <xsd:complexType name="LoyaltyProgram">
+        <xsd:annotation>
+            <xsd:documentation source="Description">Membership ID that is assigned to an individual.</xsd:documentation>
+            <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}StringLength0to32</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="CoreObject">LoyaltyProgram</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element minOccurs="0" name="ProgramCode" type="ota2-0600:Code">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Identification of the loyalty program by code.</xsd:documentation>
+                    <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}StringLength1to16</xsd:documentation>
+                    <xsd:appinfo>
+                        <otm:Equivalent context="Common">ProgramCode</otm:Equivalent>
+                    </xsd:appinfo>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element minOccurs="0" name="TravelSector" type="ota2-0400:TravelSector_Enum">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Identifies the travel sector for the loyalty program.</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element minOccurs="0" ref="ota2:ExtensionPoint"/>
+        </xsd:sequence>
+        <xsd:attribute name="id" type="ota2-0600:StringShort" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">Membership ID that is assigned to an individual.</xsd:documentation>
+            </xsd:annotation>
+        </xsd:attribute>
+        <xsd:attribute name="loyaltyLevel" type="ota2-0600:StringTiny" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">Indicates special privileges in program assigned to individual.</xsd:documentation>
+                <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}StringLength1to16</xsd:documentation>
+                <xsd:appinfo>
+                    <otm:Equivalent context="Common">LoyaltyLevel</otm:Equivalent>
+                    <otm:Example context="Common">Platinum</otm:Example>
+                </xsd:appinfo>
+            </xsd:annotation>
+        </xsd:attribute>
+        <xsd:attribute name="primaryInd" type="xsd:boolean" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">When true, indicates this is the primary loyalty program and when absent or false, indicates this is not the primary loyalty program.</xsd:documentation>
+            </xsd:annotation>
+        </xsd:attribute>
+    </xsd:complexType>
+    
+    <xsd:element abstract="true" name="Feature" type="ota2-0600:Feature">
+        <xsd:annotation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="ChoiceObject">Feature</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+    </xsd:element>
+    <xsd:element name="FeatureAccess" substitutionGroup="ota2-0600:Feature" type="ota2-0600:Feature_Access"/>
+    <xsd:element name="FeatureSecure" substitutionGroup="ota2-0600:Feature" type="ota2-0600:Feature_Secure"/>
+    
+    <xsd:complexType abstract="true" name="Feature">
+        <xsd:annotation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="ChoiceObject">Feature</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element minOccurs="0" ref="ota2-0600:Description">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">A description of the feature.</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element minOccurs="0" name="Proximity" type="ota2-0400:Proximity_Enum">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Specifies the location of the feature (e.g. onsite, offsite, both).</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element minOccurs="0" ref="ota2:ExtensionPoint"/>
+        </xsd:sequence>
+        <xsd:attribute name="quantity" type="ota2-0600:NonNegativeInteger" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">Provides the quantity of the amenity in the room. When zero, the amenity is either unavailable or not allowed.</xsd:documentation>
+            </xsd:annotation>
+        </xsd:attribute>
+    </xsd:complexType>
+    
+    <xsd:complexType name="Feature_Access">
+        <xsd:annotation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="ChoiceObject">Feature</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:complexContent>
+            <xsd:extension base="ota2-0600:Feature">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="AccessibilityFeature" type="ota2-0400:DisabilityFeature_Enum">
+                        <xsd:annotation>
+                            <xsd:documentation source="Description">A hotel accessibility feature.</xsd:documentation>
+                        </xsd:annotation>
+                    </xsd:element>
+                    <xsd:element minOccurs="0" ref="ota2:ExtensionPoint_Choice"/>
+                </xsd:sequence>
+            </xsd:extension>
+        </xsd:complexContent>
+    </xsd:complexType>
+    
+    <xsd:complexType name="Feature_Secure">
+        <xsd:annotation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="ChoiceObject">Feature</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:complexContent>
+            <xsd:extension base="ota2-0600:Feature">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="SecurityFeature" type="ota2-0400:SecurityFeature_Enum">
+                        <xsd:annotation>
+                            <xsd:documentation source="Description">A security feature.</xsd:documentation>
+                        </xsd:annotation>
+                    </xsd:element>
+                    <xsd:element minOccurs="0" ref="ota2:ExtensionPoint_Choice"/>
+                </xsd:sequence>
+            </xsd:extension>
+        </xsd:complexContent>
+    </xsd:complexType>
+    
+    <xsd:element abstract="true" name="AmountSubGrp" type="ota2-0600:Amount">
+        <xsd:annotation>
+            <xsd:documentation source="Description">Price of an item and information on how this price was calculated, for example, a daily rate multiplied by the number of players, a percentage, etc.</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="CoreObject">Amount</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+    </xsd:element>
+    <xsd:element name="Amount" substitutionGroup="ota2-0600:AmountSubGrp" type="ota2-0600:Amount"/>
+    <xsd:element name="AmountSummary" type="ota2-0600:Amount"/>
+    <xsd:element name="AmountDetail" substitutionGroup="ota2-0600:AmountSubGrp" type="ota2-0600:Amount_Detail"/>
+    
+    <xsd:element abstract="true" name="PriceSubGrp" type="ota2-0600:Amount">
+        <xsd:annotation>
+            <xsd:documentation source="Description">Price of an item and information on how this price was calculated, for example, a daily rate multiplied by the number of players, a percentage, etc.</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="CoreObject">Amount</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+    </xsd:element>
+    <xsd:element name="Price" substitutionGroup="ota2-0600:PriceSubGrp" type="ota2-0600:Amount"/>
+    <xsd:element name="PriceSummary" type="ota2-0600:Amount"/>
+    <xsd:element name="PriceDetail" substitutionGroup="ota2-0600:PriceSubGrp" type="ota2-0600:Amount_Detail"/>
+    
+    <xsd:simpleType name="Amount_Simple">
+        <xsd:annotation>
+            <xsd:documentation source="Description">The total for a specific item in a calculation.</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="CoreObject">Amount</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:restriction base="ota2-0600:Money"/>
+    </xsd:simpleType>
+    
+    <xsd:simpleType name="Amount_Simple_List">
+        <xsd:list itemType="ota2-0600:Amount_Simple"/>
+    </xsd:simpleType>
+    
+    <xsd:complexType name="Amount">
+        <xsd:annotation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="CoreObject">Amount</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element minOccurs="0" name="Total" type="ota2-0600:CurrencyAmount">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">The total for a specific item in a calculation.</xsd:documentation>
+                    <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}Money</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element minOccurs="0" name="ChargeUnit" type="ota2-0400:ChargeUnit_Enum">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Used to indicate what the cost is based on (per room, per room per night, etc).</xsd:documentation>
+                    <xsd:documentation source="Implementer">LocalAnonymousType: TeeTimeType_Applicability</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element minOccurs="0" name="ChargeFrequency" type="ota2-0400:ChargeUnit_Enum">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">The frequency in which the charge is applied (e.g. per night, per stay).</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element minOccurs="0" ref="ota2:ExtensionPoint"/>
+        </xsd:sequence>
+        <xsd:attribute name="unitPrice" type="ota2-0600:Money" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">This is used in conjunction with UnitName to specify the charge per unit as defined by UnitName (e.g., if UnitPrice=&amp;This is &amp;This is used in con&amp;This is &amp;This is used in conjunction with UnitName</xsd:documentation>
+                <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}Money</xsd:documentation>
+            </xsd:annotation>
+        </xsd:attribute>
+        <xsd:attribute name="unitName" type="ota2-0600:StringTiny" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">The UnitName attribute provides the unit on which an item charge may be based when purchasing a round of golf.</xsd:documentation>
+                <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}StringLength1to32</xsd:documentation>
+            </xsd:annotation>
+        </xsd:attribute>
+        <xsd:attribute name="quantity" type="ota2-0600:NonNegativeInteger" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">This is used in conjunction with UnitName to specify the quantity of units as defined by UnitName (e.g., if Quantity=&amp;This i&amp;This is used in con&amp;This is &amp;This is used in conjunction </xsd:documentation>
+                <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}Numeric1to99</xsd:documentation>
+            </xsd:annotation>
+        </xsd:attribute>
+        <xsd:attribute name="percentage" type="ota2-0600:Percent" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">Provides the ability to define a particular percentage.</xsd:documentation>
+                <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}Percentage</xsd:documentation>
+                <xsd:appinfo>
+                    <otm:Example context="Common">10</otm:Example>
+                </xsd:appinfo>
+            </xsd:annotation>
+        </xsd:attribute>
+        <xsd:attribute name="description" type="ota2-0600:StringShort" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">Description of the priced item.</xsd:documentation>
+            </xsd:annotation>
+        </xsd:attribute>
+    </xsd:complexType>
+    
+    <xsd:complexType name="Amount_Detail">
+        <xsd:annotation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="CoreObject">Amount</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:complexContent>
+            <xsd:extension base="ota2-0600:Amount">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" ref="ota2:ExtensionPoint_Detail"/>
+                </xsd:sequence>
+                <xsd:attribute name="maxQuantity" type="ota2-0600:NonNegativeInteger" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">This is used in conjunction with UnitName to specify the maximum quantity of units as defined by UnitName.</xsd:documentation>
+                        <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}Numeric1to999</xsd:documentation>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="chargeUnitExempt" type="ota2-0600:NonNegativeInteger" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">Number of units permitted before charges are applied (e.g., more than 4 persons).</xsd:documentation>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="chargeFrequencyExempt" type="ota2-0600:NonNegativeInteger" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">ChargeFrequency exemptions before charges are applied (e.g. after 2 nights).</xsd:documentation>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="maxChargeUnitApplies" type="ota2-0600:NonNegativeInteger" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">Maximum number of Units for which the charge will be applied (e.g., waive charges above 10 rooms).</xsd:documentation>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="maxChargeFrequencyApplies" type="ota2-0600:NonNegativeInteger" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">Maximum number of times the charge will be applied (e.g. waive charges above 30 nights).</xsd:documentation>
+                    </xsd:annotation>
+                </xsd:attribute>
+            </xsd:extension>
+        </xsd:complexContent>
+    </xsd:complexType>
+    
+    <xsd:element name="Ancillary" type="ota2-0600:Ancillary"/>
+    
+    <xsd:simpleType name="Ancillary_Simple">
+        <xsd:annotation>
+            <xsd:documentation source="Description">The ancillary description.</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="CoreObject">Ancillary</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:restriction base="ota2-0600:StringShort"/>
+    </xsd:simpleType>
+    
+    <xsd:simpleType name="Ancillary_Simple_List">
+        <xsd:list itemType="ota2-0600:Ancillary_Simple"/>
+    </xsd:simpleType>
+    
+    <xsd:complexType name="Ancillary">
+        <xsd:annotation>
+            <xsd:documentation source="Description">Identifies and describes and ancillary.   An ancillary is offered in conjunction with a product or service and may incur a separate charge unless the included indicator is present and true.  These are typically items that can be easily added to or removed from a room.</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="CoreObject">Ancillary</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element minOccurs="0" name="PricingType" type="ota2-0400:ChargeUnit_Enum">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Defines how the ancillary is priced, such as per person or per ancillary.</xsd:documentation>
+                    <xsd:documentation source="Implementer">LocalAnonymousType: GolfAmenityType_PricingType</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element minOccurs="0" name="Code" type="ota2-0600:Code">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">A code for the ancillary or amenity.</xsd:documentation>
+                    <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}string</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element minOccurs="0" name="Proximity" type="ota2-0400:Proximity_Enum">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Specifies the location of the amenity (e.g. onsite, offsite, both).</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element minOccurs="0" ref="ota2:ExtensionPoint"/>
+        </xsd:sequence>
+        <xsd:attribute name="name" type="ota2-0600:String" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">The name of the ancillary. (Ex. Golfcart)</xsd:documentation>
+                <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}string</xsd:documentation>
+            </xsd:annotation>
+        </xsd:attribute>
+        <xsd:attribute name="description" type="ota2-0600:StringShort" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">The ancillary description.</xsd:documentation>
+            </xsd:annotation>
+        </xsd:attribute>
+        <xsd:attribute name="includedInd" type="xsd:boolean" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">If TRUE, this is included with the purchase.</xsd:documentation>
+            </xsd:annotation>
+        </xsd:attribute>
+        <xsd:attribute name="orderableInd" type="xsd:boolean" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">If TRUE, this ancillary may be ordered.</xsd:documentation>
+            </xsd:annotation>
+        </xsd:attribute>
+    </xsd:complexType>
+    
+    <xsd:element name="Amenity" type="ota2-0600:Amenity"/>
+    
+    <xsd:simpleType name="Amenity_Simple">
+        <xsd:annotation>
+            <xsd:documentation source="Description">The amenity description.</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="CoreObject">Amenity</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:restriction base="ota2-0600:StringShort"/>
+    </xsd:simpleType>
+    
+    <xsd:simpleType name="Amenity_Simple_List">
+        <xsd:list itemType="ota2-0600:Amenity_Simple"/>
+    </xsd:simpleType>
+    
+    <xsd:complexType name="Amenity">
+        <xsd:annotation>
+            <xsd:documentation source="Description">Identifies and describes an amenity.  An amenity is defined as product or service offered at no charge.  These are items that could be easily added or removed from the room such as a hairdryer, feather pillows or shampoo.</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="CoreObject">Amenity</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element minOccurs="0" name="Code" type="ota2-0600:Code">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">A code for the amenity.</xsd:documentation>
+                    <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}string</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element minOccurs="0" name="Proximity" type="ota2-0400:Proximity_Enum">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Specifies the location of the amenity (e.g. onsite, offsite, both).</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element minOccurs="0" ref="ota2:ExtensionPoint"/>
+        </xsd:sequence>
+        <xsd:attribute name="name" type="ota2-0600:String" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">The name of the amenity.  (Ex. Feather Pillow)</xsd:documentation>
+                <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}string</xsd:documentation>
+            </xsd:annotation>
+        </xsd:attribute>
+        <xsd:attribute name="description" type="ota2-0600:StringShort" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">The amenity description.</xsd:documentation>
+            </xsd:annotation>
+        </xsd:attribute>
+    </xsd:complexType>
+    
+    <xsd:complexType name="Dimensions">
+        <xsd:annotation>
+            <xsd:documentation source="Description">Defines the dimensions of an object.</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="ValueWithAttributes">Dimensions</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:simpleContent>
+            <xsd:extension base="ota2:Empty">
+                <xsd:attribute name="unitOfMeasureCode" type="ota2-0600:OTA_Code" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">The unit of measure associated with all the dimensions of the multimedia item. Refer to OpenTravel Code list Unit of Measure (UOM).</xsd:documentation>
+                        <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}OTA_CodeType</xsd:documentation>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="width" type="xsd:positiveInteger" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">The width of the item (unit specified by unit of measure).</xsd:documentation>
+                        <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}positiveInteger</xsd:documentation>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="height" type="xsd:positiveInteger" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">The height of the item (unit specified by unit of measure).</xsd:documentation>
+                        <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}positiveInteger</xsd:documentation>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="area" type="xsd:positiveInteger" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">The area of the item, such as the area of a meeting room (unit specified by unit of measure).</xsd:documentation>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="length" type="xsd:positiveInteger" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">The length of the item (unit specified by unit of measure).</xsd:documentation>
+                    </xsd:annotation>
+                </xsd:attribute>
+            </xsd:extension>
+        </xsd:simpleContent>
+    </xsd:complexType>
+    
+    <xsd:complexType name="File">
+        <xsd:annotation>
+            <xsd:documentation source="Description">Properties of a file.</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="ValueWithAttributes">File</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:simpleContent>
+            <xsd:extension base="ota2:Empty">
+                <xsd:attribute name="name" type="ota2-0600:StringShort" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">The name of the multimedia  file.</xsd:documentation>
+                        <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}StringLength1to64</xsd:documentation>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="size" type="xsd:positiveInteger" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">The size of the multimedia file in bytes.</xsd:documentation>
+                        <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}positiveInteger</xsd:documentation>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="originalName" type="ota2-0600:StringShort" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">Example:  394820</xsd:documentation>
+                        <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}StringLength1to64</xsd:documentation>
+                        <xsd:documentation source="Implementer">Example value: ca1 = 394820</xsd:documentation>
+                        <xsd:documentation source="Implementer">Example value: tns = 394820</xsd:documentation>
+                    </xsd:annotation>
+                </xsd:attribute>
+            </xsd:extension>
+        </xsd:simpleContent>
+    </xsd:complexType>
+    
+    <xsd:element name="Fee" type="ota2-0600:Fee"/>
+    
+    <xsd:complexType name="Fee">
+        <xsd:annotation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="CoreObject">Fee</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element minOccurs="0" ref="ota2-0600:PriceSubGrp">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">The breakdown of the price associated with the fee.</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element minOccurs="0" name="FeeType" type="ota2-0400:FeeType_Enum">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Identifies the fee (e.g.,agency fee, municipality fee).</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element minOccurs="0" ref="ota2-0600:Description">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Description of the fee.</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element minOccurs="0" ref="ota2-0600:FeeDetail">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Detailed information regarding the fee.</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element minOccurs="0" ref="ota2:ExtensionPoint"/>
+        </xsd:sequence>
+        <xsd:attribute name="whenCollected" type="ota2-0500:WhenCollected_Enum" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">Specifies when the fee is collected (e.g. At time of booking, On property).</xsd:documentation>
+            </xsd:annotation>
+        </xsd:attribute>
+        <xsd:attribute name="taxExcludedInd" type="xsd:boolean" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">When true, tax is excluded from the price.</xsd:documentation>
+            </xsd:annotation>
+        </xsd:attribute>
+    </xsd:complexType>
+    
+    <xsd:element name="Tax" type="ota2-0600:Tax"/>
+    
+    <xsd:complexType name="Tax">
+        <xsd:annotation>
+            <xsd:documentation source="Description">An applicable tax. It allows for a percentage or a flat amount. If one field is used, the other should not be used since logically taxes should be calculated in only one of the two ways.</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="CoreObject">Tax</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element minOccurs="0" ref="ota2-0600:AmountSubGrp">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">The breakdown of the tax including either the amount or percent of the tax.</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element minOccurs="0" name="EffectiveExpire" type="ota2-0600:DateEffectiveExpire">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Provides the effective and expiry dates for the tax.</xsd:documentation>
+                    <xsd:documentation source="Implementer">AttributeGroup: EffectiveExpireOptionalDateGroup</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element minOccurs="0" name="TaxType_Enum" type="ota2-0400:TaxType_Enum">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Identifies the tax (eg. Sales Tax, State Tax)</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element minOccurs="0" ref="ota2:ExtensionPoint"/>
+        </xsd:sequence>
+        <xsd:attribute name="sequenceNbr" type="ota2-0600:String" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">A number assigned by the responding system to designate the order of this tax among multiple taxes.</xsd:documentation>
+                <xsd:documentation source="Implementer">Changed type from {http://www.w3.org/2001/XMLSchema}nonNegativeInteger.</xsd:documentation>
+                <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}string</xsd:documentation>
+            </xsd:annotation>
+        </xsd:attribute>
+        <xsd:attribute name="whenCollected" type="ota2-0500:WhenCollected_Enum" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">Specifies when the tax is collected (e.g. At time of booking, On property).</xsd:documentation>
+            </xsd:annotation>
+        </xsd:attribute>
+        <xsd:attribute name="taxExcludedInd" type="xsd:boolean" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">When present and true, this tax is excluded.</xsd:documentation>
+            </xsd:annotation>
+        </xsd:attribute>
+    </xsd:complexType>
+    
+    <xsd:element name="Taxes" type="ota2-0600:Taxes"/>
+    
+    <xsd:complexType name="Taxes">
+        <xsd:annotation>
+            <xsd:documentation source="Description">A collection of taxes.</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="CoreObject">Taxes</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element minOccurs="1" name="Total" type="ota2-0600:CurrencyAmount">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Used to provide a total of all the taxes.</xsd:documentation>
+                    <xsd:documentation source="Implementer">AttributeGroup: CurrencyAmountGroup</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element maxOccurs="99" minOccurs="0" ref="ota2-0600:Tax">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">An individual tax.</xsd:documentation>
+                    <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}TaxType</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element minOccurs="0" ref="ota2:ExtensionPoint"/>
+        </xsd:sequence>
+    </xsd:complexType>
+    
+    <xsd:element name="Fees" type="ota2-0600:Fees"/>
+    
+    <xsd:complexType name="Fees">
+        <xsd:annotation>
+            <xsd:documentation source="Description">One or more fees.</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="CoreObject">Fees</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element minOccurs="0" ref="ota2-0600:Fee">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">A fee.</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element minOccurs="0" name="Total" type="ota2-0600:CurrencyAmount">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Used to provide a total of all the fees.</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element minOccurs="0" ref="ota2:ExtensionPoint"/>
+        </xsd:sequence>
+    </xsd:complexType>
+    
+    <xsd:element abstract="true" name="FeeDetail" type="ota2-0600:FeeDetail">
+        <xsd:annotation>
+            <xsd:documentation source="Description">Specifics around the fee such as who it applies to or how it is applied.</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="ChoiceObject">FeeDetail</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+    </xsd:element>
+    <xsd:element name="FeeDetailAdditionalPerson" substitutionGroup="ota2-0600:FeeDetail" type="ota2-0600:FeeDetail_AdditionalPerson"/>
+    
+    <xsd:complexType abstract="true" name="FeeDetail">
+        <xsd:annotation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="ChoiceObject">FeeDetail</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element minOccurs="0" ref="ota2:ExtensionPoint"/>
+        </xsd:sequence>
+    </xsd:complexType>
+    
+    <xsd:complexType name="FeeDetail_AdditionalPerson">
+        <xsd:annotation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="ChoiceObject">FeeDetail</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:complexContent>
+            <xsd:extension base="ota2-0600:FeeDetail">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" ref="ota2:ExtensionPoint_Choice"/>
+                </xsd:sequence>
+                <xsd:attribute name="minAge" type="xsd:integer" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">The min age for which this fee applies.</xsd:documentation>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="maxAge" type="xsd:integer" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">The max age for which the fee applies.</xsd:documentation>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="maxNumberAdditional" type="xsd:integer" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">The maximum number of additional people allowed.</xsd:documentation>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="feeAppliesAfter" type="xsd:integer" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">The number of people included in the price, before additional person charges apply.  The additonal person fee is applied after this number of people.  (E.G If feeAppliesAfter is 2 then the additional person fee begins with the 3 person.)</xsd:documentation>
+                    </xsd:annotation>
+                </xsd:attribute>
+            </xsd:extension>
+        </xsd:complexContent>
+    </xsd:complexType>
+    
+    <xsd:element abstract="true" name="BasicHotelPropertyInfoSubGrp" type="ota2-0600:BasicHotelPropertyInfo">
+        <xsd:annotation>
+            <xsd:documentation source="Description">Identifies a property.</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="CoreObject">BasicHotelPropertyInfo</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+    </xsd:element>
+    <xsd:element name="BasicHotelPropertyInfo" substitutionGroup="ota2-0600:BasicHotelPropertyInfoSubGrp" type="ota2-0600:BasicHotelPropertyInfo"/>
+    <xsd:element name="BasicHotelPropertyInfoSummary" type="ota2-0600:BasicHotelPropertyInfo"/>
+    <xsd:element name="BasicHotelPropertyInfoDetail" substitutionGroup="ota2-0600:BasicHotelPropertyInfoSubGrp" type="ota2-0600:BasicHotelPropertyInfo_Detail"/>
+    
+    <xsd:complexType name="BasicHotelPropertyInfo">
+        <xsd:annotation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="CoreObject">BasicHotelPropertyInfo</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element minOccurs="0" ref="ota2:ExtensionPoint"/>
+        </xsd:sequence>
+        <xsd:attribute name="code" type="ota2-0600:StringTiny" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">Uniquely identifies a single property for a reservation.</xsd:documentation>
+                <xsd:appinfo>
+                    <otm:Example context="Common">WASJW</otm:Example>
+                </xsd:appinfo>
+            </xsd:annotation>
+        </xsd:attribute>
+        <xsd:attribute name="name" type="ota2-0600:StringShort" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">Specifies the proper name of the property.</xsd:documentation>
+                <xsd:appinfo>
+                    <otm:Example context="Common">JW Marriott Washington DC</otm:Example>
+                </xsd:appinfo>
+            </xsd:annotation>
+        </xsd:attribute>
+        <xsd:attribute name="chainCode" type="ota2-0600:StringTiny" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">Identifies the chain.</xsd:documentation>
+                <xsd:appinfo>
+                    <otm:Example context="Common">MC</otm:Example>
+                </xsd:appinfo>
+            </xsd:annotation>
+        </xsd:attribute>
+        <xsd:attribute name="brandCode" type="ota2-0600:StringTiny" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">Identifies a brand with in a chain (e.g. Courtyard, Hampton Inn).  This code is optional if the hotel is an independent property that can be identified by a propert code alone.</xsd:documentation>
+                <xsd:appinfo>
+                    <otm:Example context="Common">FS</otm:Example>
+                </xsd:appinfo>
+            </xsd:annotation>
+        </xsd:attribute>
+        <xsd:attribute name="cityCode" type="ota2-0600:StringTiny" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">Specifies the three character IATA city code.</xsd:documentation>
+                <xsd:appinfo>
+                    <otm:Example context="Common">WAS</otm:Example>
+                </xsd:appinfo>
+            </xsd:annotation>
+        </xsd:attribute>
+    </xsd:complexType>
+    
+    <xsd:complexType name="BasicHotelPropertyInfo_Detail">
+        <xsd:annotation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="CoreObject">BasicHotelPropertyInfo</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:complexContent>
+            <xsd:extension base="ota2-0600:BasicHotelPropertyInfo">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" ref="ota2:ExtensionPoint_Detail"/>
+                </xsd:sequence>
+                <xsd:attribute name="nameShort" type="ota2-0600:StringShort" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">A short name for the hotel.</xsd:documentation>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="chainName" type="ota2-0600:StringShort" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">Specifies the proper name of the chain.</xsd:documentation>
+                        <xsd:appinfo>
+                            <otm:Example context="Common">Marriott</otm:Example>
+                        </xsd:appinfo>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="brandName" type="ota2-0600:StringShort" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">Identifies the proper name of the brand.</xsd:documentation>
+                        <xsd:appinfo>
+                            <otm:Example context="Common">Full Service</otm:Example>
+                        </xsd:appinfo>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="areaID" type="ota2-0600:String" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">An identifier of an area as defined by a hotel reservation system to allow for seaches in areas such as suburbs or regions.</xsd:documentation>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="hotelCode_TTI" type="ota2-0600:NonNegativeInteger" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">TTI hotel reference code.</xsd:documentation>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="hotelCodeContext" type="ota2-0600:StringShort" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">A text field used to communicate the context (or source of - ex Sabre, Galileo, Worldspan, Amadeus) the HotelReferenceGroup codes.</xsd:documentation>
+                    </xsd:annotation>
+                </xsd:attribute>
+            </xsd:extension>
+        </xsd:complexContent>
+    </xsd:complexType>
+    
+    <xsd:complexType name="RatePlanCode">
+        <xsd:annotation>
+            <xsd:documentation source="Description">A string value may be used to request a particular code or an ID if the guest qualifies for a specific rate, such as AARP, AAA, a corporate rate, etc., or to specify a negotiated code as a result of a negotiated rate.</xsd:documentation>
+            <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}StringLength1to64</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="ValueWithAttributes">RatePlanCode</otm:OTA2Entity>
+                <otm:Equivalent context="Common">RatePlanGroup</otm:Equivalent>
+                <otm:Example context="Common">AAAB</otm:Example>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:simpleContent>
+            <xsd:extension base="ota2-0600:StringShort">
+                <xsd:attribute name="ratePlanType" type="ota2-0400:RatePlanType_Enum_Base" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">An enumerated type that allows the query to specify a rate category type, and provides major categories for comparison across brands.</xsd:documentation>
+                        <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}OTA_CodeType</xsd:documentation>
+                        <xsd:appinfo>
+                            <otm:Equivalent context="Common">RatePlanType</otm:Equivalent>
+                            <otm:Example context="Common">11.RPT</otm:Example>
+                        </xsd:appinfo>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="ratePlanTypeExtension" type="ota2:String_EnumExtension"/>
+                <xsd:attribute name="ratePlanID" type="ota2-0600:StringShort" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">A text field used to indicate a unique ID that is associated with the rate plan and is essential in the reservation request in order to obtain the rate.</xsd:documentation>
+                        <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}StringLength1to64</xsd:documentation>
+                        <xsd:appinfo>
+                            <otm:Equivalent context="Common">RatePlanID</otm:Equivalent>
+                            <otm:Example context="Common">12345678</otm:Example>
+                        </xsd:appinfo>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="ratePlanCategory" type="ota2-0600:StringShort" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">Supplier systems often group multiple rate plans into a single category. This refers to that category that is specific to the supplier (hotel) CRS/ PMS and should not be confused with a distributor (GDS) rate category.</xsd:documentation>
+                        <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}StringLength1to64</xsd:documentation>
+                        <xsd:appinfo>
+                            <otm:Equivalent context="Common">RatePlanCategory</otm:Equivalent>
+                            <otm:Example context="Common">POD</otm:Example>
+                        </xsd:appinfo>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="promotionCode" type="ota2-0600:StringTiny" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">Used to provide a promotion code of the loyalty redemption.</xsd:documentation>
+                        <xsd:appinfo>
+                            <otm:Example context="Common">L9Z</otm:Example>
+                        </xsd:appinfo>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="promotionVendorCode" type="ota2-0600:ListOfTinyStrings" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">List of the vendor codes associated with a promotion.</xsd:documentation>
+                        <xsd:appinfo>
+                            <otm:Example context="Common">WT1</otm:Example>
+                        </xsd:appinfo>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="ratePlanQualifierInd" type="xsd:boolean" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">The Rate Plan Qualifier is used to control the sort order of RatePlans. Those Rate Plans that are not qualified will appear first, those that are qualified will appear last.</xsd:documentation>
+                    </xsd:annotation>
+                </xsd:attribute>
+            </xsd:extension>
+        </xsd:simpleContent>
+    </xsd:complexType>
+    
+</xsd:schema>

@@ -1,0 +1,5 @@
+Errors/Warnings Encountered:
+  OrganizationGolf_3_0_0.otm : Golf.SearchFacility/RS/Result [Warning]: Ignoring examples because the property is assigned to a complex type.
+  Ground_3_0_0.otm : Vehicle/Summary/Description [Warning]: Ignoring examples because the property is assigned to a complex type.
+  Hospitality_2_0_0.otm : RatePlan/Summary/Description [Warning]: Ignoring examples because the property is assigned to a complex type.
+  Hospitality_3_0_0.otm : RatePlan/Summary/Description [Warning]: Ignoring examples because the property is assigned to a complex type.

@@ -1,0 +1,837 @@
+<?xml version="1.0" encoding="UTF-8"?><xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://www.opentravel.org/OTM/finance/v4" version="4.0.0" xmlns:fin-0400="http://www.opentravel.org/OTM/finance/v4" xmlns:ota2="http://www.opentravel.org/OTM/Common/v0" xmlns:ota2-0400="http://www.opentravel.org/OTM/Common/v4" xmlns:ota2-0500="http://www.opentravel.org/OTM/Common/v5" xmlns:otm="http://www.OpenTravel.org/ns/OTA2/AppInfo_v01_00">
+    
+    <xsd:annotation>
+        <xsd:appinfo>
+            <otm:Library>
+                <otm:LibraryName>Finance</otm:LibraryName>
+                <otm:LibraryVersion>4.0.0</otm:LibraryVersion>
+                <otm:LibraryStatus>FINAL</otm:LibraryStatus>
+                <otm:SourceFile>/Finance_4_0_0.otm</otm:SourceFile>
+                <otm:CompilerVersion>5.0-SNAPSHOT</otm:CompilerVersion>
+                <otm:CompileDate>2026-12-10T19:46:47.774+01:00</otm:CompileDate>
+            </otm:Library>
+        </xsd:appinfo>
+    </xsd:annotation>
+    
+    <xsd:import namespace="http://www.opentravel.org/OTM/Common/v0" schemaLocation="built-ins/OTM_BuiltIns.xsd"/>
+    <xsd:import namespace="http://www.opentravel.org/OTM/Common/v4" schemaLocation="CodeList_4_0_0_Trim.xsd"/>
+    <xsd:import namespace="http://www.opentravel.org/OTM/Common/v5" schemaLocation="Common_5_0_0_Trim.xsd"/>
+    <xsd:import namespace="http://www.OpenTravel.org/ns/OTA2/AppInfo_v01_00" schemaLocation="built-ins/OTA2_AppInfo_v1.0.0.xsd"/>
+    
+    <xsd:element name="EncryptionToken" type="fin-0400:EncryptionToken"/>
+    <xsd:element name="CardNumber" type="fin-0400:EncryptionToken"/>
+    <xsd:element name="SeriesCode" type="fin-0400:EncryptionToken"/>
+    <xsd:element name="MagneticStripe" type="fin-0400:EncryptionToken"/>
+    <xsd:element name="AuthenticationVerification" type="fin-0400:EncryptionToken"/>
+    <xsd:element name="TransactionPassword" type="fin-0400:EncryptionToken"/>
+    
+    <xsd:complexType name="EncryptionToken">
+        <xsd:annotation>
+            <xsd:documentation source="Description">OpenTravel Best Practice: Use of Encrypted, Masked or Tokenized Information: Certain OpenTravel schema may have combinations payment and/or account information with other personally identifying information, such as customer name and date of birth. For enhanced customer privacy and security, it is RECOMMENDED that the payment and account information be protected, using tokenization or some other encryption method and displayed in a masked format.</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="CoreObject">EncryptionToken</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element maxOccurs="1" minOccurs="0" name="PlainText" type="xsd:string">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Non-secure (plain text) value.</xsd:documentation>
+                    <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}string</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element maxOccurs="1" minOccurs="0" name="Warning" type="ota2-0500:ErrorWarning">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Identifies an error that occurred in the processing of the payment card.</xsd:documentation>
+                    <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}WarningType</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element minOccurs="0" ref="ota2:ExtensionPoint"/>
+        </xsd:sequence>
+        <xsd:attribute name="encryptionKey" type="xsd:string" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">This contains a key required to retrieve the full payment instrument details compliant with PCI DSS standards.</xsd:documentation>
+                <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}string</xsd:documentation>
+                <xsd:appinfo>
+                    <otm:Example context="fin">KHC32198gt4</otm:Example>
+                </xsd:appinfo>
+            </xsd:annotation>
+        </xsd:attribute>
+        <xsd:attribute name="encryptionKeyMethod" type="xsd:string" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">This contains a reference to the key generation method being used - this is NOT the key value.</xsd:documentation>
+                <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}string</xsd:documentation>
+                <xsd:appinfo>
+                    <otm:Example context="fin">RotatingKeyEnvironment_DailyKey</otm:Example>
+                </xsd:appinfo>
+            </xsd:annotation>
+        </xsd:attribute>
+        <xsd:attribute name="encryptionMethod" type="xsd:string" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">When using the OpenTravel Encryption element, it is RECOMMENDED that all trading partners be informed of all encryption methods being used in advance of implementation to ensure message processing compatibility.</xsd:documentation>
+                <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}string</xsd:documentation>
+                <xsd:appinfo>
+                    <otm:Example context="fin">Triple DES</otm:Example>
+                </xsd:appinfo>
+            </xsd:annotation>
+        </xsd:attribute>
+        <xsd:attribute name="encryptedValue" type="xsd:string" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">The value in an encrypted format.</xsd:documentation>
+                <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}string</xsd:documentation>
+                <xsd:appinfo>
+                    <otm:Example context="fin">5dfc52b51bd35553df8592078de921bc</otm:Example>
+                </xsd:appinfo>
+            </xsd:annotation>
+        </xsd:attribute>
+        <xsd:attribute name="mask" type="ota2-0500:EncryptionTokenTypeMask" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">Masked data.</xsd:documentation>
+                <xsd:documentation source="Implementer">LocalAnonymousType: EncryptionTokenType_Mask</xsd:documentation>
+                <xsd:appinfo>
+                    <otm:Example context="fin">xxxxxxxxxxxx9922</otm:Example>
+                </xsd:appinfo>
+            </xsd:annotation>
+        </xsd:attribute>
+        <xsd:attribute name="token" type="fin-0400:EncryptionTokenType_Token" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">Tokenized Information.</xsd:documentation>
+                <xsd:documentation source="Implementer">LocalAnonymousType: EncryptionTokenType_Token</xsd:documentation>
+                <xsd:appinfo>
+                    <otm:Example context="fin">AEGHV234AUD54367</otm:Example>
+                </xsd:appinfo>
+            </xsd:annotation>
+        </xsd:attribute>
+        <xsd:attribute name="tokenProviderID" type="xsd:string" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">This contains a provider ID if multiple providers are used for secure information exchange.</xsd:documentation>
+                <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}string</xsd:documentation>
+                <xsd:appinfo>
+                    <otm:Example context="fin">Shift4 (payment)</otm:Example>
+                </xsd:appinfo>
+            </xsd:annotation>
+        </xsd:attribute>
+        <xsd:attribute name="authenticationMethod" type="fin-0400:AuthenticationMethod_Enum" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">Specifies the method that was used to authenticate the card.</xsd:documentation>
+                <xsd:documentation source="Implementer">LocalAnonymousType: EncryptionTokenType_AuthenticationMethod</xsd:documentation>
+                <xsd:appinfo>
+                    <otm:Example context="fin">Check digit</otm:Example>
+                </xsd:appinfo>
+            </xsd:annotation>
+        </xsd:attribute>
+    </xsd:complexType>
+    
+    <xsd:element abstract="true" name="PaymentCardSubGrp" type="fin-0400:PaymentCard">
+        <xsd:annotation>
+            <xsd:documentation source="Description">Specifies the details of the debit or credit card.</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="CoreObject">PaymentCard</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+    </xsd:element>
+    <xsd:element name="PaymentCard" substitutionGroup="fin-0400:PaymentCardSubGrp" type="fin-0400:PaymentCard"/>
+    <xsd:element name="PaymentCardSummary" type="fin-0400:PaymentCard"/>
+    <xsd:element name="PaymentCardDetail" substitutionGroup="fin-0400:PaymentCardSubGrp" type="fin-0400:PaymentCard_Detail"/>
+    
+    <xsd:simpleType name="PaymentCard_Simple">
+        <xsd:annotation>
+            <xsd:documentation source="Description">The masked payment card number.</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="CoreObject">PaymentCard</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:restriction base="ota2-0500:EncryptionTokenTypeMask"/>
+    </xsd:simpleType>
+    
+    <xsd:simpleType name="PaymentCard_Simple_List">
+        <xsd:list itemType="fin-0400:PaymentCard_Simple"/>
+    </xsd:simpleType>
+    
+    <xsd:complexType name="PaymentCard">
+        <xsd:annotation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="CoreObject">PaymentCard</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element minOccurs="0" name="Privacy" type="ota2-0500:Privacy">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Data use and sharing permissions.</xsd:documentation>
+                    <xsd:documentation source="Implementer">AttributeGroup: PrivacyGroup</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element minOccurs="0" name="CardCode" type="fin-0400:CardAssociationCode">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Card code association such as VI for Visa, MC for Mastercard or AX for American Express, etc.</xsd:documentation>
+                    <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}PaymentCardCodeType</xsd:documentation>
+                    <xsd:appinfo>
+                        <otm:Equivalent context="fin">CardCode</otm:Equivalent>
+                    </xsd:appinfo>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element maxOccurs="1" minOccurs="0" name="CardType" type="fin-0400:PaymentCardType_Issuer">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Example: BritishAirwaysVisaSignatureCard</xsd:documentation>
+                    <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}Issuer</xsd:documentation>
+                    <xsd:appinfo>
+                        <otm:Equivalent context="fin">Issuer</otm:Equivalent>
+                    </xsd:appinfo>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element maxOccurs="1" minOccurs="0" name="Issuer" type="ota2-0500:CodeExternal">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Example: Mastercard</xsd:documentation>
+                    <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}List_PaymentCardIssuer</xsd:documentation>
+                    <xsd:appinfo>
+                        <otm:Equivalent context="fin">CardType</otm:Equivalent>
+                    </xsd:appinfo>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element maxOccurs="1" minOccurs="0" name="CardHolderName" type="ota2-0500:StringShort">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Card holder name.</xsd:documentation>
+                    <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}StringLength1to64</xsd:documentation>
+                    <xsd:appinfo>
+                        <otm:Equivalent context="fin">CardHolderName</otm:Equivalent>
+                    </xsd:appinfo>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element maxOccurs="1" minOccurs="0" ref="fin-0400:CardNumber">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Credit card number embossed on the card.</xsd:documentation>
+                    <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}EncryptionTokenType</xsd:documentation>
+                    <xsd:appinfo>
+                        <otm:Equivalent context="fin">CardNumber</otm:Equivalent>
+                    </xsd:appinfo>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element maxOccurs="1" minOccurs="0" ref="fin-0400:AuthenticationVerification">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Verification digits.</xsd:documentation>
+                    <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}EncryptionTokenType</xsd:documentation>
+                    <xsd:appinfo>
+                        <otm:Equivalent context="fin">SeriesCode</otm:Equivalent>
+                    </xsd:appinfo>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element maxOccurs="3" minOccurs="0" ref="fin-0400:MagneticStripe">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Magnetic stripe.</xsd:documentation>
+                    <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}EncryptionTokenType</xsd:documentation>
+                    <xsd:appinfo>
+                        <otm:Equivalent context="fin">MagneticStripe</otm:Equivalent>
+                    </xsd:appinfo>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element minOccurs="0" ref="fin-0400:SeriesCode">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">The 3 character CVV code or series code found on the back of the payment card.</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element minOccurs="0" ref="ota2:ExtensionPoint"/>
+        </xsd:sequence>
+        <xsd:attribute name="id" type="xsd:ID" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">XML ID only for use within the document.</xsd:documentation>
+                <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}RPH_Type</xsd:documentation>
+                <xsd:appinfo>
+                    <otm:Equivalent context="fin">RPH</otm:Equivalent>
+                </xsd:appinfo>
+            </xsd:annotation>
+        </xsd:attribute>
+        <xsd:attribute name="effectiveDate" type="ota2-0500:DateMMYY" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">Start month and year.</xsd:documentation>
+                <xsd:documentation source="Implementer">AttributeGroup: PaymentCardDateGroup</xsd:documentation>
+                <xsd:appinfo>
+                    <otm:Example context="fin">0116</otm:Example>
+                </xsd:appinfo>
+            </xsd:annotation>
+        </xsd:attribute>
+        <xsd:attribute name="expireDate" type="ota2-0500:DateMMYY" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">End month and year.</xsd:documentation>
+                <xsd:appinfo>
+                    <otm:Example context="fin">0117</otm:Example>
+                </xsd:appinfo>
+            </xsd:annotation>
+        </xsd:attribute>
+        <xsd:attribute name="secureInd" type="xsd:boolean" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">If true, all or a portion of this data is secure, via tokenization, encryption and/or masking.</xsd:documentation>
+            </xsd:annotation>
+        </xsd:attribute>
+    </xsd:complexType>
+    
+    <xsd:complexType name="PaymentCard_Detail">
+        <xsd:annotation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="CoreObject">PaymentCard</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:complexContent>
+            <xsd:extension base="fin-0400:PaymentCard">
+                <xsd:sequence>
+                    <xsd:element minOccurs="0" name="CardHolderId" type="ota2-0500:Identifier">
+                        <xsd:annotation>
+                            <xsd:documentation source="Description">Card holder reference ID</xsd:documentation>
+                            <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}RPH_Type</xsd:documentation>
+                            <xsd:appinfo>
+                                <otm:Equivalent context="fin">CardHolderRPH</otm:Equivalent>
+                            </xsd:appinfo>
+                        </xsd:annotation>
+                    </xsd:element>
+                    <xsd:element maxOccurs="1" minOccurs="0" ref="ota2-0500:PersonNameSubGrp">
+                        <xsd:annotation>
+                            <xsd:documentation source="Description">Description: The details of the Card Holder&amp;Description:</xsd:documentation>
+                            <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}PersonNameType</xsd:documentation>
+                            <xsd:appinfo>
+                                <otm:Equivalent context="fin">CardHolderNameDetails</otm:Equivalent>
+                            </xsd:appinfo>
+                        </xsd:annotation>
+                    </xsd:element>
+                    <xsd:element maxOccurs="1" minOccurs="0" ref="ota2-0500:AddressSubGrp">
+                        <xsd:annotation>
+                            <xsd:documentation source="Description">Card holder address.</xsd:documentation>
+                            <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}AddressType</xsd:documentation>
+                            <xsd:appinfo>
+                                <otm:Equivalent context="fin">Address</otm:Equivalent>
+                            </xsd:appinfo>
+                        </xsd:annotation>
+                    </xsd:element>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" ref="ota2-0500:TelephoneSubGrp">
+                        <xsd:annotation>
+                            <xsd:documentation source="Description">Card holder telephone number.</xsd:documentation>
+                            <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}Telephone</xsd:documentation>
+                            <xsd:appinfo>
+                                <otm:Equivalent context="fin">Telephone</otm:Equivalent>
+                            </xsd:appinfo>
+                        </xsd:annotation>
+                    </xsd:element>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" ref="ota2-0500:Email">
+                        <xsd:annotation>
+                            <xsd:documentation source="Description">Card holder email.</xsd:documentation>
+                            <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}EmailType</xsd:documentation>
+                            <xsd:appinfo>
+                                <otm:Equivalent context="fin">Email</otm:Equivalent>
+                            </xsd:appinfo>
+                        </xsd:annotation>
+                    </xsd:element>
+                    <xsd:element maxOccurs="unbounded" minOccurs="0" ref="fin-0400:CustomerLoyalty">
+                        <xsd:annotation>
+                            <xsd:documentation source="Description">Card holder loyalty program.</xsd:documentation>
+                            <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}CustLoyalty</xsd:documentation>
+                            <xsd:appinfo>
+                                <otm:Equivalent context="fin">CustLoyalty</otm:Equivalent>
+                            </xsd:appinfo>
+                        </xsd:annotation>
+                    </xsd:element>
+                    <xsd:element maxOccurs="1" minOccurs="0" ref="fin-0400:SignatureOnFile">
+                        <xsd:annotation>
+                            <xsd:documentation source="Description">Note: This indicates if the signature is authorized as a form of guarantee. In some countries, the customer can sign the payment card slip as a form of guarantee.</xsd:documentation>
+                            <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}SignatureOnFile</xsd:documentation>
+                            <xsd:appinfo>
+                                <otm:Equivalent context="fin">SignatureOnFile</otm:Equivalent>
+                            </xsd:appinfo>
+                        </xsd:annotation>
+                    </xsd:element>
+                    <xsd:element maxOccurs="1" minOccurs="0" ref="fin-0400:ThreeDomainSecurity">
+                        <xsd:annotation>
+                            <xsd:documentation source="Description">Note: This contains 3-D Secure protocol information for online credit and debit card transactions for programs such as Verified by Visa, MasterCard SecureCode, J/Secure and SafeKey.</xsd:documentation>
+                            <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}ThreeDomainSecurity</xsd:documentation>
+                            <xsd:appinfo>
+                                <otm:Equivalent context="fin">ThreeDomainSecurity</otm:Equivalent>
+                            </xsd:appinfo>
+                        </xsd:annotation>
+                    </xsd:element>
+                    <xsd:element minOccurs="0" ref="ota2:ExtensionPoint_Detail"/>
+                </xsd:sequence>
+                <xsd:attribute name="countryOfIssue" type="ota2-0500:CountryCode_ISO3166" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">Example: US</xsd:documentation>
+                        <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}ISO3166</xsd:documentation>
+                        <xsd:appinfo>
+                            <otm:Equivalent context="fin">CountryOfIssue</otm:Equivalent>
+                        </xsd:appinfo>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="companyCardReference" type="ota2-0500:StringAlphaNumeric" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">Note: This is a reference for a company sponsor for the card.</xsd:documentation>
+                        <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}AlphaNumericStringLength1to19</xsd:documentation>
+                        <xsd:appinfo>
+                            <otm:Equivalent context="fin">CompanyCardReference</otm:Equivalent>
+                        </xsd:appinfo>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="remark" type="ota2-0500:StringShort" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">Example: Travel rewards card.</xsd:documentation>
+                        <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}StringLength1to128</xsd:documentation>
+                        <xsd:appinfo>
+                            <otm:Equivalent context="fin">Remark</otm:Equivalent>
+                        </xsd:appinfo>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="extendedPaymentInd" type="xsd:boolean" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">Implementer: If true, the credit card company is requested to delay the date on which the amount of this transaction is applied to the customer&amp;Implementer: If</xsd:documentation>
+                    </xsd:annotation>
+                </xsd:attribute>
+            </xsd:extension>
+        </xsd:complexContent>
+    </xsd:complexType>
+    
+    <xsd:complexType name="PaymentCardType_Issuer">
+        <xsd:annotation>
+            <xsd:documentation source="Description">Code of the payment card issuer.</xsd:documentation>
+            <xsd:documentation source="Implementer">Extension: List_PaymentCardIssuer</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="ValueWithAttributes">PaymentCardType_Issuer</otm:OTA2Entity>
+                <otm:Example context="fin">786</otm:Example>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:simpleContent>
+            <xsd:extension base="ota2-0500:StringShort">
+                <xsd:attribute name="issuerCode" type="ota2-0400:PaymentCardIssuer_Enum_Base" use="optional">
+                    <xsd:annotation>
+                        <xsd:documentation source="Description">Code Extension fields to exchange a value that is not in the list and is known to your trading partners.</xsd:documentation>
+                        <xsd:appinfo>
+                            <otm:Example context="fin">900</otm:Example>
+                        </xsd:appinfo>
+                    </xsd:annotation>
+                </xsd:attribute>
+                <xsd:attribute name="issuerCodeExtension" type="ota2:String_EnumExtension"/>
+            </xsd:extension>
+        </xsd:simpleContent>
+    </xsd:complexType>
+    
+    <xsd:element name="SignatureOnFile" type="fin-0400:SignatureOnFile"/>
+    
+    <xsd:complexType name="SignatureOnFile">
+        <xsd:annotation>
+            <xsd:documentation source="Description">Signature on file.</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="CoreObject">SignatureOnFile</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element minOccurs="0" name="Date_EffectiveExpire" type="ota2-0500:DateEffectiveExpire">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">The date range for which the signature on file is valid.</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element minOccurs="0" ref="ota2:ExtensionPoint"/>
+        </xsd:sequence>
+        <xsd:attribute name="signatureOnFileInd" type="xsd:boolean" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">When true, indicates a signature has been obtained.</xsd:documentation>
+            </xsd:annotation>
+        </xsd:attribute>
+    </xsd:complexType>
+    
+    <xsd:element name="ThreeDomainSecurity_Gateway" type="fin-0400:ThreeDomainSecurity_Gateway"/>
+    
+    <xsd:complexType name="ThreeDomainSecurity_Gateway">
+        <xsd:annotation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="CoreObject">ThreeDomainSecurity_Gateway</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element maxOccurs="1" minOccurs="0" ref="fin-0400:AuthenticationVerification">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Cardholder authentication value information.</xsd:documentation>
+                    <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}AuthenticationVerificationValue</xsd:documentation>
+                    <xsd:appinfo>
+                        <otm:Equivalent context="fin">AuthenticationVerificationValue</otm:Equivalent>
+                    </xsd:appinfo>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element maxOccurs="1" minOccurs="0" ref="fin-0400:TransactionPassword">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Merchant transaction password information.</xsd:documentation>
+                    <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}TransactionPassword</xsd:documentation>
+                    <xsd:appinfo>
+                        <otm:Equivalent context="fin">TransactionPassword</otm:Equivalent>
+                    </xsd:appinfo>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element minOccurs="0" ref="ota2:ExtensionPoint"/>
+        </xsd:sequence>
+        <xsd:attribute name="eCI" type="ota2-0500:StringCharacterOne" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">The ECI indicates the security level associated with an Internet purchase transaction.</xsd:documentation>
+                <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}AlphaNumericStringLength1</xsd:documentation>
+                <xsd:appinfo>
+                    <otm:Equivalent context="fin">ECI</otm:Equivalent>
+                    <otm:Example context="fin">1</otm:Example>
+                </xsd:appinfo>
+            </xsd:annotation>
+        </xsd:attribute>
+        <xsd:attribute name="merchantID" type="xsd:string" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">Merchant ID.</xsd:documentation>
+                <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}string</xsd:documentation>
+                <xsd:appinfo>
+                    <otm:Equivalent context="fin">MerchantID</otm:Equivalent>
+                    <otm:Example context="fin">mycart</otm:Example>
+                </xsd:appinfo>
+            </xsd:annotation>
+        </xsd:attribute>
+        <xsd:attribute name="processorID" type="xsd:string" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">Processor ID.</xsd:documentation>
+                <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}string</xsd:documentation>
+                <xsd:appinfo>
+                    <otm:Equivalent context="fin">ProcessorID</otm:Equivalent>
+                    <otm:Example context="fin">201</otm:Example>
+                </xsd:appinfo>
+            </xsd:annotation>
+        </xsd:attribute>
+        <xsd:attribute name="uRL" type="xsd:anyURI" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">Transaction URL.</xsd:documentation>
+                <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}anyURI</xsd:documentation>
+                <xsd:appinfo>
+                    <otm:Equivalent context="fin">URL</otm:Equivalent>
+                    <otm:Example context="fin">http://www.url here</otm:Example>
+                </xsd:appinfo>
+            </xsd:annotation>
+        </xsd:attribute>
+    </xsd:complexType>
+    
+    <xsd:element name="ThreeDomainSecurity" type="fin-0400:ThreeDomainSecurity"/>
+    
+    <xsd:complexType name="ThreeDomainSecurity">
+        <xsd:annotation>
+            <xsd:documentation source="Description">3-D secure financial authorization information.</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="CoreObject">ThreeDomainSecurity</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element minOccurs="1" ref="fin-0400:ThreeDomainSecurity_Gateway">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Merchant gateway information.</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element minOccurs="1" ref="fin-0400:ThreeDomainSecurity_Results">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Transaction results.</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element minOccurs="0" ref="ota2:ExtensionPoint"/>
+        </xsd:sequence>
+    </xsd:complexType>
+    
+    <xsd:element name="ThreeDomainSecurity_Results" type="fin-0400:ThreeDomainSecurity_Results"/>
+    
+    <xsd:complexType name="ThreeDomainSecurity_Results">
+        <xsd:annotation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="CoreObject">ThreeDomainSecurity_Results</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element minOccurs="0" ref="ota2:ExtensionPoint"/>
+        </xsd:sequence>
+        <xsd:attribute name="cAVV" type="xsd:string" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">Authentication certificate.</xsd:documentation>
+                <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}string</xsd:documentation>
+                <xsd:appinfo>
+                    <otm:Equivalent context="fin">CAVV</otm:Equivalent>
+                    <otm:Example context="fin">AAABAFaQRwAAAAAAEZBHAAAAAAA=ECI05</otm:Example>
+                </xsd:appinfo>
+            </xsd:annotation>
+        </xsd:attribute>
+        <xsd:attribute name="pAResStatus" type="ota2-0500:StringCharacterOne" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">Transaction status.</xsd:documentation>
+                <xsd:documentation source="Implementer">Assigned XSD Type: {http://chameleon.anonymous/ns}AlphaNumericStringLength1</xsd:documentation>
+                <xsd:appinfo>
+                    <otm:Equivalent context="fin">Y</otm:Equivalent>
+                    <otm:Example context="fin">Y</otm:Example>
+                </xsd:appinfo>
+            </xsd:annotation>
+        </xsd:attribute>
+        <xsd:attribute name="signatureVerfication" type="xsd:string" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">Card or issuer participation.</xsd:documentation>
+                <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}string</xsd:documentation>
+                <xsd:appinfo>
+                    <otm:Equivalent context="fin">SignatureVerfication</otm:Equivalent>
+                    <otm:Example context="fin"/>
+                </xsd:appinfo>
+            </xsd:annotation>
+        </xsd:attribute>
+        <xsd:attribute name="transactionID" type="xsd:string" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">Authentication transaction ID.</xsd:documentation>
+                <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}string</xsd:documentation>
+                <xsd:appinfo>
+                    <otm:Equivalent context="fin">TransactionID</otm:Equivalent>
+                    <otm:Example context="fin">9D920E9-6FCF-4A74-A4E0-D6A591D1108F</otm:Example>
+                </xsd:appinfo>
+            </xsd:annotation>
+        </xsd:attribute>
+        <xsd:attribute name="xID" type="xsd:string" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">Unique transaction reference.</xsd:documentation>
+                <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}string</xsd:documentation>
+                <xsd:appinfo>
+                    <otm:Equivalent context="fin">XID</otm:Equivalent>
+                    <otm:Example context="fin">2bxUs1emK0SCevbivcApzAcAAQk=</otm:Example>
+                </xsd:appinfo>
+            </xsd:annotation>
+        </xsd:attribute>
+    </xsd:complexType>
+    
+    <xsd:simpleType name="AuthenticationMethod_Enum">
+        <xsd:annotation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="EnumerationClosed">AuthenticationMethod_Enum</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="SecurityCode">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">This confirms that the security code was used as the type of authentication.  The security code includes items such as CVV, CVV2, CVC, etc.</xsd:documentation>
+                </xsd:annotation>
+            </xsd:enumeration>
+            <xsd:enumeration value="MagneticStripe">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">This confirms that the magnetic stripe was used as the type of authentication.</xsd:documentation>
+                </xsd:annotation>
+            </xsd:enumeration>
+        </xsd:restriction>
+    </xsd:simpleType>
+    
+    <xsd:simpleType name="EncryptionTokenType_Token">
+        <xsd:annotation>
+            <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}string</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="Simple">EncryptionTokenType_Token</otm:OTA2Entity>
+                <otm:Equivalent context="fin">EncryptionTokenType_Token</otm:Equivalent>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:restriction base="xsd:string">
+            <xsd:pattern value="[0-9a-zA-Z]{1,32}"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    
+    <xsd:simpleType name="SingleVendor_Enum">
+        <xsd:annotation>
+            <xsd:documentation source="Description">Indicates if program is affiliated with a group of related offers accumulating credits.</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="EnumerationClosed">SingleVendor_Enum</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="SingleVndr">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Indicates the program is not part of an alliance.</xsd:documentation>
+                </xsd:annotation>
+            </xsd:enumeration>
+            <xsd:enumeration value="Alliance">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Indicates the program is part of an alliance.</xsd:documentation>
+                </xsd:annotation>
+            </xsd:enumeration>
+        </xsd:restriction>
+    </xsd:simpleType>
+    
+    <xsd:simpleType name="CardAssociationCode">
+        <xsd:annotation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="Simple">CardAssociationCode</otm:OTA2Entity>
+                <otm:Example context="fin">AX</otm:Example>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:restriction base="ota2-0500:StringTiny">
+            <xsd:pattern value="([a-zA-Z]{2})?"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    
+    <xsd:element name="CustomerLoyalty" type="fin-0400:CustomerLoyalty"/>
+    
+    <xsd:complexType name="CustomerLoyalty">
+        <xsd:annotation>
+            <xsd:documentation source="Description">Program rewarding frequent use by accumulating credits for services provided by vendors.</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="CoreObject">CustomerLoyalty</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:sequence>
+            <xsd:element minOccurs="0" name="TravelSector" type="ota2-0400:TravelSector_Enum">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Identifies the travel sector. Refer to OpenTravel Code List Travel Sector (TVS).</xsd:documentation>
+                    <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}OTA_CodeType</xsd:documentation>
+                    <xsd:appinfo>
+                        <otm:Equivalent context="fin">TravelSector</otm:Equivalent>
+                    </xsd:appinfo>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element minOccurs="0" name="Privacy" type="ota2-0500:Privacy">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Permission for sharing data for synchronization of information held by other travel service providers.</xsd:documentation>
+                    <xsd:documentation source="Implementer">LocalAnonymousType: CustomerLoyaltyGroup_ShareSynchInd</xsd:documentation>
+                    <xsd:appinfo>
+                        <otm:Equivalent context="fin">ShareSynchInd</otm:Equivalent>
+                    </xsd:appinfo>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element minOccurs="0" name="VendorCode" type="ota2-0500:Code">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Indicate the partner(s)/vendor(s) for which the customer loyalty number is valid.</xsd:documentation>
+                    <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}ListOfStringLength1to8</xsd:documentation>
+                    <xsd:appinfo>
+                        <otm:Equivalent context="fin">VendorCode</otm:Equivalent>
+                    </xsd:appinfo>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element minOccurs="0" ref="ota2:ExtensionPoint"/>
+        </xsd:sequence>
+        <xsd:attribute name="id" type="xsd:ID" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">A reference placeholder for this loyalty membership.</xsd:documentation>
+                <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}RPH_Type</xsd:documentation>
+                <xsd:appinfo>
+                    <otm:Equivalent context="fin">RPH</otm:Equivalent>
+                </xsd:appinfo>
+            </xsd:annotation>
+        </xsd:attribute>
+        <xsd:attribute name="programID" type="ota2-0500:StringShort" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">Identifier to indicate the company owner of the loyalty program.</xsd:documentation>
+                <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}StringLength1to16</xsd:documentation>
+                <xsd:appinfo>
+                    <otm:Equivalent context="fin">ProgramID</otm:Equivalent>
+                    <otm:Example context="fin">2342</otm:Example>
+                </xsd:appinfo>
+            </xsd:annotation>
+        </xsd:attribute>
+        <xsd:attribute name="membershipID" type="ota2-0500:StringTiny" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">Unique identifier of the member in the program (membership number, account number, etc.).</xsd:documentation>
+                <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}StringLength1to32</xsd:documentation>
+                <xsd:appinfo>
+                    <otm:Equivalent context="fin">MembershipID</otm:Equivalent>
+                    <otm:Example context="fin">30293837653</otm:Example>
+                </xsd:appinfo>
+            </xsd:annotation>
+        </xsd:attribute>
+        <xsd:attribute name="allianceLoyaltyLevelName" type="ota2-0500:StringShort" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">Name of the alliance loyalty level (e.g.,OneWorld  uses Emerald, Ruby, etc and SkyTeam uses Elite, etc.)</xsd:documentation>
+                <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}StringLength1to128</xsd:documentation>
+                <xsd:appinfo>
+                    <otm:Equivalent context="fin">AllianceLoyaltyLevelName</otm:Equivalent>
+                    <otm:Example context="fin">Emerald</otm:Example>
+                </xsd:appinfo>
+            </xsd:annotation>
+        </xsd:attribute>
+        <xsd:attribute name="customerType" type="ota2-0500:StringTiny" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">Original assessment of the customer by the travel agent.</xsd:documentation>
+                <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}StringLength1to8</xsd:documentation>
+                <xsd:appinfo>
+                    <otm:Equivalent context="fin">CustomerType</otm:Equivalent>
+                    <otm:Example context="fin">Businessman</otm:Example>
+                </xsd:appinfo>
+            </xsd:annotation>
+        </xsd:attribute>
+        <xsd:attribute name="customerValue" type="ota2-0500:StringTiny" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">The supplier&amp;The supplier&apos;s ranking of the customer (e.g., VIP, numeri</xsd:documentation>
+                <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}StringLength1to8</xsd:documentation>
+                <xsd:appinfo>
+                    <otm:Equivalent context="fin">CustomerValue</otm:Equivalent>
+                    <otm:Example context="fin">VIP</otm:Example>
+                </xsd:appinfo>
+            </xsd:annotation>
+        </xsd:attribute>
+        <xsd:attribute name="password" type="ota2-0500:StringTiny" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">The password for the member in the program.</xsd:documentation>
+                <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}StringLength1to32</xsd:documentation>
+                <xsd:appinfo>
+                    <otm:Equivalent context="fin">Password</otm:Equivalent>
+                    <otm:Example context="fin">Password1</otm:Example>
+                </xsd:appinfo>
+            </xsd:annotation>
+        </xsd:attribute>
+        <xsd:attribute name="loyalLevel" type="ota2-0500:StringTiny" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">Indicates special privileges in program assigned to individual.</xsd:documentation>
+                <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}StringLength1to16</xsd:documentation>
+                <xsd:appinfo>
+                    <otm:Equivalent context="fin">LoyalLevel</otm:Equivalent>
+                    <otm:Example context="fin">Platinum</otm:Example>
+                </xsd:appinfo>
+            </xsd:annotation>
+        </xsd:attribute>
+        <xsd:attribute name="loyalLevelCode" type="xsd:positiveInteger" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">Provides a numeric code assigned to a particular loyalty level.</xsd:documentation>
+                <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}Numeric1to3</xsd:documentation>
+                <xsd:appinfo>
+                    <otm:Equivalent context="fin">LoyalLevelCode</otm:Equivalent>
+                    <otm:Example context="fin">5</otm:Example>
+                </xsd:appinfo>
+            </xsd:annotation>
+        </xsd:attribute>
+        <xsd:attribute name="singleVendorInd" type="fin-0400:SingleVendor_Enum" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">Indicates if program is affiliated with a group of related offers accumulating credits.</xsd:documentation>
+                <xsd:documentation source="Implementer">LocalAnonymousType: CustomerLoyaltyGroup_SingleVendorInd</xsd:documentation>
+                <xsd:appinfo>
+                    <otm:Equivalent context="fin">SingleVendorInd</otm:Equivalent>
+                </xsd:appinfo>
+            </xsd:annotation>
+        </xsd:attribute>
+        <xsd:attribute name="signupDate" type="xsd:date" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">Indicates when the member signed up for the loyalty program.</xsd:documentation>
+                <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}date</xsd:documentation>
+                <xsd:appinfo>
+                    <otm:Equivalent context="fin">SignupDate</otm:Equivalent>
+                    <otm:Example context="fin">1999-07-16</otm:Example>
+                </xsd:appinfo>
+            </xsd:annotation>
+        </xsd:attribute>
+        <xsd:attribute name="effectiveDate" type="xsd:date" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">Indicates the starting date.</xsd:documentation>
+                <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}date</xsd:documentation>
+                <xsd:appinfo>
+                    <otm:Equivalent context="fin">EffectiveDate</otm:Equivalent>
+                    <otm:Example context="fin">1999-07-16</otm:Example>
+                </xsd:appinfo>
+            </xsd:annotation>
+        </xsd:attribute>
+        <xsd:attribute name="expireDate" type="xsd:date" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">Indicates the ending date.</xsd:documentation>
+                <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}date</xsd:documentation>
+                <xsd:appinfo>
+                    <otm:Equivalent context="fin">ExpireDate</otm:Equivalent>
+                    <otm:Example context="fin">2007-07-16</otm:Example>
+                </xsd:appinfo>
+            </xsd:annotation>
+        </xsd:attribute>
+        <xsd:attribute name="expireDateExclusiveIndicatorInd" type="xsd:boolean" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">When true, indicates that the ExpireDate is the first day after the applicable period (e.g. when expire date is Oct 15  the last date of the period is Oct 14).</xsd:documentation>
+            </xsd:annotation>
+        </xsd:attribute>
+        <xsd:attribute name="primaryLoyaltyIndicatorInd" type="xsd:boolean" use="optional">
+            <xsd:annotation>
+                <xsd:documentation source="Description">When true, indicates this is the primary customer loyalty program and when false, indicates this is not the primary customer loyalty program.</xsd:documentation>
+                <xsd:documentation source="Implementer">Assigned XSD Type: {http://www.w3.org/2001/XMLSchema}boolean</xsd:documentation>
+            </xsd:annotation>
+        </xsd:attribute>
+    </xsd:complexType>
+    
+</xsd:schema>

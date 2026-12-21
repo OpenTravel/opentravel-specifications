@@ -1,0 +1,506 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "title": "Hospitality",
+  "x-otm-library": {
+    "LibraryName": "Hospitality",
+    "LibraryVersion": "2.0.0",
+    "LibraryStatus": "FINAL",
+    "SourceFile": "/Hospitality_2_0_0.otm",
+    "CompilerVersion": "5.0-SNAPSHOT",
+    "CompileDate": "2026-12-10T19:46:11.583+0100"
+  },
+  "definitions": {
+    "BasicPropertyInfo": {
+      "x-otm-entity": {
+        "EntityType": "CoreObject",
+        "EntityName": "BasicPropertyInfo"
+      },
+      "properties": {
+        "@type": {
+          "type": "string"
+        },
+        "code": {
+          "description": "Assigned Type: ota2-0500:StringTiny",
+          "x-otm-annotations": {
+            "examples": [
+              {
+                "context": "ph",
+                "value": "WASJW"
+              }
+            ]
+          },
+          "type": "string",
+          "maxLength": 32
+        },
+        "name": {
+          "description": "Assigned Type: ota2-0500:StringShort",
+          "x-otm-annotations": {
+            "examples": [
+              {
+                "context": "ph",
+                "value": "JW Marriott Washington DC"
+              }
+            ]
+          },
+          "type": "string",
+          "maxLength": 128
+        },
+        "chainCode": {
+          "description": "Assigned Type: ota2-0500:StringTiny",
+          "x-otm-annotations": {
+            "examples": [
+              {
+                "context": "ph",
+                "value": "MC"
+              }
+            ]
+          },
+          "type": "string",
+          "maxLength": 32
+        },
+        "brandCode": {
+          "description": "Assigned Type: ota2-0500:StringTiny",
+          "x-otm-annotations": {
+            "examples": [
+              {
+                "context": "ph",
+                "value": "FS"
+              }
+            ]
+          },
+          "type": "string",
+          "maxLength": 32
+        },
+        "cityCode": {
+          "description": "Assigned Type: ota2-0500:StringTiny",
+          "x-otm-annotations": {
+            "examples": [
+              {
+                "context": "ph",
+                "value": "WAS"
+              }
+            ]
+          },
+          "type": "string",
+          "maxLength": 32
+        },
+        "ExtensionPoint": {
+          "$ref": "built-ins/OTM_BuiltIns.schema.json#/definitions/ExtensionPoint"
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "discriminator": {
+        "propertyName": "@type"
+      }
+    },
+    "BasicPropertyInfoSummary": {
+      "x-otm-entity": {
+        "EntityType": "CoreObject",
+        "EntityName": "BasicPropertyInfo"
+      },
+      "properties": {
+        "@type": {
+          "type": "string"
+        },
+        "code": {
+          "description": "Assigned Type: ota2-0500:StringTiny",
+          "x-otm-annotations": {
+            "examples": [
+              {
+                "context": "ph",
+                "value": "WASJW"
+              }
+            ]
+          },
+          "type": "string",
+          "maxLength": 32
+        },
+        "name": {
+          "description": "Assigned Type: ota2-0500:StringShort",
+          "x-otm-annotations": {
+            "examples": [
+              {
+                "context": "ph",
+                "value": "JW Marriott Washington DC"
+              }
+            ]
+          },
+          "type": "string",
+          "maxLength": 128
+        },
+        "chainCode": {
+          "description": "Assigned Type: ota2-0500:StringTiny",
+          "x-otm-annotations": {
+            "examples": [
+              {
+                "context": "ph",
+                "value": "MC"
+              }
+            ]
+          },
+          "type": "string",
+          "maxLength": 32
+        },
+        "brandCode": {
+          "description": "Assigned Type: ota2-0500:StringTiny",
+          "x-otm-annotations": {
+            "examples": [
+              {
+                "context": "ph",
+                "value": "FS"
+              }
+            ]
+          },
+          "type": "string",
+          "maxLength": 32
+        },
+        "cityCode": {
+          "description": "Assigned Type: ota2-0500:StringTiny",
+          "x-otm-annotations": {
+            "examples": [
+              {
+                "context": "ph",
+                "value": "WAS"
+              }
+            ]
+          },
+          "type": "string",
+          "maxLength": 32
+        },
+        "ExtensionPoint": {
+          "$ref": "built-ins/OTM_BuiltIns.schema.json#/definitions/ExtensionPoint"
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "discriminator": {
+        "propertyName": "@type"
+      }
+    },
+    "Site": {
+      "x-otm-entity": {
+        "EntityType": "CoreObject",
+        "EntityName": "BasicPropertyInfo"
+      },
+      "properties": {
+        "@type": {
+          "type": "string"
+        },
+        "code": {
+          "description": "Assigned Type: ota2-0500:StringTiny",
+          "x-otm-annotations": {
+            "examples": [
+              {
+                "context": "ph",
+                "value": "WASJW"
+              }
+            ]
+          },
+          "type": "string",
+          "maxLength": 32
+        },
+        "name": {
+          "description": "Assigned Type: ota2-0500:StringShort",
+          "x-otm-annotations": {
+            "examples": [
+              {
+                "context": "ph",
+                "value": "JW Marriott Washington DC"
+              }
+            ]
+          },
+          "type": "string",
+          "maxLength": 128
+        },
+        "chainCode": {
+          "description": "Assigned Type: ota2-0500:StringTiny",
+          "x-otm-annotations": {
+            "examples": [
+              {
+                "context": "ph",
+                "value": "MC"
+              }
+            ]
+          },
+          "type": "string",
+          "maxLength": 32
+        },
+        "brandCode": {
+          "description": "Assigned Type: ota2-0500:StringTiny",
+          "x-otm-annotations": {
+            "examples": [
+              {
+                "context": "ph",
+                "value": "FS"
+              }
+            ]
+          },
+          "type": "string",
+          "maxLength": 32
+        },
+        "cityCode": {
+          "description": "Assigned Type: ota2-0500:StringTiny",
+          "x-otm-annotations": {
+            "examples": [
+              {
+                "context": "ph",
+                "value": "WAS"
+              }
+            ]
+          },
+          "type": "string",
+          "maxLength": 32
+        },
+        "ExtensionPoint": {
+          "$ref": "built-ins/OTM_BuiltIns.schema.json#/definitions/ExtensionPoint"
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "discriminator": {
+        "propertyName": "@type"
+      }
+    },
+    "SiteSummary": {
+      "x-otm-entity": {
+        "EntityType": "CoreObject",
+        "EntityName": "BasicPropertyInfo"
+      },
+      "properties": {
+        "@type": {
+          "type": "string"
+        },
+        "code": {
+          "description": "Assigned Type: ota2-0500:StringTiny",
+          "x-otm-annotations": {
+            "examples": [
+              {
+                "context": "ph",
+                "value": "WASJW"
+              }
+            ]
+          },
+          "type": "string",
+          "maxLength": 32
+        },
+        "name": {
+          "description": "Assigned Type: ota2-0500:StringShort",
+          "x-otm-annotations": {
+            "examples": [
+              {
+                "context": "ph",
+                "value": "JW Marriott Washington DC"
+              }
+            ]
+          },
+          "type": "string",
+          "maxLength": 128
+        },
+        "chainCode": {
+          "description": "Assigned Type: ota2-0500:StringTiny",
+          "x-otm-annotations": {
+            "examples": [
+              {
+                "context": "ph",
+                "value": "MC"
+              }
+            ]
+          },
+          "type": "string",
+          "maxLength": 32
+        },
+        "brandCode": {
+          "description": "Assigned Type: ota2-0500:StringTiny",
+          "x-otm-annotations": {
+            "examples": [
+              {
+                "context": "ph",
+                "value": "FS"
+              }
+            ]
+          },
+          "type": "string",
+          "maxLength": 32
+        },
+        "cityCode": {
+          "description": "Assigned Type: ota2-0500:StringTiny",
+          "x-otm-annotations": {
+            "examples": [
+              {
+                "context": "ph",
+                "value": "WAS"
+              }
+            ]
+          },
+          "type": "string",
+          "maxLength": 32
+        },
+        "ExtensionPoint": {
+          "$ref": "built-ins/OTM_BuiltIns.schema.json#/definitions/ExtensionPoint"
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "discriminator": {
+        "propertyName": "@type"
+      }
+    },
+    "BasicPropertyInfoDetail": {
+      "x-otm-entity": {
+        "EntityType": "CoreObject",
+        "EntityName": "BasicPropertyInfo"
+      },
+      "allOf": [
+        {
+          "$ref": "#/definitions/BasicPropertyInfo"
+        },
+        {
+          "properties": {
+            "nameShort": {
+              "description": "Assigned Type: ota2-0500:StringShort",
+              "type": "string",
+              "maxLength": 128
+            },
+            "chainName": {
+              "description": "Assigned Type: ota2-0500:StringShort",
+              "x-otm-annotations": {
+                "examples": [
+                  {
+                    "context": "ph",
+                    "value": "Marriott"
+                  }
+                ]
+              },
+              "type": "string",
+              "maxLength": 128
+            },
+            "brandName": {
+              "description": "Assigned Type: ota2-0500:StringShort",
+              "x-otm-annotations": {
+                "examples": [
+                  {
+                    "context": "ph",
+                    "value": "Full Service"
+                  }
+                ]
+              },
+              "type": "string",
+              "maxLength": 128
+            },
+            "areaID": {
+              "description": "Assigned Type: ota2-0500:String",
+              "type": "string",
+              "maxLength": 512
+            },
+            "hotelCode_TTI": {
+              "description": "Assigned Type: ota2-0500:NonNegativeInteger",
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0,
+              "exclusiveMinimum": false
+            },
+            "hotelCodeContext": {
+              "description": "Assigned Type: ota2-0500:StringShort",
+              "type": "string",
+              "maxLength": 128
+            },
+            "ExtensionPoint_Detail": {
+              "$ref": "built-ins/OTM_BuiltIns.schema.json#/definitions/ExtensionPoint_Detail"
+            }
+          }
+        }
+      ]
+    },
+    "SiteDetail": {
+      "x-otm-entity": {
+        "EntityType": "CoreObject",
+        "EntityName": "BasicPropertyInfo"
+      },
+      "allOf": [
+        {
+          "$ref": "#/definitions/Site"
+        },
+        {
+          "properties": {
+            "nameShort": {
+              "description": "Assigned Type: ota2-0500:StringShort",
+              "type": "string",
+              "maxLength": 128
+            },
+            "chainName": {
+              "description": "Assigned Type: ota2-0500:StringShort",
+              "x-otm-annotations": {
+                "examples": [
+                  {
+                    "context": "ph",
+                    "value": "Marriott"
+                  }
+                ]
+              },
+              "type": "string",
+              "maxLength": 128
+            },
+            "brandName": {
+              "description": "Assigned Type: ota2-0500:StringShort",
+              "x-otm-annotations": {
+                "examples": [
+                  {
+                    "context": "ph",
+                    "value": "Full Service"
+                  }
+                ]
+              },
+              "type": "string",
+              "maxLength": 128
+            },
+            "areaID": {
+              "description": "Assigned Type: ota2-0500:String",
+              "type": "string",
+              "maxLength": 512
+            },
+            "hotelCode_TTI": {
+              "description": "Assigned Type: ota2-0500:NonNegativeInteger",
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0,
+              "exclusiveMinimum": false
+            },
+            "hotelCodeContext": {
+              "description": "Assigned Type: ota2-0500:StringShort",
+              "type": "string",
+              "maxLength": 128
+            },
+            "ExtensionPoint_Detail": {
+              "$ref": "built-ins/OTM_BuiltIns.schema.json#/definitions/ExtensionPoint_Detail"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/definitions/BasicPropertyInfo"
+    },
+    {
+      "$ref": "#/definitions/BasicPropertyInfoSummary"
+    },
+    {
+      "$ref": "#/definitions/Site"
+    },
+    {
+      "$ref": "#/definitions/SiteSummary"
+    },
+    {
+      "$ref": "#/definitions/BasicPropertyInfoDetail"
+    },
+    {
+      "$ref": "#/definitions/SiteDetail"
+    }
+  ]
+}

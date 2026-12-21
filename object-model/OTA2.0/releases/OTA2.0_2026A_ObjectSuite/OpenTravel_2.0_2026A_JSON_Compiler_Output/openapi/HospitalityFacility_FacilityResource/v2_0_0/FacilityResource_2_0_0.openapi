@@ -1,0 +1,413 @@
+{
+  "openapi": "3.0.0",
+  "x-otm-resource": {
+    "namespace": "http://www.opentravel.org/OTM/resources/HospitalityResources/v2",
+    "localName": "FacilityResource"
+  },
+  "info": {
+    "title": "FacilityResource",
+    "x-otm-library": {
+      "ResourceName": "FacilityResource",
+      "LibraryName": "HospitalityFacility",
+      "LibraryVersion": "2.0.0",
+      "LibraryStatus": "FINAL",
+      "SourceFile": "/HospitalityFacility_2_0_0.otm",
+      "CompilerVersion": "5.0-SNAPSHOT",
+      "CompileDate": "2026-12-10T19:46:47.015+0100"
+    },
+    "version": "2.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://example.com/resource/{apiVersion}",
+      "variables": {
+        "apiVersion": {
+          "default": "v2"
+        }
+      }
+    }
+  ],
+  "paths": {
+    "/HospitalityFindHospitalityAvailability": {
+      "post": {
+        "summary": "FacilityResource - FindHospitalityAvailability",
+        "operationId": "FindHospitalityAvailability",
+        "requestBody": {
+          "content": {
+            "application/xml": {
+              "x-xml-schema": {
+                "$xml-ref": "HospitalityFacility_2_0_0_Trim.xsd#/FacilityQueryFindHospitalityAvailability"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "HospitalityFacility_2_Trim.schema.json#/definitions/FacilityQueryFindHospitalityAvailability"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "HospitalityFacility_2_Trim.schema.json#/definitions/HospitalityFacilities"
+                }
+              },
+              "application/xml": {
+                "x-xml-schema": {
+                  "$xml-ref": "HospitalityFacility_2_0_0_Trim.xsd#/HospitalityFacilities"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "HospitalityFacility_2_Trim.schema.json#/definitions/HospitalityFacilities"
+                }
+              },
+              "application/xml": {
+                "x-xml-schema": {
+                  "$xml-ref": "HospitalityFacility_2_0_0_Trim.xsd#/HospitalityFacilities"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "HospitalityFacility_2_Trim.schema.json#/definitions/HospitalityFacilities"
+                }
+              },
+              "application/xml": {
+                "x-xml-schema": {
+                  "$xml-ref": "HospitalityFacility_2_0_0_Trim.xsd#/HospitalityFacilities"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "HospitalityFacility_2_Trim.schema.json#/definitions/HospitalityFacilities"
+                }
+              },
+              "application/xml": {
+                "x-xml-schema": {
+                  "$xml-ref": "HospitalityFacility_2_0_0_Trim.xsd#/HospitalityFacilities"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "HospitalityFacility_2_Trim.schema.json#/definitions/HospitalityFacilities"
+                }
+              },
+              "application/xml": {
+                "x-xml-schema": {
+                  "$xml-ref": "HospitalityFacility_2_0_0_Trim.xsd#/HospitalityFacilities"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "HospitalityFacility_2_Trim.schema.json#/definitions/HospitalityFacilities"
+                }
+              },
+              "application/xml": {
+                "x-xml-schema": {
+                  "$xml-ref": "HospitalityFacility_2_0_0_Trim.xsd#/HospitalityFacilities"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "HospitalityFacility_2_Trim.schema.json#/definitions/HospitalityFacilities"
+                }
+              },
+              "application/xml": {
+                "x-xml-schema": {
+                  "$xml-ref": "HospitalityFacility_2_0_0_Trim.xsd#/HospitalityFacilities"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/HospitalityRetrieveFacilityAvailability": {
+      "post": {
+        "summary": "FacilityResource - RetrieveHospitalityAvailability",
+        "operationId": "RetrieveHospitalityAvailability",
+        "requestBody": {
+          "content": {
+            "application/xml": {
+              "x-xml-schema": {
+                "$xml-ref": "HospitalityFacility_2_0_0_Trim.xsd#/FacilityQueryRetrieveHospitalityAvailability"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "HospitalityFacility_2_Trim.schema.json#/definitions/FacilityQueryRetrieveHospitalityAvailability"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "HospitalityFacility_2_Trim.schema.json#/definitions/HospitalityFacilities"
+                }
+              },
+              "application/xml": {
+                "x-xml-schema": {
+                  "$xml-ref": "HospitalityFacility_2_0_0_Trim.xsd#/HospitalityFacilities"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "HospitalityFacility_2_Trim.schema.json#/definitions/HospitalityFacilities"
+                }
+              },
+              "application/xml": {
+                "x-xml-schema": {
+                  "$xml-ref": "HospitalityFacility_2_0_0_Trim.xsd#/HospitalityFacilities"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "HospitalityFacility_2_Trim.schema.json#/definitions/HospitalityFacilities"
+                }
+              },
+              "application/xml": {
+                "x-xml-schema": {
+                  "$xml-ref": "HospitalityFacility_2_0_0_Trim.xsd#/HospitalityFacilities"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "HospitalityFacility_2_Trim.schema.json#/definitions/HospitalityFacilities"
+                }
+              },
+              "application/xml": {
+                "x-xml-schema": {
+                  "$xml-ref": "HospitalityFacility_2_0_0_Trim.xsd#/HospitalityFacilities"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "HospitalityFacility_2_Trim.schema.json#/definitions/HospitalityFacilities"
+                }
+              },
+              "application/xml": {
+                "x-xml-schema": {
+                  "$xml-ref": "HospitalityFacility_2_0_0_Trim.xsd#/HospitalityFacilities"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "HospitalityFacility_2_Trim.schema.json#/definitions/HospitalityFacilities"
+                }
+              },
+              "application/xml": {
+                "x-xml-schema": {
+                  "$xml-ref": "HospitalityFacility_2_0_0_Trim.xsd#/HospitalityFacilities"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "HospitalityFacility_2_Trim.schema.json#/definitions/HospitalityFacilities"
+                }
+              },
+              "application/xml": {
+                "x-xml-schema": {
+                  "$xml-ref": "HospitalityFacility_2_0_0_Trim.xsd#/HospitalityFacilities"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Facilities": {
+      "post": {
+        "summary": "FacilityResource - HospitalityFacilitySearch",
+        "operationId": "HospitalityFacilitySearch",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "HospitalityFacility_2_Trim.schema.json#/definitions/FacilityQueryFacilitySearch"
+              }
+            },
+            "application/xml": {
+              "x-xml-schema": {
+                "$xml-ref": "HospitalityFacility_2_0_0_Trim.xsd#/FacilityQueryFacilitySearch"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "HospitalityFacility_2_Trim.schema.json#/definitions/HospitalityFacilities"
+                }
+              },
+              "application/xml": {
+                "x-xml-schema": {
+                  "$xml-ref": "HospitalityFacility_2_0_0_Trim.xsd#/HospitalityFacilities"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "HospitalityFacility_2_Trim.schema.json#/definitions/HospitalityFacilities"
+                }
+              },
+              "application/xml": {
+                "x-xml-schema": {
+                  "$xml-ref": "HospitalityFacility_2_0_0_Trim.xsd#/HospitalityFacilities"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "HospitalityFacility_2_Trim.schema.json#/definitions/HospitalityFacilities"
+                }
+              },
+              "application/xml": {
+                "x-xml-schema": {
+                  "$xml-ref": "HospitalityFacility_2_0_0_Trim.xsd#/HospitalityFacilities"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "HospitalityFacility_2_Trim.schema.json#/definitions/HospitalityFacilities"
+                }
+              },
+              "application/xml": {
+                "x-xml-schema": {
+                  "$xml-ref": "HospitalityFacility_2_0_0_Trim.xsd#/HospitalityFacilities"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "HospitalityFacility_2_Trim.schema.json#/definitions/HospitalityFacilities"
+                }
+              },
+              "application/xml": {
+                "x-xml-schema": {
+                  "$xml-ref": "HospitalityFacility_2_0_0_Trim.xsd#/HospitalityFacilities"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "HospitalityFacility_2_Trim.schema.json#/definitions/HospitalityFacilities"
+                }
+              },
+              "application/xml": {
+                "x-xml-schema": {
+                  "$xml-ref": "HospitalityFacility_2_0_0_Trim.xsd#/HospitalityFacilities"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "HospitalityFacility_2_Trim.schema.json#/definitions/HospitalityFacilities"
+                }
+              },
+              "application/xml": {
+                "x-xml-schema": {
+                  "$xml-ref": "HospitalityFacility_2_0_0_Trim.xsd#/HospitalityFacilities"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

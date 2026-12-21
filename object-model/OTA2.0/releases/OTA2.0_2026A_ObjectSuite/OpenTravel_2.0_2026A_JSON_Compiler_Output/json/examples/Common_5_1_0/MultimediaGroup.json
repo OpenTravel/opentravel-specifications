@@ -1,0 +1,30 @@
+{
+  "MultimediaGroupSummary" : {
+    "id" : "multimediaGroup_1",
+    "lastUpdated" : "2011-01-24T09:45:00-06:00",
+    "MultimediaGroupRef" : "multimediaGroup_1",
+    "GroupId" : {
+      "value" : "guid12345",
+      "url" : "http://www.w3.org/2001/XMLSchema",
+      "system" : "sysABC3344",
+      "organization" : "Acme"
+    },
+    "Multimedia" : [ {
+      "@type" : "Multimedia",
+      "objID" : "multimedia_1",
+      "lastUpdated" : "2011-07-04T14:15:00+06:00",
+      "version" : "Example String Value",
+      "language" : "en",
+      "caption" : "Example String Value",
+      "Category" : {
+        "value" : "Ballroom"
+      },
+      "AdditionalDetailType" : {
+        "value" : "Advanced booking information"
+      },
+      "InfoType" : {
+        "value" : "Address"
+      }
+    } ]
+  }
+}

@@ -1,0 +1,2873 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "title": "Finance",
+  "x-otm-library": {
+    "LibraryName": "Finance",
+    "LibraryVersion": "4.0.0",
+    "LibraryStatus": "FINAL",
+    "SourceFile": "/Finance_4_0_0.otm",
+    "CompilerVersion": "5.0-SNAPSHOT",
+    "CompileDate": "2026-12-10T19:46:44.619+0100"
+  },
+  "definitions": {
+    "EncryptionToken": {
+      "x-otm-entity": {
+        "EntityType": "CoreObject",
+        "EntityName": "EncryptionToken"
+      },
+      "properties": {
+        "@type": {
+          "type": "string"
+        },
+        "encryptionKey": {
+          "description": "This contains a key required to retrieve the full payment instrument details compliant with PCI DSS standards.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}string"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "KHC32198gt4"
+              }
+            ]
+          },
+          "type": "string"
+        },
+        "encryptionKeyMethod": {
+          "description": "This contains a reference to the key generation method being used - this is NOT the key value.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}string"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "RotatingKeyEnvironment_DailyKey"
+              }
+            ]
+          },
+          "type": "string"
+        },
+        "encryptionMethod": {
+          "description": "When using the OpenTravel Encryption element, it is RECOMMENDED that all trading partners be informed of all encryption methods being used in advance of implementation to ensure message processing compatibility.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}string"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "Triple DES"
+              }
+            ]
+          },
+          "type": "string"
+        },
+        "encryptedValue": {
+          "description": "The value in an encrypted format.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}string"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "5dfc52b51bd35553df8592078de921bc"
+              }
+            ]
+          },
+          "type": "string"
+        },
+        "mask": {
+          "description": "Assigned Type: ota2-0500:EncryptionTokenTypeMask",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "LocalAnonymousType: EncryptionTokenType_Mask"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "xxxxxxxxxxxx9922"
+              }
+            ]
+          },
+          "type": "string",
+          "pattern": "[0-9a-zA-Z]{1,32}"
+        },
+        "token": {
+          "description": "Assigned Type: fin-0400:EncryptionTokenType_Token",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "LocalAnonymousType: EncryptionTokenType_Token"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "AEGHV234AUD54367"
+              }
+            ]
+          },
+          "type": "string",
+          "pattern": "[0-9a-zA-Z]{1,32}"
+        },
+        "tokenProviderID": {
+          "description": "This contains a provider ID if multiple providers are used for secure information exchange.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}string"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "Shift4 (payment)"
+              }
+            ]
+          },
+          "type": "string"
+        },
+        "authenticationMethod": {
+          "description": "Specifies the method that was used to authenticate the card.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "LocalAnonymousType: EncryptionTokenType_AuthenticationMethod"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "Check digit"
+              }
+            ]
+          },
+          "$ref": "#/definitions/AuthenticationMethod_Enum"
+        },
+        "PlainText": {
+          "description": "Non-secure (plain text) value.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}string"
+              ]
+            }
+          },
+          "type": "string"
+        },
+        "Warning": {
+          "description": "Assigned Type: ota2-0500:ErrorWarning",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/chameleon.anonymous\\/ns}WarningType"
+              ]
+            }
+          },
+          "$ref": "Common_5_Trim.schema.json#/definitions/ErrorWarning"
+        },
+        "ExtensionPoint": {
+          "$ref": "built-ins/OTM_BuiltIns.schema.json#/definitions/ExtensionPoint"
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "discriminator": {
+        "propertyName": "@type"
+      }
+    },
+    "BankAcctNumber": {
+      "x-otm-entity": {
+        "EntityType": "CoreObject",
+        "EntityName": "EncryptionToken"
+      },
+      "properties": {
+        "@type": {
+          "type": "string"
+        },
+        "encryptionKey": {
+          "description": "This contains a key required to retrieve the full payment instrument details compliant with PCI DSS standards.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}string"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "KHC32198gt4"
+              }
+            ]
+          },
+          "type": "string"
+        },
+        "encryptionKeyMethod": {
+          "description": "This contains a reference to the key generation method being used - this is NOT the key value.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}string"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "RotatingKeyEnvironment_DailyKey"
+              }
+            ]
+          },
+          "type": "string"
+        },
+        "encryptionMethod": {
+          "description": "When using the OpenTravel Encryption element, it is RECOMMENDED that all trading partners be informed of all encryption methods being used in advance of implementation to ensure message processing compatibility.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}string"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "Triple DES"
+              }
+            ]
+          },
+          "type": "string"
+        },
+        "encryptedValue": {
+          "description": "The value in an encrypted format.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}string"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "5dfc52b51bd35553df8592078de921bc"
+              }
+            ]
+          },
+          "type": "string"
+        },
+        "mask": {
+          "description": "Assigned Type: ota2-0500:EncryptionTokenTypeMask",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "LocalAnonymousType: EncryptionTokenType_Mask"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "xxxxxxxxxxxx9922"
+              }
+            ]
+          },
+          "type": "string",
+          "pattern": "[0-9a-zA-Z]{1,32}"
+        },
+        "token": {
+          "description": "Assigned Type: fin-0400:EncryptionTokenType_Token",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "LocalAnonymousType: EncryptionTokenType_Token"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "AEGHV234AUD54367"
+              }
+            ]
+          },
+          "type": "string",
+          "pattern": "[0-9a-zA-Z]{1,32}"
+        },
+        "tokenProviderID": {
+          "description": "This contains a provider ID if multiple providers are used for secure information exchange.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}string"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "Shift4 (payment)"
+              }
+            ]
+          },
+          "type": "string"
+        },
+        "authenticationMethod": {
+          "description": "Specifies the method that was used to authenticate the card.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "LocalAnonymousType: EncryptionTokenType_AuthenticationMethod"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "Check digit"
+              }
+            ]
+          },
+          "$ref": "#/definitions/AuthenticationMethod_Enum"
+        },
+        "PlainText": {
+          "description": "Non-secure (plain text) value.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}string"
+              ]
+            }
+          },
+          "type": "string"
+        },
+        "Warning": {
+          "description": "Assigned Type: ota2-0500:ErrorWarning",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/chameleon.anonymous\\/ns}WarningType"
+              ]
+            }
+          },
+          "$ref": "Common_5_Trim.schema.json#/definitions/ErrorWarning"
+        },
+        "ExtensionPoint": {
+          "$ref": "built-ins/OTM_BuiltIns.schema.json#/definitions/ExtensionPoint"
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "discriminator": {
+        "propertyName": "@type"
+      }
+    },
+    "BankID": {
+      "x-otm-entity": {
+        "EntityType": "CoreObject",
+        "EntityName": "EncryptionToken"
+      },
+      "properties": {
+        "@type": {
+          "type": "string"
+        },
+        "encryptionKey": {
+          "description": "This contains a key required to retrieve the full payment instrument details compliant with PCI DSS standards.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}string"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "KHC32198gt4"
+              }
+            ]
+          },
+          "type": "string"
+        },
+        "encryptionKeyMethod": {
+          "description": "This contains a reference to the key generation method being used - this is NOT the key value.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}string"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "RotatingKeyEnvironment_DailyKey"
+              }
+            ]
+          },
+          "type": "string"
+        },
+        "encryptionMethod": {
+          "description": "When using the OpenTravel Encryption element, it is RECOMMENDED that all trading partners be informed of all encryption methods being used in advance of implementation to ensure message processing compatibility.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}string"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "Triple DES"
+              }
+            ]
+          },
+          "type": "string"
+        },
+        "encryptedValue": {
+          "description": "The value in an encrypted format.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}string"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "5dfc52b51bd35553df8592078de921bc"
+              }
+            ]
+          },
+          "type": "string"
+        },
+        "mask": {
+          "description": "Assigned Type: ota2-0500:EncryptionTokenTypeMask",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "LocalAnonymousType: EncryptionTokenType_Mask"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "xxxxxxxxxxxx9922"
+              }
+            ]
+          },
+          "type": "string",
+          "pattern": "[0-9a-zA-Z]{1,32}"
+        },
+        "token": {
+          "description": "Assigned Type: fin-0400:EncryptionTokenType_Token",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "LocalAnonymousType: EncryptionTokenType_Token"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "AEGHV234AUD54367"
+              }
+            ]
+          },
+          "type": "string",
+          "pattern": "[0-9a-zA-Z]{1,32}"
+        },
+        "tokenProviderID": {
+          "description": "This contains a provider ID if multiple providers are used for secure information exchange.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}string"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "Shift4 (payment)"
+              }
+            ]
+          },
+          "type": "string"
+        },
+        "authenticationMethod": {
+          "description": "Specifies the method that was used to authenticate the card.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "LocalAnonymousType: EncryptionTokenType_AuthenticationMethod"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "Check digit"
+              }
+            ]
+          },
+          "$ref": "#/definitions/AuthenticationMethod_Enum"
+        },
+        "PlainText": {
+          "description": "Non-secure (plain text) value.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}string"
+              ]
+            }
+          },
+          "type": "string"
+        },
+        "Warning": {
+          "description": "Assigned Type: ota2-0500:ErrorWarning",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/chameleon.anonymous\\/ns}WarningType"
+              ]
+            }
+          },
+          "$ref": "Common_5_Trim.schema.json#/definitions/ErrorWarning"
+        },
+        "ExtensionPoint": {
+          "$ref": "built-ins/OTM_BuiltIns.schema.json#/definitions/ExtensionPoint"
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "discriminator": {
+        "propertyName": "@type"
+      }
+    },
+    "CardNumber": {
+      "x-otm-entity": {
+        "EntityType": "CoreObject",
+        "EntityName": "EncryptionToken"
+      },
+      "properties": {
+        "@type": {
+          "type": "string"
+        },
+        "encryptionKey": {
+          "description": "This contains a key required to retrieve the full payment instrument details compliant with PCI DSS standards.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}string"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "KHC32198gt4"
+              }
+            ]
+          },
+          "type": "string"
+        },
+        "encryptionKeyMethod": {
+          "description": "This contains a reference to the key generation method being used - this is NOT the key value.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}string"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "RotatingKeyEnvironment_DailyKey"
+              }
+            ]
+          },
+          "type": "string"
+        },
+        "encryptionMethod": {
+          "description": "When using the OpenTravel Encryption element, it is RECOMMENDED that all trading partners be informed of all encryption methods being used in advance of implementation to ensure message processing compatibility.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}string"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "Triple DES"
+              }
+            ]
+          },
+          "type": "string"
+        },
+        "encryptedValue": {
+          "description": "The value in an encrypted format.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}string"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "5dfc52b51bd35553df8592078de921bc"
+              }
+            ]
+          },
+          "type": "string"
+        },
+        "mask": {
+          "description": "Assigned Type: ota2-0500:EncryptionTokenTypeMask",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "LocalAnonymousType: EncryptionTokenType_Mask"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "xxxxxxxxxxxx9922"
+              }
+            ]
+          },
+          "type": "string",
+          "pattern": "[0-9a-zA-Z]{1,32}"
+        },
+        "token": {
+          "description": "Assigned Type: fin-0400:EncryptionTokenType_Token",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "LocalAnonymousType: EncryptionTokenType_Token"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "AEGHV234AUD54367"
+              }
+            ]
+          },
+          "type": "string",
+          "pattern": "[0-9a-zA-Z]{1,32}"
+        },
+        "tokenProviderID": {
+          "description": "This contains a provider ID if multiple providers are used for secure information exchange.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}string"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "Shift4 (payment)"
+              }
+            ]
+          },
+          "type": "string"
+        },
+        "authenticationMethod": {
+          "description": "Specifies the method that was used to authenticate the card.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "LocalAnonymousType: EncryptionTokenType_AuthenticationMethod"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "Check digit"
+              }
+            ]
+          },
+          "$ref": "#/definitions/AuthenticationMethod_Enum"
+        },
+        "PlainText": {
+          "description": "Non-secure (plain text) value.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}string"
+              ]
+            }
+          },
+          "type": "string"
+        },
+        "Warning": {
+          "description": "Assigned Type: ota2-0500:ErrorWarning",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/chameleon.anonymous\\/ns}WarningType"
+              ]
+            }
+          },
+          "$ref": "Common_5_Trim.schema.json#/definitions/ErrorWarning"
+        },
+        "ExtensionPoint": {
+          "$ref": "built-ins/OTM_BuiltIns.schema.json#/definitions/ExtensionPoint"
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "discriminator": {
+        "propertyName": "@type"
+      }
+    },
+    "SeriesCode": {
+      "x-otm-entity": {
+        "EntityType": "CoreObject",
+        "EntityName": "EncryptionToken"
+      },
+      "properties": {
+        "@type": {
+          "type": "string"
+        },
+        "encryptionKey": {
+          "description": "This contains a key required to retrieve the full payment instrument details compliant with PCI DSS standards.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}string"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "KHC32198gt4"
+              }
+            ]
+          },
+          "type": "string"
+        },
+        "encryptionKeyMethod": {
+          "description": "This contains a reference to the key generation method being used - this is NOT the key value.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}string"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "RotatingKeyEnvironment_DailyKey"
+              }
+            ]
+          },
+          "type": "string"
+        },
+        "encryptionMethod": {
+          "description": "When using the OpenTravel Encryption element, it is RECOMMENDED that all trading partners be informed of all encryption methods being used in advance of implementation to ensure message processing compatibility.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}string"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "Triple DES"
+              }
+            ]
+          },
+          "type": "string"
+        },
+        "encryptedValue": {
+          "description": "The value in an encrypted format.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}string"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "5dfc52b51bd35553df8592078de921bc"
+              }
+            ]
+          },
+          "type": "string"
+        },
+        "mask": {
+          "description": "Assigned Type: ota2-0500:EncryptionTokenTypeMask",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "LocalAnonymousType: EncryptionTokenType_Mask"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "xxxxxxxxxxxx9922"
+              }
+            ]
+          },
+          "type": "string",
+          "pattern": "[0-9a-zA-Z]{1,32}"
+        },
+        "token": {
+          "description": "Assigned Type: fin-0400:EncryptionTokenType_Token",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "LocalAnonymousType: EncryptionTokenType_Token"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "AEGHV234AUD54367"
+              }
+            ]
+          },
+          "type": "string",
+          "pattern": "[0-9a-zA-Z]{1,32}"
+        },
+        "tokenProviderID": {
+          "description": "This contains a provider ID if multiple providers are used for secure information exchange.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}string"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "Shift4 (payment)"
+              }
+            ]
+          },
+          "type": "string"
+        },
+        "authenticationMethod": {
+          "description": "Specifies the method that was used to authenticate the card.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "LocalAnonymousType: EncryptionTokenType_AuthenticationMethod"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "Check digit"
+              }
+            ]
+          },
+          "$ref": "#/definitions/AuthenticationMethod_Enum"
+        },
+        "PlainText": {
+          "description": "Non-secure (plain text) value.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}string"
+              ]
+            }
+          },
+          "type": "string"
+        },
+        "Warning": {
+          "description": "Assigned Type: ota2-0500:ErrorWarning",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/chameleon.anonymous\\/ns}WarningType"
+              ]
+            }
+          },
+          "$ref": "Common_5_Trim.schema.json#/definitions/ErrorWarning"
+        },
+        "ExtensionPoint": {
+          "$ref": "built-ins/OTM_BuiltIns.schema.json#/definitions/ExtensionPoint"
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "discriminator": {
+        "propertyName": "@type"
+      }
+    },
+    "MagneticStripe": {
+      "x-otm-entity": {
+        "EntityType": "CoreObject",
+        "EntityName": "EncryptionToken"
+      },
+      "properties": {
+        "@type": {
+          "type": "string"
+        },
+        "encryptionKey": {
+          "description": "This contains a key required to retrieve the full payment instrument details compliant with PCI DSS standards.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}string"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "KHC32198gt4"
+              }
+            ]
+          },
+          "type": "string"
+        },
+        "encryptionKeyMethod": {
+          "description": "This contains a reference to the key generation method being used - this is NOT the key value.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}string"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "RotatingKeyEnvironment_DailyKey"
+              }
+            ]
+          },
+          "type": "string"
+        },
+        "encryptionMethod": {
+          "description": "When using the OpenTravel Encryption element, it is RECOMMENDED that all trading partners be informed of all encryption methods being used in advance of implementation to ensure message processing compatibility.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}string"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "Triple DES"
+              }
+            ]
+          },
+          "type": "string"
+        },
+        "encryptedValue": {
+          "description": "The value in an encrypted format.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}string"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "5dfc52b51bd35553df8592078de921bc"
+              }
+            ]
+          },
+          "type": "string"
+        },
+        "mask": {
+          "description": "Assigned Type: ota2-0500:EncryptionTokenTypeMask",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "LocalAnonymousType: EncryptionTokenType_Mask"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "xxxxxxxxxxxx9922"
+              }
+            ]
+          },
+          "type": "string",
+          "pattern": "[0-9a-zA-Z]{1,32}"
+        },
+        "token": {
+          "description": "Assigned Type: fin-0400:EncryptionTokenType_Token",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "LocalAnonymousType: EncryptionTokenType_Token"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "AEGHV234AUD54367"
+              }
+            ]
+          },
+          "type": "string",
+          "pattern": "[0-9a-zA-Z]{1,32}"
+        },
+        "tokenProviderID": {
+          "description": "This contains a provider ID if multiple providers are used for secure information exchange.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}string"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "Shift4 (payment)"
+              }
+            ]
+          },
+          "type": "string"
+        },
+        "authenticationMethod": {
+          "description": "Specifies the method that was used to authenticate the card.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "LocalAnonymousType: EncryptionTokenType_AuthenticationMethod"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "Check digit"
+              }
+            ]
+          },
+          "$ref": "#/definitions/AuthenticationMethod_Enum"
+        },
+        "PlainText": {
+          "description": "Non-secure (plain text) value.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}string"
+              ]
+            }
+          },
+          "type": "string"
+        },
+        "Warning": {
+          "description": "Assigned Type: ota2-0500:ErrorWarning",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/chameleon.anonymous\\/ns}WarningType"
+              ]
+            }
+          },
+          "$ref": "Common_5_Trim.schema.json#/definitions/ErrorWarning"
+        },
+        "ExtensionPoint": {
+          "$ref": "built-ins/OTM_BuiltIns.schema.json#/definitions/ExtensionPoint"
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "discriminator": {
+        "propertyName": "@type"
+      }
+    },
+    "AuthenticationVerification": {
+      "x-otm-entity": {
+        "EntityType": "CoreObject",
+        "EntityName": "EncryptionToken"
+      },
+      "properties": {
+        "@type": {
+          "type": "string"
+        },
+        "encryptionKey": {
+          "description": "This contains a key required to retrieve the full payment instrument details compliant with PCI DSS standards.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}string"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "KHC32198gt4"
+              }
+            ]
+          },
+          "type": "string"
+        },
+        "encryptionKeyMethod": {
+          "description": "This contains a reference to the key generation method being used - this is NOT the key value.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}string"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "RotatingKeyEnvironment_DailyKey"
+              }
+            ]
+          },
+          "type": "string"
+        },
+        "encryptionMethod": {
+          "description": "When using the OpenTravel Encryption element, it is RECOMMENDED that all trading partners be informed of all encryption methods being used in advance of implementation to ensure message processing compatibility.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}string"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "Triple DES"
+              }
+            ]
+          },
+          "type": "string"
+        },
+        "encryptedValue": {
+          "description": "The value in an encrypted format.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}string"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "5dfc52b51bd35553df8592078de921bc"
+              }
+            ]
+          },
+          "type": "string"
+        },
+        "mask": {
+          "description": "Assigned Type: ota2-0500:EncryptionTokenTypeMask",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "LocalAnonymousType: EncryptionTokenType_Mask"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "xxxxxxxxxxxx9922"
+              }
+            ]
+          },
+          "type": "string",
+          "pattern": "[0-9a-zA-Z]{1,32}"
+        },
+        "token": {
+          "description": "Assigned Type: fin-0400:EncryptionTokenType_Token",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "LocalAnonymousType: EncryptionTokenType_Token"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "AEGHV234AUD54367"
+              }
+            ]
+          },
+          "type": "string",
+          "pattern": "[0-9a-zA-Z]{1,32}"
+        },
+        "tokenProviderID": {
+          "description": "This contains a provider ID if multiple providers are used for secure information exchange.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}string"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "Shift4 (payment)"
+              }
+            ]
+          },
+          "type": "string"
+        },
+        "authenticationMethod": {
+          "description": "Specifies the method that was used to authenticate the card.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "LocalAnonymousType: EncryptionTokenType_AuthenticationMethod"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "Check digit"
+              }
+            ]
+          },
+          "$ref": "#/definitions/AuthenticationMethod_Enum"
+        },
+        "PlainText": {
+          "description": "Non-secure (plain text) value.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}string"
+              ]
+            }
+          },
+          "type": "string"
+        },
+        "Warning": {
+          "description": "Assigned Type: ota2-0500:ErrorWarning",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/chameleon.anonymous\\/ns}WarningType"
+              ]
+            }
+          },
+          "$ref": "Common_5_Trim.schema.json#/definitions/ErrorWarning"
+        },
+        "ExtensionPoint": {
+          "$ref": "built-ins/OTM_BuiltIns.schema.json#/definitions/ExtensionPoint"
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "discriminator": {
+        "propertyName": "@type"
+      }
+    },
+    "TransactionPassword": {
+      "x-otm-entity": {
+        "EntityType": "CoreObject",
+        "EntityName": "EncryptionToken"
+      },
+      "properties": {
+        "@type": {
+          "type": "string"
+        },
+        "encryptionKey": {
+          "description": "This contains a key required to retrieve the full payment instrument details compliant with PCI DSS standards.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}string"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "KHC32198gt4"
+              }
+            ]
+          },
+          "type": "string"
+        },
+        "encryptionKeyMethod": {
+          "description": "This contains a reference to the key generation method being used - this is NOT the key value.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}string"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "RotatingKeyEnvironment_DailyKey"
+              }
+            ]
+          },
+          "type": "string"
+        },
+        "encryptionMethod": {
+          "description": "When using the OpenTravel Encryption element, it is RECOMMENDED that all trading partners be informed of all encryption methods being used in advance of implementation to ensure message processing compatibility.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}string"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "Triple DES"
+              }
+            ]
+          },
+          "type": "string"
+        },
+        "encryptedValue": {
+          "description": "The value in an encrypted format.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}string"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "5dfc52b51bd35553df8592078de921bc"
+              }
+            ]
+          },
+          "type": "string"
+        },
+        "mask": {
+          "description": "Assigned Type: ota2-0500:EncryptionTokenTypeMask",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "LocalAnonymousType: EncryptionTokenType_Mask"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "xxxxxxxxxxxx9922"
+              }
+            ]
+          },
+          "type": "string",
+          "pattern": "[0-9a-zA-Z]{1,32}"
+        },
+        "token": {
+          "description": "Assigned Type: fin-0400:EncryptionTokenType_Token",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "LocalAnonymousType: EncryptionTokenType_Token"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "AEGHV234AUD54367"
+              }
+            ]
+          },
+          "type": "string",
+          "pattern": "[0-9a-zA-Z]{1,32}"
+        },
+        "tokenProviderID": {
+          "description": "This contains a provider ID if multiple providers are used for secure information exchange.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}string"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "Shift4 (payment)"
+              }
+            ]
+          },
+          "type": "string"
+        },
+        "authenticationMethod": {
+          "description": "Specifies the method that was used to authenticate the card.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "LocalAnonymousType: EncryptionTokenType_AuthenticationMethod"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "Check digit"
+              }
+            ]
+          },
+          "$ref": "#/definitions/AuthenticationMethod_Enum"
+        },
+        "PlainText": {
+          "description": "Non-secure (plain text) value.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}string"
+              ]
+            }
+          },
+          "type": "string"
+        },
+        "Warning": {
+          "description": "Assigned Type: ota2-0500:ErrorWarning",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/chameleon.anonymous\\/ns}WarningType"
+              ]
+            }
+          },
+          "$ref": "Common_5_Trim.schema.json#/definitions/ErrorWarning"
+        },
+        "ExtensionPoint": {
+          "$ref": "built-ins/OTM_BuiltIns.schema.json#/definitions/ExtensionPoint"
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "discriminator": {
+        "propertyName": "@type"
+      }
+    },
+    "PaymentCard": {
+      "x-otm-entity": {
+        "EntityType": "CoreObject",
+        "EntityName": "PaymentCard"
+      },
+      "properties": {
+        "@type": {
+          "type": "string"
+        },
+        "id": {
+          "description": "XML ID only for use within the document.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/chameleon.anonymous\\/ns}RPH_Type"
+              ]
+            },
+            "equivalents": [
+              {
+                "context": "fin",
+                "value": "RPH"
+              }
+            ]
+          },
+          "type": "string"
+        },
+        "effectiveDate": {
+          "description": "Assigned Type: ota2-0500:DateMMYY",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "AttributeGroup: PaymentCardDateGroup"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "0116"
+              }
+            ]
+          },
+          "type": "string",
+          "pattern": "(0[1-9]|1[0-2])[0-9][0-9]"
+        },
+        "expireDate": {
+          "description": "Assigned Type: ota2-0500:DateMMYY",
+          "x-otm-annotations": {
+            "examples": [
+              {
+                "context": "fin",
+                "value": "0117"
+              }
+            ]
+          },
+          "type": "string",
+          "pattern": "(0[1-9]|1[0-2])[0-9][0-9]"
+        },
+        "Privacy": {
+          "description": "Assigned Type: ota2-0500:Privacy",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "AttributeGroup: PrivacyGroup"
+              ]
+            }
+          },
+          "$ref": "Common_5_Trim.schema.json#/definitions/Privacy"
+        },
+        "CardCode": {
+          "description": "Card code association such as VI for Visa, MC for Mastercard or AX for American Express, etc.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/chameleon.anonymous\\/ns}PaymentCardCodeType"
+              ]
+            },
+            "equivalents": [
+              {
+                "context": "fin",
+                "value": "CardCode"
+              }
+            ]
+          },
+          "type": "string",
+          "maxLength": 32,
+          "pattern": "([a-zA-Z]{2})?"
+        },
+        "CardType": {
+          "description": "Assigned Type: fin-0400:PaymentCardType_Issuer",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/chameleon.anonymous\\/ns}Issuer"
+              ]
+            },
+            "equivalents": [
+              {
+                "context": "fin",
+                "value": "Issuer"
+              }
+            ]
+          },
+          "$ref": "#/definitions/PaymentCardType_Issuer"
+        },
+        "Issuer": {
+          "description": "Assigned Type: ota2-0500:CodeExternal",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/chameleon.anonymous\\/ns}List_PaymentCardIssuer"
+              ]
+            },
+            "equivalents": [
+              {
+                "context": "fin",
+                "value": "CardType"
+              }
+            ]
+          },
+          "$ref": "Common_5_Trim.schema.json#/definitions/CodeExternal"
+        },
+        "CardHolderName": {
+          "description": "Card holder name.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/chameleon.anonymous\\/ns}StringLength1to64"
+              ]
+            },
+            "equivalents": [
+              {
+                "context": "fin",
+                "value": "CardHolderName"
+              }
+            ]
+          },
+          "type": "string",
+          "maxLength": 128
+        },
+        "CardNumber": {
+          "description": "Assigned Type: fin-0400:CardNumber",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/chameleon.anonymous\\/ns}EncryptionTokenType"
+              ]
+            },
+            "equivalents": [
+              {
+                "context": "fin",
+                "value": "CardNumber"
+              }
+            ]
+          },
+          "$ref": "#/definitions/CardNumber"
+        },
+        "AuthenticationVerification": {
+          "description": "Assigned Type: fin-0400:AuthenticationVerification",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/chameleon.anonymous\\/ns}EncryptionTokenType"
+              ]
+            },
+            "equivalents": [
+              {
+                "context": "fin",
+                "value": "SeriesCode"
+              }
+            ]
+          },
+          "$ref": "#/definitions/AuthenticationVerification"
+        },
+        "MagneticStripe": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/MagneticStripe"
+          },
+          "maxItems": 3
+        },
+        "SeriesCode": {
+          "description": "Assigned Type: fin-0400:SeriesCode",
+          "$ref": "#/definitions/SeriesCode"
+        },
+        "secureInd": {
+          "description": "If true, all or a portion of this data is secure, via tokenization, encryption and\\/or masking.",
+          "type": "boolean"
+        },
+        "ExtensionPoint": {
+          "$ref": "built-ins/OTM_BuiltIns.schema.json#/definitions/ExtensionPoint"
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "discriminator": {
+        "propertyName": "@type"
+      }
+    },
+    "PaymentCardSummary": {
+      "x-otm-entity": {
+        "EntityType": "CoreObject",
+        "EntityName": "PaymentCard"
+      },
+      "properties": {
+        "@type": {
+          "type": "string"
+        },
+        "id": {
+          "description": "XML ID only for use within the document.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/chameleon.anonymous\\/ns}RPH_Type"
+              ]
+            },
+            "equivalents": [
+              {
+                "context": "fin",
+                "value": "RPH"
+              }
+            ]
+          },
+          "type": "string"
+        },
+        "effectiveDate": {
+          "description": "Assigned Type: ota2-0500:DateMMYY",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "AttributeGroup: PaymentCardDateGroup"
+              ]
+            },
+            "examples": [
+              {
+                "context": "fin",
+                "value": "0116"
+              }
+            ]
+          },
+          "type": "string",
+          "pattern": "(0[1-9]|1[0-2])[0-9][0-9]"
+        },
+        "expireDate": {
+          "description": "Assigned Type: ota2-0500:DateMMYY",
+          "x-otm-annotations": {
+            "examples": [
+              {
+                "context": "fin",
+                "value": "0117"
+              }
+            ]
+          },
+          "type": "string",
+          "pattern": "(0[1-9]|1[0-2])[0-9][0-9]"
+        },
+        "Privacy": {
+          "description": "Assigned Type: ota2-0500:Privacy",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "AttributeGroup: PrivacyGroup"
+              ]
+            }
+          },
+          "$ref": "Common_5_Trim.schema.json#/definitions/Privacy"
+        },
+        "CardCode": {
+          "description": "Card code association such as VI for Visa, MC for Mastercard or AX for American Express, etc.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/chameleon.anonymous\\/ns}PaymentCardCodeType"
+              ]
+            },
+            "equivalents": [
+              {
+                "context": "fin",
+                "value": "CardCode"
+              }
+            ]
+          },
+          "type": "string",
+          "maxLength": 32,
+          "pattern": "([a-zA-Z]{2})?"
+        },
+        "CardType": {
+          "description": "Assigned Type: fin-0400:PaymentCardType_Issuer",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/chameleon.anonymous\\/ns}Issuer"
+              ]
+            },
+            "equivalents": [
+              {
+                "context": "fin",
+                "value": "Issuer"
+              }
+            ]
+          },
+          "$ref": "#/definitions/PaymentCardType_Issuer"
+        },
+        "Issuer": {
+          "description": "Assigned Type: ota2-0500:CodeExternal",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/chameleon.anonymous\\/ns}List_PaymentCardIssuer"
+              ]
+            },
+            "equivalents": [
+              {
+                "context": "fin",
+                "value": "CardType"
+              }
+            ]
+          },
+          "$ref": "Common_5_Trim.schema.json#/definitions/CodeExternal"
+        },
+        "CardHolderName": {
+          "description": "Card holder name.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/chameleon.anonymous\\/ns}StringLength1to64"
+              ]
+            },
+            "equivalents": [
+              {
+                "context": "fin",
+                "value": "CardHolderName"
+              }
+            ]
+          },
+          "type": "string",
+          "maxLength": 128
+        },
+        "CardNumber": {
+          "description": "Assigned Type: fin-0400:CardNumber",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/chameleon.anonymous\\/ns}EncryptionTokenType"
+              ]
+            },
+            "equivalents": [
+              {
+                "context": "fin",
+                "value": "CardNumber"
+              }
+            ]
+          },
+          "$ref": "#/definitions/CardNumber"
+        },
+        "AuthenticationVerification": {
+          "description": "Assigned Type: fin-0400:AuthenticationVerification",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/chameleon.anonymous\\/ns}EncryptionTokenType"
+              ]
+            },
+            "equivalents": [
+              {
+                "context": "fin",
+                "value": "SeriesCode"
+              }
+            ]
+          },
+          "$ref": "#/definitions/AuthenticationVerification"
+        },
+        "MagneticStripe": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/MagneticStripe"
+          },
+          "maxItems": 3
+        },
+        "SeriesCode": {
+          "description": "Assigned Type: fin-0400:SeriesCode",
+          "$ref": "#/definitions/SeriesCode"
+        },
+        "secureInd": {
+          "description": "If true, all or a portion of this data is secure, via tokenization, encryption and\\/or masking.",
+          "type": "boolean"
+        },
+        "ExtensionPoint": {
+          "$ref": "built-ins/OTM_BuiltIns.schema.json#/definitions/ExtensionPoint"
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "discriminator": {
+        "propertyName": "@type"
+      }
+    },
+    "PaymentCardDetail": {
+      "x-otm-entity": {
+        "EntityType": "CoreObject",
+        "EntityName": "PaymentCard"
+      },
+      "allOf": [
+        {
+          "$ref": "#/definitions/PaymentCard"
+        },
+        {
+          "properties": {
+            "countryOfIssue": {
+              "description": "Assigned Type: ota2-0500:CountryCode_ISO3166",
+              "x-otm-annotations": {
+                "documentation": {
+                  "implementers": [
+                    "Assigned XSD Type: {http:\\/\\/chameleon.anonymous\\/ns}ISO3166"
+                  ]
+                },
+                "equivalents": [
+                  {
+                    "context": "fin",
+                    "value": "CountryOfIssue"
+                  }
+                ]
+              },
+              "type": "string",
+              "pattern": "[a-zA-Z]{2}"
+            },
+            "companyCardReference": {
+              "description": "Assigned Type: ota2-0500:StringAlphaNumeric",
+              "x-otm-annotations": {
+                "documentation": {
+                  "implementers": [
+                    "Assigned XSD Type: {http:\\/\\/chameleon.anonymous\\/ns}AlphaNumericStringLength1to19"
+                  ]
+                },
+                "equivalents": [
+                  {
+                    "context": "fin",
+                    "value": "CompanyCardReference"
+                  }
+                ]
+              },
+              "type": "string",
+              "maxLength": 4096,
+              "pattern": "([0-9a-zA-Z]+)?"
+            },
+            "remark": {
+              "description": "Assigned Type: ota2-0500:StringShort",
+              "x-otm-annotations": {
+                "documentation": {
+                  "implementers": [
+                    "Assigned XSD Type: {http:\\/\\/chameleon.anonymous\\/ns}StringLength1to128"
+                  ]
+                },
+                "equivalents": [
+                  {
+                    "context": "fin",
+                    "value": "Remark"
+                  }
+                ]
+              },
+              "type": "string",
+              "maxLength": 128
+            },
+            "CardHolderId": {
+              "description": "Assigned Type: ota2-0500:Identifier",
+              "x-otm-annotations": {
+                "documentation": {
+                  "implementers": [
+                    "Assigned XSD Type: {http:\\/\\/chameleon.anonymous\\/ns}RPH_Type"
+                  ]
+                },
+                "equivalents": [
+                  {
+                    "context": "fin",
+                    "value": "CardHolderRPH"
+                  }
+                ]
+              },
+              "$ref": "Common_5_Trim.schema.json#/definitions/Identifier"
+            },
+            "PersonName": {
+              "description": "Assigned Type: ota2-0500:PersonName",
+              "x-otm-annotations": {
+                "documentation": {
+                  "implementers": [
+                    "Assigned XSD Type: {http:\\/\\/chameleon.anonymous\\/ns}PersonNameType"
+                  ]
+                },
+                "equivalents": [
+                  {
+                    "context": "fin",
+                    "value": "CardHolderNameDetails"
+                  }
+                ]
+              },
+              "$ref": "Common_5_Trim.schema.json#/definitions/PersonName"
+            },
+            "Address": {
+              "description": "Assigned Type: ota2-0500:Address",
+              "x-otm-annotations": {
+                "documentation": {
+                  "implementers": [
+                    "Assigned XSD Type: {http:\\/\\/chameleon.anonymous\\/ns}AddressType"
+                  ]
+                },
+                "equivalents": [
+                  {
+                    "context": "fin",
+                    "value": "Address"
+                  }
+                ]
+              },
+              "$ref": "Common_5_Trim.schema.json#/definitions/Address"
+            },
+            "Telephone": {
+              "type": "array",
+              "items": {
+                "$ref": "Common_5_Trim.schema.json#/definitions/Telephone"
+              }
+            },
+            "Email": {
+              "type": "array",
+              "items": {
+                "$ref": "Common_5_Trim.schema.json#/definitions/Email"
+              }
+            },
+            "CustomerLoyalty": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/CustomerLoyalty"
+              }
+            },
+            "SignatureOnFile": {
+              "description": "Assigned Type: fin-0400:SignatureOnFile",
+              "x-otm-annotations": {
+                "documentation": {
+                  "implementers": [
+                    "Assigned XSD Type: {http:\\/\\/chameleon.anonymous\\/ns}SignatureOnFile"
+                  ]
+                },
+                "equivalents": [
+                  {
+                    "context": "fin",
+                    "value": "SignatureOnFile"
+                  }
+                ]
+              },
+              "$ref": "#/definitions/SignatureOnFile"
+            },
+            "ThreeDomainSecurity": {
+              "description": "Assigned Type: fin-0400:ThreeDomainSecurity",
+              "x-otm-annotations": {
+                "documentation": {
+                  "implementers": [
+                    "Assigned XSD Type: {http:\\/\\/chameleon.anonymous\\/ns}ThreeDomainSecurity"
+                  ]
+                },
+                "equivalents": [
+                  {
+                    "context": "fin",
+                    "value": "ThreeDomainSecurity"
+                  }
+                ]
+              },
+              "$ref": "#/definitions/ThreeDomainSecurity"
+            },
+            "extendedPaymentInd": {
+              "description": "Implementer: If true, the credit card company is requested to delay the date on which the amount of this transaction is applied to the customer\u0027s account.",
+              "type": "boolean"
+            },
+            "ExtensionPoint_Detail": {
+              "$ref": "built-ins/OTM_BuiltIns.schema.json#/definitions/ExtensionPoint_Detail"
+            }
+          }
+        }
+      ]
+    },
+    "PaymentCardType_Issuer": {
+      "x-otm-entity": {
+        "EntityType": "ValueWithAttributes",
+        "EntityName": "PaymentCardType_Issuer"
+      },
+      "description": "Code of the payment card issuer.",
+      "x-otm-annotations": {
+        "documentation": {
+          "implementers": [
+            "Extension: List_PaymentCardIssuer"
+          ]
+        }
+      },
+      "properties": {
+        "value": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "issuerCode": {
+          "$ref": "CodeList_4_Trim.schema.json#/definitions/PaymentCardIssuer_Enum_Base"
+        },
+        "issuerCodeExtension": {
+          "type": "string",
+          "maxLength": 128,
+          "minLength": 1
+        }
+      }
+    },
+    "SignatureOnFile": {
+      "x-otm-entity": {
+        "EntityType": "CoreObject",
+        "EntityName": "SignatureOnFile"
+      },
+      "properties": {
+        "@type": {
+          "type": "string"
+        },
+        "Date_EffectiveExpire": {
+          "description": "Assigned Type: ota2-0500:DateEffectiveExpire",
+          "$ref": "Common_5_Trim.schema.json#/definitions/DateEffectiveExpire"
+        },
+        "signatureOnFileInd": {
+          "description": "When true, indicates a signature has been obtained.",
+          "type": "boolean"
+        },
+        "ExtensionPoint": {
+          "$ref": "built-ins/OTM_BuiltIns.schema.json#/definitions/ExtensionPoint"
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "discriminator": {
+        "propertyName": "@type"
+      }
+    },
+    "ThreeDomainSecurity_Gateway": {
+      "x-otm-entity": {
+        "EntityType": "CoreObject",
+        "EntityName": "ThreeDomainSecurity_Gateway"
+      },
+      "properties": {
+        "@type": {
+          "type": "string"
+        },
+        "eCI": {
+          "description": "Assigned Type: ota2-0500:StringCharacterOne",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/chameleon.anonymous\\/ns}AlphaNumericStringLength1"
+              ]
+            },
+            "equivalents": [
+              {
+                "context": "fin",
+                "value": "ECI"
+              }
+            ],
+            "examples": [
+              {
+                "context": "fin",
+                "value": "1"
+              }
+            ]
+          },
+          "type": "string",
+          "maxLength": 1
+        },
+        "merchantID": {
+          "description": "Merchant ID.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}string"
+              ]
+            },
+            "equivalents": [
+              {
+                "context": "fin",
+                "value": "MerchantID"
+              }
+            ],
+            "examples": [
+              {
+                "context": "fin",
+                "value": "mycart"
+              }
+            ]
+          },
+          "type": "string"
+        },
+        "processorID": {
+          "description": "Processor ID.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}string"
+              ]
+            },
+            "equivalents": [
+              {
+                "context": "fin",
+                "value": "ProcessorID"
+              }
+            ],
+            "examples": [
+              {
+                "context": "fin",
+                "value": "201"
+              }
+            ]
+          },
+          "type": "string"
+        },
+        "uRL": {
+          "description": "Transaction URL.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}anyURI"
+              ]
+            },
+            "equivalents": [
+              {
+                "context": "fin",
+                "value": "URL"
+              }
+            ],
+            "examples": [
+              {
+                "context": "fin",
+                "value": "http://www.url here"
+              }
+            ]
+          },
+          "type": "string"
+        },
+        "AuthenticationVerification": {
+          "description": "Assigned Type: fin-0400:AuthenticationVerification",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/chameleon.anonymous\\/ns}AuthenticationVerificationValue"
+              ]
+            },
+            "equivalents": [
+              {
+                "context": "fin",
+                "value": "AuthenticationVerificationValue"
+              }
+            ]
+          },
+          "$ref": "#/definitions/AuthenticationVerification"
+        },
+        "TransactionPassword": {
+          "description": "Assigned Type: fin-0400:TransactionPassword",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/chameleon.anonymous\\/ns}TransactionPassword"
+              ]
+            },
+            "equivalents": [
+              {
+                "context": "fin",
+                "value": "TransactionPassword"
+              }
+            ]
+          },
+          "$ref": "#/definitions/TransactionPassword"
+        },
+        "ExtensionPoint": {
+          "$ref": "built-ins/OTM_BuiltIns.schema.json#/definitions/ExtensionPoint"
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "discriminator": {
+        "propertyName": "@type"
+      }
+    },
+    "ThreeDomainSecurity": {
+      "x-otm-entity": {
+        "EntityType": "CoreObject",
+        "EntityName": "ThreeDomainSecurity"
+      },
+      "properties": {
+        "@type": {
+          "type": "string"
+        },
+        "ThreeDomainSecurity_Gateway": {
+          "description": "Assigned Type: fin-0400:ThreeDomainSecurity_Gateway",
+          "$ref": "#/definitions/ThreeDomainSecurity_Gateway"
+        },
+        "ThreeDomainSecurity_Results": {
+          "description": "Assigned Type: fin-0400:ThreeDomainSecurity_Results",
+          "$ref": "#/definitions/ThreeDomainSecurity_Results"
+        },
+        "ExtensionPoint": {
+          "$ref": "built-ins/OTM_BuiltIns.schema.json#/definitions/ExtensionPoint"
+        }
+      },
+      "required": [
+        "@type",
+        "ThreeDomainSecurity_Gateway",
+        "ThreeDomainSecurity_Results"
+      ],
+      "discriminator": {
+        "propertyName": "@type"
+      }
+    },
+    "ThreeDomainSecurity_Results": {
+      "x-otm-entity": {
+        "EntityType": "CoreObject",
+        "EntityName": "ThreeDomainSecurity_Results"
+      },
+      "properties": {
+        "@type": {
+          "type": "string"
+        },
+        "cAVV": {
+          "description": "Authentication certificate.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}string"
+              ]
+            },
+            "equivalents": [
+              {
+                "context": "fin",
+                "value": "CAVV"
+              }
+            ],
+            "examples": [
+              {
+                "context": "fin",
+                "value": "AAABAFaQRwAAAAAAEZBHAAAAAAA\u003dECI05"
+              }
+            ]
+          },
+          "type": "string"
+        },
+        "pAResStatus": {
+          "description": "Assigned Type: ota2-0500:StringCharacterOne",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/chameleon.anonymous\\/ns}AlphaNumericStringLength1"
+              ]
+            },
+            "equivalents": [
+              {
+                "context": "fin",
+                "value": "Y"
+              }
+            ],
+            "examples": [
+              {
+                "context": "fin",
+                "value": "Y"
+              }
+            ]
+          },
+          "type": "string",
+          "maxLength": 1
+        },
+        "signatureVerfication": {
+          "description": "Card or issuer participation.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}string"
+              ]
+            },
+            "equivalents": [
+              {
+                "context": "fin",
+                "value": "SignatureVerfication"
+              }
+            ],
+            "examples": [
+              {
+                "context": "fin",
+                "value": ""
+              }
+            ]
+          },
+          "type": "string"
+        },
+        "transactionID": {
+          "description": "Authentication transaction ID.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}string"
+              ]
+            },
+            "equivalents": [
+              {
+                "context": "fin",
+                "value": "TransactionID"
+              }
+            ],
+            "examples": [
+              {
+                "context": "fin",
+                "value": "9D920E9-6FCF-4A74-A4E0-D6A591D1108F"
+              }
+            ]
+          },
+          "type": "string"
+        },
+        "xID": {
+          "description": "Unique transaction reference.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}string"
+              ]
+            },
+            "equivalents": [
+              {
+                "context": "fin",
+                "value": "XID"
+              }
+            ],
+            "examples": [
+              {
+                "context": "fin",
+                "value": "2bxUs1emK0SCevbivcApzAcAAQk\u003d"
+              }
+            ]
+          },
+          "type": "string"
+        },
+        "ExtensionPoint": {
+          "$ref": "built-ins/OTM_BuiltIns.schema.json#/definitions/ExtensionPoint"
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "discriminator": {
+        "propertyName": "@type"
+      }
+    },
+    "AuthenticationMethod_Enum": {
+      "x-otm-entity": {
+        "EntityType": "EnumerationClosed",
+        "EntityName": "AuthenticationMethod_Enum"
+      },
+      "type": "string",
+      "enum": [
+        "SecurityCode",
+        "MagneticStripe"
+      ]
+    },
+    "SingleVendor_Enum": {
+      "x-otm-entity": {
+        "EntityType": "EnumerationClosed",
+        "EntityName": "SingleVendor_Enum"
+      },
+      "description": "Indicates if program is affiliated with a group of related offers accumulating credits.",
+      "type": "string",
+      "enum": [
+        "SingleVndr",
+        "Alliance"
+      ]
+    },
+    "CustomerLoyalty": {
+      "x-otm-entity": {
+        "EntityType": "CoreObject",
+        "EntityName": "CustomerLoyalty"
+      },
+      "properties": {
+        "@type": {
+          "type": "string"
+        },
+        "id": {
+          "description": "A reference placeholder for this loyalty membership.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}RPH_Type"
+              ]
+            },
+            "equivalents": [
+              {
+                "context": "fin",
+                "value": "RPH"
+              }
+            ]
+          },
+          "type": "string"
+        },
+        "programID": {
+          "description": "Assigned Type: ota2-0500:StringShort",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}StringLength1to16"
+              ]
+            },
+            "equivalents": [
+              {
+                "context": "fin",
+                "value": "ProgramID"
+              }
+            ],
+            "examples": [
+              {
+                "context": "fin",
+                "value": "2342"
+              }
+            ]
+          },
+          "type": "string",
+          "maxLength": 128
+        },
+        "membershipID": {
+          "description": "Assigned Type: ota2-0500:StringTiny",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}StringLength1to32"
+              ]
+            },
+            "equivalents": [
+              {
+                "context": "fin",
+                "value": "MembershipID"
+              }
+            ],
+            "examples": [
+              {
+                "context": "fin",
+                "value": "30293837653"
+              }
+            ]
+          },
+          "type": "string",
+          "maxLength": 32
+        },
+        "allianceLoyaltyLevelName": {
+          "description": "Assigned Type: ota2-0500:StringShort",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}StringLength1to128"
+              ]
+            },
+            "equivalents": [
+              {
+                "context": "fin",
+                "value": "AllianceLoyaltyLevelName"
+              }
+            ],
+            "examples": [
+              {
+                "context": "fin",
+                "value": "Emerald"
+              }
+            ]
+          },
+          "type": "string",
+          "maxLength": 128
+        },
+        "customerType": {
+          "description": "Assigned Type: ota2-0500:StringTiny",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}StringLength1to8"
+              ]
+            },
+            "equivalents": [
+              {
+                "context": "fin",
+                "value": "CustomerType"
+              }
+            ],
+            "examples": [
+              {
+                "context": "fin",
+                "value": "Businessman"
+              }
+            ]
+          },
+          "type": "string",
+          "maxLength": 32
+        },
+        "customerValue": {
+          "description": "Assigned Type: ota2-0500:StringTiny",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}StringLength1to8"
+              ]
+            },
+            "equivalents": [
+              {
+                "context": "fin",
+                "value": "CustomerValue"
+              }
+            ],
+            "examples": [
+              {
+                "context": "fin",
+                "value": "VIP"
+              }
+            ]
+          },
+          "type": "string",
+          "maxLength": 32
+        },
+        "password": {
+          "description": "Assigned Type: ota2-0500:StringTiny",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}StringLength1to32"
+              ]
+            },
+            "equivalents": [
+              {
+                "context": "fin",
+                "value": "Password"
+              }
+            ],
+            "examples": [
+              {
+                "context": "fin",
+                "value": "Password1"
+              }
+            ]
+          },
+          "type": "string",
+          "maxLength": 32
+        },
+        "loyalLevel": {
+          "description": "Assigned Type: ota2-0500:StringTiny",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}StringLength1to16"
+              ]
+            },
+            "equivalents": [
+              {
+                "context": "fin",
+                "value": "LoyalLevel"
+              }
+            ],
+            "examples": [
+              {
+                "context": "fin",
+                "value": "Platinum"
+              }
+            ]
+          },
+          "type": "string",
+          "maxLength": 32
+        },
+        "loyalLevelCode": {
+          "description": "Provides a numeric code assigned to a particular loyalty level.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}Numeric1to3"
+              ]
+            },
+            "equivalents": [
+              {
+                "context": "fin",
+                "value": "LoyalLevelCode"
+              }
+            ],
+            "examples": [
+              {
+                "context": "fin",
+                "value": "5"
+              }
+            ]
+          },
+          "type": "integer",
+          "format": "int32"
+        },
+        "singleVendorInd": {
+          "description": "Indicates if program is affiliated with a group of related offers accumulating credits.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "LocalAnonymousType: CustomerLoyaltyGroup_SingleVendorInd"
+              ]
+            },
+            "equivalents": [
+              {
+                "context": "fin",
+                "value": "SingleVendorInd"
+              }
+            ]
+          },
+          "$ref": "#/definitions/SingleVendor_Enum"
+        },
+        "signupDate": {
+          "description": "Indicates when the member signed up for the loyalty program.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}date"
+              ]
+            },
+            "equivalents": [
+              {
+                "context": "fin",
+                "value": "SignupDate"
+              }
+            ],
+            "examples": [
+              {
+                "context": "fin",
+                "value": "1999-07-16"
+              }
+            ]
+          },
+          "type": "string",
+          "format": "date"
+        },
+        "effectiveDate": {
+          "description": "Indicates the starting date.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}date"
+              ]
+            },
+            "equivalents": [
+              {
+                "context": "fin",
+                "value": "EffectiveDate"
+              }
+            ],
+            "examples": [
+              {
+                "context": "fin",
+                "value": "1999-07-16"
+              }
+            ]
+          },
+          "type": "string",
+          "format": "date"
+        },
+        "expireDate": {
+          "description": "Indicates the ending date.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}date"
+              ]
+            },
+            "equivalents": [
+              {
+                "context": "fin",
+                "value": "ExpireDate"
+              }
+            ],
+            "examples": [
+              {
+                "context": "fin",
+                "value": "2007-07-16"
+              }
+            ]
+          },
+          "type": "string",
+          "format": "date"
+        },
+        "TravelSector": {
+          "description": "Assigned Type: ota2-0400:TravelSector_Enum",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}OTA_CodeType"
+              ]
+            },
+            "equivalents": [
+              {
+                "context": "fin",
+                "value": "TravelSector"
+              }
+            ]
+          },
+          "$ref": "CodeList_4_Trim.schema.json#/definitions/TravelSector_Enum"
+        },
+        "Privacy": {
+          "description": "Assigned Type: ota2-0500:Privacy",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "LocalAnonymousType: CustomerLoyaltyGroup_ShareSynchInd"
+              ]
+            },
+            "equivalents": [
+              {
+                "context": "fin",
+                "value": "ShareSynchInd"
+              }
+            ]
+          },
+          "$ref": "Common_5_Trim.schema.json#/definitions/Privacy"
+        },
+        "VendorCode": {
+          "description": "Assigned Type: ota2-0500:Code",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}ListOfStringLength1to8"
+              ]
+            },
+            "equivalents": [
+              {
+                "context": "fin",
+                "value": "VendorCode"
+              }
+            ]
+          },
+          "$ref": "Common_5_Trim.schema.json#/definitions/Code"
+        },
+        "expireDateExclusiveIndicatorInd": {
+          "description": "When true, indicates that the ExpireDate is the first day after the applicable period (e.g. when expire date is Oct 15  the last date of the period is Oct 14).",
+          "type": "boolean"
+        },
+        "primaryLoyaltyIndicatorInd": {
+          "description": "When true, indicates this is the primary customer loyalty program and when false, indicates this is not the primary customer loyalty program.",
+          "x-otm-annotations": {
+            "documentation": {
+              "implementers": [
+                "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}boolean"
+              ]
+            },
+            "equivalents": [
+              {
+                "context": "fin",
+                "value": "PrimaryLoyaltyIndicator"
+              }
+            ]
+          },
+          "type": "boolean"
+        },
+        "ExtensionPoint": {
+          "$ref": "built-ins/OTM_BuiltIns.schema.json#/definitions/ExtensionPoint"
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "discriminator": {
+        "propertyName": "@type"
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/definitions/EncryptionToken"
+    },
+    {
+      "$ref": "#/definitions/BankAcctNumber"
+    },
+    {
+      "$ref": "#/definitions/BankID"
+    },
+    {
+      "$ref": "#/definitions/CardNumber"
+    },
+    {
+      "$ref": "#/definitions/SeriesCode"
+    },
+    {
+      "$ref": "#/definitions/MagneticStripe"
+    },
+    {
+      "$ref": "#/definitions/AuthenticationVerification"
+    },
+    {
+      "$ref": "#/definitions/TransactionPassword"
+    },
+    {
+      "$ref": "#/definitions/PaymentCard"
+    },
+    {
+      "$ref": "#/definitions/PaymentCardSummary"
+    },
+    {
+      "$ref": "#/definitions/PaymentCardDetail"
+    },
+    {
+      "$ref": "#/definitions/PaymentCardType_Issuer"
+    },
+    {
+      "$ref": "#/definitions/SignatureOnFile"
+    },
+    {
+      "$ref": "#/definitions/ThreeDomainSecurity_Gateway"
+    },
+    {
+      "$ref": "#/definitions/ThreeDomainSecurity"
+    },
+    {
+      "$ref": "#/definitions/ThreeDomainSecurity_Results"
+    },
+    {
+      "$ref": "#/definitions/AuthenticationMethod_Enum"
+    },
+    {
+      "$ref": "#/definitions/SingleVendor_Enum"
+    },
+    {
+      "$ref": "#/definitions/CustomerLoyalty"
+    }
+  ]
+}

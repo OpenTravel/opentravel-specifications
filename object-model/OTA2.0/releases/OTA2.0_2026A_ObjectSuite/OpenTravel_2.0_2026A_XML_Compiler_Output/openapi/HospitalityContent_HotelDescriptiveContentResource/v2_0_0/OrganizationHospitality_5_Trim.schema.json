@@ -1,0 +1,166 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "title": "OrganizationHospitality",
+  "x-otm-library": {
+    "LibraryName": "OrganizationHospitality",
+    "LibraryVersion": "5.0.0",
+    "LibraryStatus": "FINAL",
+    "SourceFile": "/OrganizationHospitality_5_0_0.otm",
+    "CompilerVersion": "5.0-SNAPSHOT",
+    "CompileDate": "2026-12-10T19:46:11.544+0100"
+  },
+  "definitions": {
+    "OtherHotel": {
+      "x-otm-entity": {
+        "EntityType": "CoreObject",
+        "EntityName": "OtherHotel"
+      },
+      "properties": {
+        "@type": {
+          "type": "string"
+        },
+        "SegmentCategory": {
+          "description": "Assigned Type: ota2-0400:SegmentCategory_Enum",
+          "$ref": "CodeList_4_Trim.schema.json#/definitions/SegmentCategory_Enum"
+        },
+        "BasicHotelPropertyInfo": {
+          "description": "Assigned Type: ota2-0501:BasicHotelPropertyInfo",
+          "$ref": "Common_5_Trim.schema.json#/definitions/BasicHotelPropertyInfo"
+        },
+        "ContactInformation": {
+          "type": "array",
+          "items": {
+            "$ref": "Common_5_Trim.schema.json#/definitions/ContactInformation"
+          },
+          "maxItems": 100
+        },
+        "ReferencePoint": {
+          "type": "array",
+          "items": {
+            "$ref": "Common_5_Trim.schema.json#/definitions/ReferencePoint"
+          },
+          "maxItems": 100
+        },
+        "competitorInd": {
+          "description": "When true, indicates this hotel is a competitor.",
+          "type": "boolean"
+        },
+        "ExtensionPoint": {
+          "$ref": "built-ins/OTM_BuiltIns.schema.json#/definitions/ExtensionPoint"
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "discriminator": {
+        "propertyName": "@type"
+      }
+    },
+    "DistributionSystem": {
+      "x-otm-entity": {
+        "EntityType": "CoreObject",
+        "EntityName": "DistributionSystem"
+      },
+      "properties": {
+        "@type": {
+          "type": "string"
+        },
+        "BasicHotelPropertyInfo": {
+          "description": "Assigned Type: ota2-0501:BasicHotelPropertyInfo",
+          "$ref": "Common_5_Trim.schema.json#/definitions/BasicHotelPropertyInfo"
+        },
+        "CompanyName": {
+          "description": "Assigned Type: ota2-0500:CompanyName",
+          "$ref": "Common_5_Trim.schema.json#/definitions/CompanyName"
+        },
+        "ExtensionPoint": {
+          "$ref": "built-ins/OTM_BuiltIns.schema.json#/definitions/ExtensionPoint"
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "discriminator": {
+        "propertyName": "@type"
+      }
+    },
+    "Brand": {
+      "x-otm-entity": {
+        "EntityType": "CoreObject",
+        "EntityName": "Brand"
+      },
+      "properties": {
+        "@type": {
+          "type": "string"
+        },
+        "URL": {
+          "description": "Assigned Type: ota2-0500:URL",
+          "$ref": "Common_5_Trim.schema.json#/definitions/URL"
+        },
+        "BasicHotelPropertyInfo": {
+          "description": "Assigned Type: ota2-0501:BasicHotelPropertyInfo",
+          "$ref": "Common_5_Trim.schema.json#/definitions/BasicHotelPropertyInfo"
+        },
+        "Marketing": {
+          "description": "Name of brand, marketing chain, representation company or other affiliation(s).",
+          "type": "string",
+          "maxLength": 512
+        },
+        "ExtensionPoint": {
+          "$ref": "built-ins/OTM_BuiltIns.schema.json#/definitions/ExtensionPoint"
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "discriminator": {
+        "propertyName": "@type"
+      }
+    },
+    "PartnerInfo": {
+      "x-otm-entity": {
+        "EntityType": "CoreObject",
+        "EntityName": "PartnerInfo"
+      },
+      "properties": {
+        "@type": {
+          "type": "string"
+        },
+        "ContactInformation": {
+          "type": "array",
+          "items": {
+            "$ref": "Common_5_Trim.schema.json#/definitions/ContactInformation"
+          },
+          "maxItems": 10
+        },
+        "Description": {
+          "description": "Assigned Type: ota2-0500:Description",
+          "$ref": "Common_5_Trim.schema.json#/definitions/Description"
+        },
+        "ExtensionPoint": {
+          "$ref": "built-ins/OTM_BuiltIns.schema.json#/definitions/ExtensionPoint"
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "discriminator": {
+        "propertyName": "@type"
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/definitions/OtherHotel"
+    },
+    {
+      "$ref": "#/definitions/DistributionSystem"
+    },
+    {
+      "$ref": "#/definitions/Brand"
+    },
+    {
+      "$ref": "#/definitions/PartnerInfo"
+    }
+  ]
+}

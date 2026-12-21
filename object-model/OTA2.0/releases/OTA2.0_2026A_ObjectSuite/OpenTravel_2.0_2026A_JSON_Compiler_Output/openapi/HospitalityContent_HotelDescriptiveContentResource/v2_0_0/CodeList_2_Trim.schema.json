@@ -1,0 +1,57 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "title": "CodeList",
+  "x-otm-library": {
+    "LibraryName": "CodeList",
+    "LibraryVersion": "2.0.0",
+    "LibraryStatus": "FINAL",
+    "SourceFile": "/CodeList_2_0_0.otm",
+    "CompilerVersion": "5.0-SNAPSHOT",
+    "CompileDate": "2026-12-10T19:46:45.524+0100"
+  },
+  "definitions": {
+    "UnitOfMeasure_Enum": {
+      "x-otm-entity": {
+        "EntityType": "EnumerationClosed",
+        "EntityName": "UnitOfMeasure_Enum"
+      },
+      "description": "The unit of measure in a code format. Refer to OpenTravel Code List Unit of Measure Code (UOM).",
+      "type": "string",
+      "enum": [
+        "Miles",
+        "Kilometers",
+        "Meters",
+        "Millimeters",
+        "Centimeters",
+        "Yards",
+        "Feet",
+        "Inches",
+        "Pixels",
+        "Block",
+        "Megabytes",
+        "Gigabytes",
+        "Square feet",
+        "Square meters",
+        "Pounds",
+        "Kilograms",
+        "Square inch",
+        "Square yard",
+        "Acre",
+        "Square millimeter",
+        "Square centimeter",
+        "Hectare",
+        "Ounce",
+        "Gram",
+        "Gallons",
+        "Liters",
+        "Kilowatts",
+        "Cubic meters"
+      ]
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/definitions/UnitOfMeasure_Enum"
+    }
+  ]
+}
