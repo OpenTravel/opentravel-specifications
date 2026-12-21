@@ -1,4 +1,4 @@
-# OpenTravel 2.0 2026A publication README
+# OpenTravel 2.0 2026A Object Suite Release Notes
 
 ## Publication contents
 
