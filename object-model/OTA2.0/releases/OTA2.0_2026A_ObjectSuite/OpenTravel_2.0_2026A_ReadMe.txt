@@ -1,5 +1,5 @@
 OpenTravel 2.0 2026A publication README
-======================================
+=======================================
 
 Publication contents
 --------------------
@@ -106,11 +106,11 @@ The following tools accompany the 2026A release and support browsing published s
 - OpenTravel Object Modeler. A local editing preview for authors working with approved model snapshots. Modelers can create and compare drafts, document use cases, link changes to GitHub issues, prepare pull requests, and generate and assess publication candidates and draft release notes. Authors are encouraged to try the preview and provide feedback.
   Setup and documentation: https://github.com/OpenTravel/opentravel-tools/tree/main/apps/object-modeler
 
-- API description tooling. The 2026A publication includes OpenAPI 3.0.0 and Swagger 2.0 contracts. The new Modeler supports generating OpenAPI 3.2.1 JSON descriptions with embedded or companion schemas from authored libraries. Companion JSON Schemas retain their declared dialect.
+- API description tooling. The 2026A publication includes twelve OpenAPI 3.2.1 JSON descriptions across its XML and JSON compiler-output profiles, in embedded and companion-schema layouts. Swagger 2.0 contracts are also included. The new Modeler supports generating OpenAPI 3.2.1 JSON descriptions from authored libraries. Companion JSON Schemas retain their declared dialect.
   OpenAPI exporter: https://github.com/OpenTravel/opentravel-tools/pull/6
   OpenAPI 3.2.1: https://spec.openapis.org/oas/v3.2.1.html
 
-- OpenTravel Object Model plugin and Agent Skills. Five portable skills help coding agents search and inspect OpenTravel 2.0 models, resolve REST and SOAP contracts, validate payloads, and assess release candidates. The bundled plugin is available for Codex. Individual skills and the shared Python CLI can be used with compatible agents such as Claude Code, GitHub Copilot and Cursor. The skills require access to the relevant publication or approved model snapshot.
+- OpenTravel Object Model plugin and Agent Skills. Five portable skills help coding agents search and inspect OpenTravel 2.0 models, resolve REST and SOAP contracts, validate payloads, and assess release candidates. The bundled plugin has been validated with Codex and Claude Code. Individual skills and the shared Python CLI can also be used with GitHub Copilot, Cursor, Antigravity, Kiro and other compatible agent harnesses. The skills require access to the relevant publication or approved model snapshot.
   Plugin and installation guide: https://github.com/OpenTravel/opentravel-tools/tree/main/plugins/opentravel-object-model
   Agent skills: https://github.com/OpenTravel/opentravel-tools/tree/main/skills
 
