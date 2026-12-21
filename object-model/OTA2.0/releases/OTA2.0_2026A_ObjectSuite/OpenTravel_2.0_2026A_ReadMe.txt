@@ -120,7 +120,7 @@ The following tools accompany the 2026A release and support browsing published s
 - DEx transition. DEx is entering maintenance mode. The Explorer supports browsing published specifications and the Modeler preview supports local model authoring. Editors with access to the authored libraries can continue using existing DEx installations as a fallback during the transition, following the agreed issue-based contribution workflow. The complete authored model remains access-controlled pending a separate publication decision.
   DEx transition guidance: https://github.com/OpenTravel/opentravel-tools/blob/main/apps/object-modeler/docs/dex-transition-pilot.md
 
-The OpenTravel Tools code and documentation are distributed under Apache License 2.0, with attribution to inHotel for the contributed Explorer, Modeler and plugin software. The specifications and model data retain their applicable terms.
+The OpenTravel Tools code and documentation are distributed under Apache License 2.0, with attribution to inHotel (https://inhotel.io) for the contributed Explorer, Modeler and plugin software. The specifications and model data retain their applicable terms.
   Tools repository and license: https://github.com/OpenTravel/opentravel-tools
 
 Before adopting 2026A, review the known compatibility issues and validate your implementation payloads against the selected published schemas.
