@@ -74,7 +74,7 @@ The Optimizing Lodging Content for the Distribution Ecosystem HTNG workgroup inc
 
 - Embedded `Site`. `Facility` and `HospitalityOffers` embedded OpenAPI and Swagger definitions use `BasicPropertyInfo` for `Site`, `SiteSummary`, and `SiteDetail` in 2026A. These embedded definitions expose the `BasicPropertyInfo` fields and facets.
 
-## Known issues and next iteration
+## Known issues
 
 The following known limitations apply to the 2026A release. Corrections are planned for the next iteration.
 
