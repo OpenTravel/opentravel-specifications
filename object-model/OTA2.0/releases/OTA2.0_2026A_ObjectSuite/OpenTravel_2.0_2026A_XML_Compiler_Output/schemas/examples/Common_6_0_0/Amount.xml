@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?><ota2-0600:Amount xmlns:ota2-0600="http://www.opentravel.org/OTM/Common/v6" description="Example String Value" percentage="10" quantity="1234" unitName="Example String Value" unitPrice="100.0000" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.opentravel.org/OTM/Common/v6 ../../Common_6_0_0.xsd">
+    <ota2-0600:Total currencyCode="USD" minorUnit="2">80000</ota2-0600:Total>
+    <ota2-0600:ChargeUnit>Per unit</ota2-0600:ChargeUnit>
+    <ota2-0600:ChargeFrequency>Per order</ota2-0600:ChargeFrequency>
+</ota2-0600:Amount>

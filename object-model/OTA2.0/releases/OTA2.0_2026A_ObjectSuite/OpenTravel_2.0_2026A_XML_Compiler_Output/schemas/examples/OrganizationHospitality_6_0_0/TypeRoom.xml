@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?><orghs-0600:TypeRoom xmlns:orghs-0600="http://www.opentravel.org/OTM/organization/hospitality/v6" compositeInd="true" configuration="Example String Value" count="1234" floor="2345" gDSRoomTypeCode="Example String Value" inventoryBlockCode="Example String Value" maxCribs="4567" maxRollaways="3456" name="Example String Value" nonsmokingInd="true" quantity="3456" roomGender="Male" roomID="Example String Value" roomTypeCode="Example String Value" shareRoomInd="true" size="4567" sizeMeasurement="Example String Value" standardBedQuantity="1234" standardOccupancy="2345" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.opentravel.org/OTM/organization/hospitality/v6 ../../OrganizationHospitality_6_0_0.xsd">
+    <orghs-0600:RoomCategory>Budget</orghs-0600:RoomCategory>
+    <orghs-0600:RoomLocationCode>Annex room</orghs-0600:RoomLocationCode>
+    <orghs-0600:RoomView>Annex room</orghs-0600:RoomView>
+    <orghs-0600:BedType>Dorm bed</orghs-0600:BedType>
+    <orghs-0600:RoomClassification>1 room cabin</orghs-0600:RoomClassification>
+    <orghs-0600:RoomArchitecture>Art deco</orghs-0600:RoomArchitecture>
+</orghs-0600:TypeRoom>

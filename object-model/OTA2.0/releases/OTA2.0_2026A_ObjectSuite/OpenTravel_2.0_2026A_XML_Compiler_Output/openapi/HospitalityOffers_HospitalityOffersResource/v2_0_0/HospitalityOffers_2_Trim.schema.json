@@ -1,0 +1,151 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "title": "HospitalityOffers",
+  "x-otm-library": {
+    "LibraryName": "HospitalityOffers",
+    "LibraryVersion": "2.0.0",
+    "LibraryStatus": "FINAL",
+    "SourceFile": "/HospitalityOffers_2_0_0.otm",
+    "CompilerVersion": "5.0-SNAPSHOT",
+    "CompileDate": "2026-12-21T18:01:30.860+0100"
+  },
+  "description": "Offers Resource for Hospitality.",
+  "definitions": {
+    "HospitalityOffersQueryFindHospitalityOffers2": {
+      "x-otm-entity": {
+        "EntityType": "BusinessObject",
+        "EntityName": "HospitalityOffers"
+      },
+      "properties": {
+        "@type": {
+          "type": "string"
+        },
+        "BasePayload": {
+          "description": "Assigned Type: ota2-0500:BasePayload_Summary",
+          "$ref": "Common_5_Trim.schema.json#/definitions/BasePayload"
+        },
+        "ProductQueriesHospitality": {
+          "description": "Assigned Type: ph-0200:ProductQueries_Hospitality",
+          "$ref": "Hospitality_2_Trim.schema.json#/definitions/ProductQueriesHospitality"
+        },
+        "ExtensionPoint": {
+          "$ref": "built-ins/OTM_BuiltIns.schema.json#/definitions/ExtensionPoint"
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "discriminator": {
+        "propertyName": "@type"
+      }
+    },
+    "MultiPropertyHospitalityOffers": {
+      "x-otm-entity": {
+        "EntityType": "CoreObject",
+        "EntityName": "BaseResponse"
+      },
+      "properties": {
+        "@type": {
+          "type": "string"
+        },
+        "HospitalityOffers": {
+          "type": "array",
+          "items": {
+            "$ref": "Hospitality_2_Trim.schema.json#/definitions/HospitalityOffersID"
+          }
+        },
+        "PayloadStdAttributes": {
+          "description": "Assigned Type: ota2-0500:PayloadStdAttributes",
+          "$ref": "Common_5_Trim.schema.json#/definitions/PayloadStdAttributes"
+        },
+        "Result": {
+          "description": "Assigned Type: ota2-0500:Result",
+          "$ref": "Common_5_Trim.schema.json#/definitions/Result"
+        },
+        "ExtensionPoint": {
+          "$ref": "built-ins/OTM_BuiltIns.schema.json#/definitions/ExtensionPoint"
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "discriminator": {
+        "propertyName": "@type"
+      }
+    },
+    "SinglePropertyHospitalityOffers": {
+      "x-otm-entity": {
+        "EntityType": "CoreObject",
+        "EntityName": "BaseResponse"
+      },
+      "properties": {
+        "@type": {
+          "type": "string"
+        },
+        "HospitalityOffers": {
+          "description": "Assigned Type: ph-0200:HospitalityOffers",
+          "$ref": "Hospitality_2_Trim.schema.json#/definitions/HospitalityOffersID"
+        },
+        "PayloadStdAttributes": {
+          "description": "Assigned Type: ota2-0500:PayloadStdAttributes",
+          "$ref": "Common_5_Trim.schema.json#/definitions/PayloadStdAttributes"
+        },
+        "Result": {
+          "description": "Assigned Type: ota2-0500:Result",
+          "$ref": "Common_5_Trim.schema.json#/definitions/Result"
+        },
+        "ExtensionPoint": {
+          "$ref": "built-ins/OTM_BuiltIns.schema.json#/definitions/ExtensionPoint"
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "discriminator": {
+        "propertyName": "@type"
+      }
+    },
+    "HospitalityOffersQueryFindHospitalityOffers": {
+      "x-otm-entity": {
+        "EntityType": "BusinessObject",
+        "EntityName": "HospitalityOffers"
+      },
+      "properties": {
+        "@type": {
+          "type": "string"
+        },
+        "BasePayload": {
+          "description": "Assigned Type: ota2-0500:BasePayload_Summary",
+          "$ref": "Common_5_Trim.schema.json#/definitions/BasePayload"
+        },
+        "ProductQueriesHospitality": {
+          "description": "Assigned Type: ph-0200:ProductQueries_Hospitality",
+          "$ref": "Hospitality_2_Trim.schema.json#/definitions/ProductQueriesHospitality"
+        },
+        "ExtensionPoint": {
+          "$ref": "built-ins/OTM_BuiltIns.schema.json#/definitions/ExtensionPoint"
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "discriminator": {
+        "propertyName": "@type"
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/definitions/HospitalityOffersQueryFindHospitalityOffers2"
+    },
+    {
+      "$ref": "#/definitions/MultiPropertyHospitalityOffers"
+    },
+    {
+      "$ref": "#/definitions/SinglePropertyHospitalityOffers"
+    },
+    {
+      "$ref": "#/definitions/HospitalityOffersQueryFindHospitalityOffers"
+    }
+  ]
+}

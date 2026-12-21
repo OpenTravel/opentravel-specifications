@@ -1,0 +1,7 @@
+{
+  "WasteFootprint" : {
+    "totalWaste" : 1234,
+    "wasteDiversionRate" : 10,
+    "UnitOfMeasure" : "Miles"
+  }
+}

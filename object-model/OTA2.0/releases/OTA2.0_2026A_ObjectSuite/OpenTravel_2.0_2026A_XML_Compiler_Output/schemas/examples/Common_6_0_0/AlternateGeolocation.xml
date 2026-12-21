@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?><ota2-0600:AlternateGeolocation xmlns:ota2-0600="http://www.opentravel.org/OTM/Common/v6" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.opentravel.org/OTM/Common/v6 ../../Common_6_0_0.xsd">
+    <ota2-0600:Name>Example String Value</ota2-0600:Name>
+    <ota2-0600:PositionCode>Example String Value</ota2-0600:PositionCode>
+    <ota2-0600:URL>http://www.w3.org/2001/XMLSchema</ota2-0600:URL>
+</ota2-0600:AlternateGeolocation>

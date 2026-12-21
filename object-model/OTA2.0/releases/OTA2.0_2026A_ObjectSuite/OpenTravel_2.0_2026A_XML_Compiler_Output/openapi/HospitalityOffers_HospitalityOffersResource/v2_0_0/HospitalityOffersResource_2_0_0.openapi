@@ -1,0 +1,286 @@
+{
+  "openapi": "3.2.1",
+  "x-otm-resource": {
+    "namespace": "http://www.opentravel.org/OTM/resources/HospitalityResources/v2",
+    "localName": "HospitalityOffersResource"
+  },
+  "info": {
+    "title": "HospitalityOffersResource",
+    "x-otm-library": {
+      "ResourceName": "HospitalityOffersResource",
+      "LibraryName": "HospitalityOffers",
+      "LibraryVersion": "2.0.0",
+      "LibraryStatus": "FINAL",
+      "SourceFile": "/HospitalityOffers_2_0_0.otm",
+      "CompilerVersion": "5.0-SNAPSHOT",
+      "CompileDate": "2026-12-21T18:01:30.473+0100"
+    },
+    "version": "2.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://example.com/resource/{apiVersion}",
+      "variables": {
+        "apiVersion": {
+          "default": "v2"
+        }
+      }
+    }
+  ],
+  "paths": {
+    "/HospitalityPropertyOffers": {
+      "post": {
+        "summary": "HospitalityOffersResource - FindSinglePropertyOffers",
+        "operationId": "FindSinglePropertyOffers",
+        "requestBody": {
+          "content": {
+            "application/xml": {
+              "x-xml-schema": {
+                "$xml-ref": "HospitalityOffers_2_0_0_Trim.xsd#/HospitalityOffersQueryFindHospitalityOffers"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "HospitalityOffers_2_Trim.schema.json#/definitions/HospitalityOffersQueryFindHospitalityOffers"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/xml": {
+                "x-xml-schema": {
+                  "$xml-ref": "HospitalityOffers_2_0_0_Trim.xsd#/SinglePropertyHospitalityOffers"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "HospitalityOffers_2_Trim.schema.json#/definitions/SinglePropertyHospitalityOffers"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "",
+            "content": {
+              "application/xml": {
+                "x-xml-schema": {
+                  "$xml-ref": "HospitalityOffers_2_0_0_Trim.xsd#/SinglePropertyHospitalityOffers"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "HospitalityOffers_2_Trim.schema.json#/definitions/SinglePropertyHospitalityOffers"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/xml": {
+                "x-xml-schema": {
+                  "$xml-ref": "HospitalityOffers_2_0_0_Trim.xsd#/SinglePropertyHospitalityOffers"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "HospitalityOffers_2_Trim.schema.json#/definitions/SinglePropertyHospitalityOffers"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "",
+            "content": {
+              "application/xml": {
+                "x-xml-schema": {
+                  "$xml-ref": "HospitalityOffers_2_0_0_Trim.xsd#/SinglePropertyHospitalityOffers"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "HospitalityOffers_2_Trim.schema.json#/definitions/SinglePropertyHospitalityOffers"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/xml": {
+                "x-xml-schema": {
+                  "$xml-ref": "HospitalityOffers_2_0_0_Trim.xsd#/SinglePropertyHospitalityOffers"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "HospitalityOffers_2_Trim.schema.json#/definitions/SinglePropertyHospitalityOffers"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/xml": {
+                "x-xml-schema": {
+                  "$xml-ref": "HospitalityOffers_2_0_0_Trim.xsd#/SinglePropertyHospitalityOffers"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "HospitalityOffers_2_Trim.schema.json#/definitions/SinglePropertyHospitalityOffers"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "",
+            "content": {
+              "application/xml": {
+                "x-xml-schema": {
+                  "$xml-ref": "HospitalityOffers_2_0_0_Trim.xsd#/SinglePropertyHospitalityOffers"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "HospitalityOffers_2_Trim.schema.json#/definitions/SinglePropertyHospitalityOffers"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/HospitalityOffers": {
+      "post": {
+        "summary": "HospitalityOffersResource - FindMultiPropertyOffers",
+        "operationId": "FindMultiPropertyOffers",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "HospitalityOffers_2_Trim.schema.json#/definitions/HospitalityOffersQueryFindHospitalityOffers"
+              }
+            },
+            "application/xml": {
+              "x-xml-schema": {
+                "$xml-ref": "HospitalityOffers_2_0_0_Trim.xsd#/HospitalityOffersQueryFindHospitalityOffers"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "HospitalityOffers_2_Trim.schema.json#/definitions/MultiPropertyHospitalityOffers"
+                }
+              },
+              "application/xml": {
+                "x-xml-schema": {
+                  "$xml-ref": "HospitalityOffers_2_0_0_Trim.xsd#/MultiPropertyHospitalityOffers"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "HospitalityOffers_2_Trim.schema.json#/definitions/MultiPropertyHospitalityOffers"
+                }
+              },
+              "application/xml": {
+                "x-xml-schema": {
+                  "$xml-ref": "HospitalityOffers_2_0_0_Trim.xsd#/MultiPropertyHospitalityOffers"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "HospitalityOffers_2_Trim.schema.json#/definitions/MultiPropertyHospitalityOffers"
+                }
+              },
+              "application/xml": {
+                "x-xml-schema": {
+                  "$xml-ref": "HospitalityOffers_2_0_0_Trim.xsd#/MultiPropertyHospitalityOffers"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "HospitalityOffers_2_Trim.schema.json#/definitions/MultiPropertyHospitalityOffers"
+                }
+              },
+              "application/xml": {
+                "x-xml-schema": {
+                  "$xml-ref": "HospitalityOffers_2_0_0_Trim.xsd#/MultiPropertyHospitalityOffers"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "HospitalityOffers_2_Trim.schema.json#/definitions/MultiPropertyHospitalityOffers"
+                }
+              },
+              "application/xml": {
+                "x-xml-schema": {
+                  "$xml-ref": "HospitalityOffers_2_0_0_Trim.xsd#/MultiPropertyHospitalityOffers"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "HospitalityOffers_2_Trim.schema.json#/definitions/MultiPropertyHospitalityOffers"
+                }
+              },
+              "application/xml": {
+                "x-xml-schema": {
+                  "$xml-ref": "HospitalityOffers_2_0_0_Trim.xsd#/MultiPropertyHospitalityOffers"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "HospitalityOffers_2_Trim.schema.json#/definitions/MultiPropertyHospitalityOffers"
+                }
+              },
+              "application/xml": {
+                "x-xml-schema": {
+                  "$xml-ref": "HospitalityOffers_2_0_0_Trim.xsd#/MultiPropertyHospitalityOffers"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

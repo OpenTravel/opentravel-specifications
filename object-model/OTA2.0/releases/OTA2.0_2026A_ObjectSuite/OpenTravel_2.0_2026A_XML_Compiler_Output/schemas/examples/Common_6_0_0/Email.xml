@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?><ota2-0600:Email xmlns:ota2-0600="http://www.opentravel.org/OTM/Common/v6" defaultInd="true" remark="Example String Value" textFormat="Example String Value" validInd="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.opentravel.org/OTM/Common/v6 ../../Common_6_0_0.xsd">
+    <ota2-0600:Address>Example String Value</ota2-0600:Address>
+    <ota2-0600:Type>Business</ota2-0600:Type>
+    <ota2-0600:Privacy optInDate="2011-01-24T09:45:00-06:00" optInStatus="OptedIn" optOutDate="2011-07-04T14:15:00+06:00" shareMarketInd="Yes" shareSyncInd="No"/>
+</ota2-0600:Email>

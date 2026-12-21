@@ -1,0 +1,14 @@
+{
+  "FAQ_Detail" : {
+    "sortOrder" : 1234,
+    "category" : "Example String Value",
+    "removalInd" : true,
+    "Question" : "Example String Value",
+    "Answer" : "Example String Value",
+    "DisplayDateRange" : [ {
+      "value" : null,
+      "start" : "2016-08-22T19:32:52Z",
+      "end" : "2016-08-28T04:32:52Z"
+    } ]
+  }
+}

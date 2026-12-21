@@ -1,0 +1,807 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "title": "Organization",
+  "x-otm-library": {
+    "LibraryName": "Organization",
+    "LibraryVersion": "5.0.0",
+    "LibraryStatus": "FINAL",
+    "SourceFile": "/Organization_5_0_0.otm",
+    "CompilerVersion": "5.0-SNAPSHOT",
+    "CompileDate": "2026-12-21T18:02:05.662+0100"
+  },
+  "definitions": {
+    "DescriptiveContentID": {
+      "x-otm-entity": {
+        "EntityType": "BusinessObject",
+        "EntityName": "DescriptiveContent"
+      },
+      "properties": {
+        "@type": {
+          "type": "string"
+        },
+        "objID": {
+          "description": "A unique identifier within this document for this object.",
+          "type": "string"
+        },
+        "DescriptiveContentRef": {
+          "description": "Refers to the obj ID on an object defined elsewhere in the current document.",
+          "type": "string"
+        },
+        "Identifier": {
+          "description": "Assigned Type: ota2-0500:Identifier",
+          "$ref": "Common_5_Trim.schema.json#/definitions/Identifier"
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "discriminator": {
+        "propertyName": "@type"
+      }
+    },
+    "DescriptiveContentIdentifier": {
+      "x-otm-entity": {
+        "EntityType": "BusinessObject",
+        "EntityName": "DescriptiveContent"
+      },
+      "properties": {
+        "@type": {
+          "type": "string"
+        },
+        "objID": {
+          "description": "A unique identifier within this document for this object.",
+          "type": "string"
+        },
+        "DescriptiveContentRef": {
+          "description": "Refers to the obj ID on an object defined elsewhere in the current document.",
+          "type": "string"
+        },
+        "Identifier": {
+          "description": "Assigned Type: ota2-0500:Identifier",
+          "$ref": "Common_5_Trim.schema.json#/definitions/Identifier"
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "discriminator": {
+        "propertyName": "@type"
+      }
+    },
+    "DescriptiveContent": {
+      "x-otm-entity": {
+        "EntityType": "BusinessObject",
+        "EntityName": "DescriptiveContent"
+      },
+      "allOf": [
+        {
+          "$ref": "#/definitions/DescriptiveContentID"
+        },
+        {
+          "properties": {
+            "language": {
+              "description": "Assigned Type: ota2-0500:LanguageCode",
+              "type": "string"
+            },
+            "CurrencyCode": {
+              "description": "Assigned Type: ota2-0500:CurrencyCode",
+              "$ref": "Common_5_Trim.schema.json#/definitions/CurrencyCode"
+            },
+            "DistanceUnitOfMeasure": {
+              "description": "Assigned Type: ota2-0400:UnitOfMeasure_Enum",
+              "$ref": "CodeList_4_Trim.schema.json#/definitions/UnitOfMeasure_Enum"
+            },
+            "AreaUnitOfMeasure": {
+              "description": "Assigned Type: ota2-0400:UnitOfMeasure_Enum",
+              "$ref": "CodeList_4_Trim.schema.json#/definitions/UnitOfMeasure_Enum"
+            },
+            "WeightUnitOfMeasure": {
+              "description": "Assigned Type: ota2-0400:UnitOfMeasure_Enum",
+              "$ref": "CodeList_4_Trim.schema.json#/definitions/UnitOfMeasure_Enum"
+            },
+            "TimeZone": {
+              "description": "Describes the local time zone in which the hotel is located. This could include additional information regarding time zones (e.g., Daylight Saving Time observed), a proprietary code, the difference between the local time and GMT.",
+              "type": "string",
+              "maxLength": 128
+            },
+            "MultimediaGroup": {
+              "type": "array",
+              "items": {
+                "$ref": "Common_5_Trim.schema.json#/definitions/MultimediaGroupID"
+              },
+              "maxItems": 100
+            },
+            "DateTimeSpanWindows": {
+              "description": "Assigned Type: ota2-0500:DateTimeSpanWindows",
+              "$ref": "Common_5_Trim.schema.json#/definitions/DateTimeSpanWindows"
+            },
+            "DestinationSystemCode": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 32
+              },
+              "maxItems": 100
+            },
+            "WeatherInfo": {
+              "type": "array",
+              "items": {
+                "$ref": "Common_5_Trim.schema.json#/definitions/WeatherInfo"
+              },
+              "maxItems": 100
+            },
+            "ExtensionPoint": {
+              "$ref": "built-ins/OTM_BuiltIns.schema.json#/definitions/ExtensionPoint"
+            }
+          }
+        }
+      ]
+    },
+    "DescriptiveContentSummary": {
+      "x-otm-entity": {
+        "EntityType": "BusinessObject",
+        "EntityName": "DescriptiveContent"
+      },
+      "allOf": [
+        {
+          "$ref": "#/definitions/DescriptiveContentID"
+        },
+        {
+          "properties": {
+            "language": {
+              "description": "Assigned Type: ota2-0500:LanguageCode",
+              "type": "string"
+            },
+            "CurrencyCode": {
+              "description": "Assigned Type: ota2-0500:CurrencyCode",
+              "$ref": "Common_5_Trim.schema.json#/definitions/CurrencyCode"
+            },
+            "DistanceUnitOfMeasure": {
+              "description": "Assigned Type: ota2-0400:UnitOfMeasure_Enum",
+              "$ref": "CodeList_4_Trim.schema.json#/definitions/UnitOfMeasure_Enum"
+            },
+            "AreaUnitOfMeasure": {
+              "description": "Assigned Type: ota2-0400:UnitOfMeasure_Enum",
+              "$ref": "CodeList_4_Trim.schema.json#/definitions/UnitOfMeasure_Enum"
+            },
+            "WeightUnitOfMeasure": {
+              "description": "Assigned Type: ota2-0400:UnitOfMeasure_Enum",
+              "$ref": "CodeList_4_Trim.schema.json#/definitions/UnitOfMeasure_Enum"
+            },
+            "TimeZone": {
+              "description": "Describes the local time zone in which the hotel is located. This could include additional information regarding time zones (e.g., Daylight Saving Time observed), a proprietary code, the difference between the local time and GMT.",
+              "type": "string",
+              "maxLength": 128
+            },
+            "MultimediaGroup": {
+              "type": "array",
+              "items": {
+                "$ref": "Common_5_Trim.schema.json#/definitions/MultimediaGroupID"
+              },
+              "maxItems": 100
+            },
+            "DateTimeSpanWindows": {
+              "description": "Assigned Type: ota2-0500:DateTimeSpanWindows",
+              "$ref": "Common_5_Trim.schema.json#/definitions/DateTimeSpanWindows"
+            },
+            "DestinationSystemCode": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 32
+              },
+              "maxItems": 100
+            },
+            "WeatherInfo": {
+              "type": "array",
+              "items": {
+                "$ref": "Common_5_Trim.schema.json#/definitions/WeatherInfo"
+              },
+              "maxItems": 100
+            },
+            "ExtensionPoint": {
+              "$ref": "built-ins/OTM_BuiltIns.schema.json#/definitions/ExtensionPoint"
+            }
+          }
+        }
+      ]
+    },
+    "ClosedSeason": {
+      "x-otm-entity": {
+        "EntityType": "CoreObject",
+        "EntityName": "ClosedSeason"
+      },
+      "properties": {
+        "@type": {
+          "type": "string"
+        },
+        "DateTimeSpanWindows": {
+          "description": "Assigned Type: ota2-0500:DateTimeSpanWindows",
+          "$ref": "Common_5_Trim.schema.json#/definitions/DateTimeSpanWindows"
+        },
+        "ExtensionPoint": {
+          "$ref": "built-ins/OTM_BuiltIns.schema.json#/definitions/ExtensionPoint"
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "discriminator": {
+        "propertyName": "@type"
+      }
+    },
+    "BlackoutDates": {
+      "x-otm-entity": {
+        "EntityType": "CoreObject",
+        "EntityName": "BlackoutDates"
+      },
+      "properties": {
+        "@type": {
+          "type": "string"
+        },
+        "name": {
+          "description": "Assigned Type: ota2-0500:StringShort",
+          "type": "string",
+          "maxLength": 128
+        },
+        "DateTimeSpanWindows": {
+          "description": "Assigned Type: ota2-0500:DateTimeSpanWindows",
+          "$ref": "Common_5_Trim.schema.json#/definitions/DateTimeSpanWindows"
+        },
+        "TextParagraph": {
+          "description": "Assigned Type: ota2-0500:TextParagraph",
+          "$ref": "Common_5_Trim.schema.json#/definitions/TextParagraph"
+        },
+        "ExtensionPoint": {
+          "$ref": "built-ins/OTM_BuiltIns.schema.json#/definitions/ExtensionPoint"
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "discriminator": {
+        "propertyName": "@type"
+      }
+    },
+    "Renovation": {
+      "x-otm-entity": {
+        "EntityType": "CoreObject",
+        "EntityName": "Renovation"
+      },
+      "properties": {
+        "@type": {
+          "type": "string"
+        },
+        "percentComplete": {
+          "description": "Assigned Type: ota2-0500:Percent",
+          "type": "number",
+          "format": "float",
+          "maximum": 100.0,
+          "exclusiveMaximum": false,
+          "minimum": 0.0,
+          "exclusiveMinimum": false
+        },
+        "DateTimeSpanWindows": {
+          "description": "Assigned Type: ota2-0500:DateTimeSpanWindows",
+          "$ref": "Common_5_Trim.schema.json#/definitions/DateTimeSpanWindows"
+        },
+        "Area": {
+          "description": "Describes the specific area or areas of a hotel being renovated.",
+          "type": "string",
+          "maxLength": 512
+        },
+        "CompletionDate": {
+          "description": "The month and year the renovation was completed or is due to be completed.",
+          "type": "string",
+          "pattern": "(0[1-9]|1[0-2])[0-9][0-9]"
+        },
+        "RelatedMedia": {
+          "description": "Assigned Type: ota2-0501:RelatedMedia",
+          "$ref": "Common_5_Trim.schema.json#/definitions/RelatedMedia"
+        },
+        "Description": {
+          "description": "Assigned Type: ota2-0500:Description",
+          "$ref": "Common_5_Trim.schema.json#/definitions/Description"
+        },
+        "immediatePlansInd": {
+          "description": "Indicates that renovation is planned but dates are not finalized.",
+          "type": "boolean"
+        },
+        "ExtensionPoint": {
+          "$ref": "built-ins/OTM_BuiltIns.schema.json#/definitions/ExtensionPoint"
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "discriminator": {
+        "propertyName": "@type"
+      }
+    },
+    "MeetingRoom": {
+      "x-otm-entity": {
+        "EntityType": "CoreObject",
+        "EntityName": "MeetingRoom"
+      },
+      "properties": {
+        "@type": {
+          "type": "string"
+        },
+        "propertySystemName": {
+          "description": "Assigned Type: ota2-0500:StringShort",
+          "type": "string",
+          "maxLength": 128
+        },
+        "roomName": {
+          "description": "Assigned Type: ota2-0500:StringShort",
+          "type": "string",
+          "maxLength": 128
+        },
+        "sort": {
+          "description": "Assigned Type: ota2-0500:NonNegativeInteger",
+          "type": "integer",
+          "format": "int32",
+          "minimum": 0,
+          "exclusiveMinimum": false
+        },
+        "meetingRoomCapacity": {
+          "description": "Assigned Type: ota2-0500:NonNegativeInteger",
+          "type": "integer",
+          "format": "int32",
+          "minimum": 0,
+          "exclusiveMinimum": false
+        },
+        "access": {
+          "description": "Assigned Type: ota2-0500:StringShort",
+          "type": "string",
+          "maxLength": 128
+        },
+        "meetingRoomLevel": {
+          "description": "Assigned Type: ota2-0500:StringShort",
+          "type": "string",
+          "maxLength": 128
+        },
+        "Proximity": {
+          "description": "Assigned Type: ota2-0400:Proximity_Enum",
+          "$ref": "CodeList_4_Trim.schema.json#/definitions/Proximity_Enum"
+        },
+        "MeetingRoomType": {
+          "description": "Assigned Type: ota2-0400:MeetingRoomFormat_Enum",
+          "$ref": "CodeList_4_Trim.schema.json#/definitions/MeetingRoomFormat_Enum"
+        },
+        "MeetingRoomAccessory": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/MeetingRoomAccessory"
+          },
+          "maxItems": 1000
+        },
+        "RelatedMedia": {
+          "description": "Assigned Type: ota2-0501:RelatedMedia",
+          "$ref": "Common_5_Trim.schema.json#/definitions/RelatedMedia"
+        },
+        "FeatureAccess": {
+          "type": "array",
+          "items": {
+            "$ref": "Common_5_Trim.schema.json#/definitions/FeatureAccess"
+          },
+          "maxItems": 100
+        },
+        "FeatureSecure": {
+          "type": "array",
+          "items": {
+            "$ref": "Common_5_Trim.schema.json#/definitions/FeatureSecure"
+          },
+          "maxItems": 100
+        },
+        "Dimensions": {
+          "description": "Assigned Type: ota2-0500:Dimensions",
+          "$ref": "Common_5_Trim.schema.json#/definitions/Dimensions"
+        },
+        "AvailableCapacities": {
+          "description": "Assigned Type: org-0500:AvailableCapacities",
+          "$ref": "#/definitions/AvailableCapacities"
+        },
+        "irregularInd": {
+          "description": "When true, the meeting room is an irregular shape, not the traditional rectangle or square.",
+          "type": "boolean"
+        },
+        "dedicatedInd": {
+          "description": "When true, the room is used for a single purpose as indicated by the MeetingRoomType element.",
+          "type": "boolean"
+        },
+        "featuredInd": {
+          "description": "When true, this is a featured meeting room for the property.",
+          "type": "boolean"
+        },
+        "ExtensionPoint": {
+          "$ref": "built-ins/OTM_BuiltIns.schema.json#/definitions/ExtensionPoint"
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "discriminator": {
+        "propertyName": "@type"
+      }
+    },
+    "MeetingRoomAccessory": {
+      "x-otm-entity": {
+        "EntityType": "CoreObject",
+        "EntityName": "MeetingRoomAccessory"
+      },
+      "properties": {
+        "@type": {
+          "type": "string"
+        },
+        "codeDetail": {
+          "description": "Assigned Type: ota2-0500:StringShort",
+          "type": "string",
+          "maxLength": 128
+        },
+        "quantity": {
+          "description": "Assigned Type: ota2-0500:NonNegativeInteger",
+          "type": "integer",
+          "format": "int32",
+          "minimum": 0,
+          "exclusiveMinimum": false
+        },
+        "MeetingRoomCode_Enum": {
+          "description": "Assigned Type: ota2-0400:MeetingRoomCode_Enum",
+          "$ref": "CodeList_4_Trim.schema.json#/definitions/MeetingRoomCode_Enum"
+        },
+        "DiscountsAvailable": {
+          "description": "Assigned Type: ota2-0400:DiscountsAvailable_Enum",
+          "$ref": "CodeList_4_Trim.schema.json#/definitions/DiscountsAvailable_Enum"
+        },
+        "RelatedMedia": {
+          "description": "Assigned Type: ota2-0501:RelatedMedia",
+          "$ref": "Common_5_Trim.schema.json#/definitions/RelatedMedia"
+        },
+        "Charge": {
+          "description": "Assigned Type: ota2-0500:Charge",
+          "$ref": "Common_5_Trim.schema.json#/definitions/Charge"
+        },
+        "ExtensionPoint": {
+          "$ref": "built-ins/OTM_BuiltIns.schema.json#/definitions/ExtensionPoint"
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "discriminator": {
+        "propertyName": "@type"
+      }
+    },
+    "MeetingRoomCapacity": {
+      "x-otm-entity": {
+        "EntityType": "CoreObject",
+        "EntityName": "MeetingRoomCapacity"
+      },
+      "properties": {
+        "@type": {
+          "type": "string"
+        },
+        "MeetingRoomFormat": {
+          "description": "Assigned Type: ota2-0400:MeetingRoomFormat_Enum",
+          "$ref": "CodeList_4_Trim.schema.json#/definitions/MeetingRoomFormat_Enum"
+        },
+        "Occupancy": {
+          "description": "Assigned Type: ota2-0500:Occupancy",
+          "$ref": "Common_5_Trim.schema.json#/definitions/Occupancy"
+        },
+        "ExtensionPoint": {
+          "$ref": "built-ins/OTM_BuiltIns.schema.json#/definitions/ExtensionPoint"
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "discriminator": {
+        "propertyName": "@type"
+      }
+    },
+    "MeetingRooms": {
+      "x-otm-entity": {
+        "EntityType": "CoreObject",
+        "EntityName": "MeetingRooms"
+      },
+      "properties": {
+        "@type": {
+          "type": "string"
+        },
+        "meetingRoomCount": {
+          "description": "Assigned Type: ota2-0500:NonNegativeInteger",
+          "type": "integer",
+          "format": "int32",
+          "minimum": 0,
+          "exclusiveMinimum": false
+        },
+        "smallestRoomSpace": {
+          "description": "Assigned Type: ota2-0500:NonNegativeInteger",
+          "type": "integer",
+          "format": "int32",
+          "minimum": 0,
+          "exclusiveMinimum": false
+        },
+        "largestRoomSpace": {
+          "description": "Assigned Type: ota2-0500:NonNegativeInteger",
+          "type": "integer",
+          "format": "int32",
+          "minimum": 0,
+          "exclusiveMinimum": false
+        },
+        "totalRoomSpace": {
+          "description": "Assigned Type: ota2-0500:NonNegativeInteger",
+          "type": "integer",
+          "format": "int32",
+          "minimum": 0,
+          "exclusiveMinimum": false
+        },
+        "largestSeatingCapacity": {
+          "description": "Assigned Type: ota2-0500:NonNegativeInteger",
+          "type": "integer",
+          "format": "int32",
+          "minimum": 0,
+          "exclusiveMinimum": false
+        },
+        "secondLargestSeatingCapacity": {
+          "description": "Assigned Type: ota2-0500:NonNegativeInteger",
+          "type": "integer",
+          "format": "int32",
+          "minimum": 0,
+          "exclusiveMinimum": false
+        },
+        "smallestSeatingCapacity": {
+          "description": "Assigned Type: ota2-0500:NonNegativeInteger",
+          "type": "integer",
+          "format": "int32",
+          "minimum": 0,
+          "exclusiveMinimum": false
+        },
+        "totalSeatingCapacity": {
+          "description": "Assigned Type: ota2-0500:NonNegativeInteger",
+          "type": "integer",
+          "format": "int32",
+          "minimum": 0,
+          "exclusiveMinimum": false
+        },
+        "largestRoomHeight": {
+          "description": "Assigned Type: ota2-0500:NonNegativeInteger",
+          "type": "integer",
+          "format": "int32",
+          "minimum": 0,
+          "exclusiveMinimum": false
+        },
+        "totalExhibitSpace": {
+          "description": "Assigned Type: ota2-0500:NonNegativeInteger",
+          "type": "integer",
+          "format": "int32",
+          "minimum": 0,
+          "exclusiveMinimum": false
+        },
+        "MeetingRoom": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/MeetingRoom"
+          },
+          "maxItems": 1000
+        },
+        "UnitOfMeasure": {
+          "description": "Assigned Type: ota2-0400:UnitOfMeasure_Enum",
+          "$ref": "CodeList_4_Trim.schema.json#/definitions/UnitOfMeasure_Enum"
+        },
+        "ExtensionPoint": {
+          "$ref": "built-ins/OTM_BuiltIns.schema.json#/definitions/ExtensionPoint"
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "discriminator": {
+        "propertyName": "@type"
+      }
+    },
+    "AvailableCapacities": {
+      "x-otm-entity": {
+        "EntityType": "CoreObject",
+        "EntityName": "AvailableCapacities"
+      },
+      "properties": {
+        "@type": {
+          "type": "string"
+        },
+        "MeetingRoomCapacity": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/MeetingRoomCapacity"
+          },
+          "maxItems": 100
+        },
+        "ExtensionPoint": {
+          "$ref": "built-ins/OTM_BuiltIns.schema.json#/definitions/ExtensionPoint"
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "discriminator": {
+        "propertyName": "@type"
+      }
+    },
+    "LoyaltyProgramInformation": {
+      "x-otm-entity": {
+        "EntityType": "CoreObject",
+        "EntityName": "LoyaltyProgramInformation"
+      },
+      "properties": {
+        "@type": {
+          "type": "string"
+        },
+        "programName": {
+          "description": "Assigned Type: ota2-0500:StringShort",
+          "type": "string",
+          "maxLength": 128
+        },
+        "secondaryName": {
+          "description": "Assigned Type: ota2-0500:StringShort",
+          "type": "string",
+          "maxLength": 128
+        },
+        "affiliateProgramName": {
+          "description": "Assigned Type: ota2-0500:StringShort",
+          "type": "string",
+          "maxLength": 128
+        },
+        "hotelLevel": {
+          "description": "Assigned Type: ota2-0500:StringTiny",
+          "type": "string",
+          "maxLength": 32
+        },
+        "programCode": {
+          "description": "Assigned Type: ota2-0500:StringTiny",
+          "type": "string",
+          "maxLength": 32
+        },
+        "TravelSector": {
+          "description": "Assigned Type: ota2-0400:TravelSector_Enum",
+          "$ref": "CodeList_4_Trim.schema.json#/definitions/TravelSector_Enum"
+        },
+        "Description": {
+          "description": "Assigned Type: ota2-0500:Description",
+          "$ref": "Common_5_Trim.schema.json#/definitions/Description"
+        },
+        "Restriction": {
+          "description": "Assigned Type: ota2-0500:Restriction",
+          "$ref": "Common_5_Trim.schema.json#/definitions/Restriction"
+        },
+        "BlackoutDates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/BlackoutDates"
+          },
+          "maxItems": 100
+        },
+        "primaryProgramInd": {
+          "description": "When true, identifies the primary loyalty program.",
+          "type": "boolean"
+        },
+        "ExtensionPoint": {
+          "$ref": "built-ins/OTM_BuiltIns.schema.json#/definitions/ExtensionPoint"
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "discriminator": {
+        "propertyName": "@type"
+      }
+    },
+    "AffiliationInfo": {
+      "x-otm-entity": {
+        "EntityType": "CoreObject",
+        "EntityName": "AffiliationInfo"
+      },
+      "properties": {
+        "@type": {
+          "type": "string"
+        },
+        "DistributionSystem": {
+          "type": "array",
+          "items": {
+            "$ref": "OrganizationHospitality_5_Trim.schema.json#/definitions/DistributionSystem"
+          },
+          "maxItems": 10
+        },
+        "Brand": {
+          "type": "array",
+          "items": {
+            "$ref": "OrganizationHospitality_5_Trim.schema.json#/definitions/Brand"
+          },
+          "maxItems": 1000
+        },
+        "LoyaltyProgramInformation": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/LoyaltyProgramInformation"
+          },
+          "maxItems": 100
+        },
+        "Award": {
+          "type": "array",
+          "items": {
+            "$ref": "Common_5_Trim.schema.json#/definitions/Rating"
+          },
+          "maxItems": 100
+        },
+        "PartnerInfo": {
+          "type": "array",
+          "items": {
+            "$ref": "OrganizationHospitality_5_Trim.schema.json#/definitions/PartnerInfo"
+          },
+          "maxItems": 100
+        },
+        "Description": {
+          "type": "array",
+          "items": {
+            "$ref": "Common_5_Trim.schema.json#/definitions/Description"
+          },
+          "maxItems": 100
+        },
+        "ExtensionPoint": {
+          "$ref": "built-ins/OTM_BuiltIns.schema.json#/definitions/ExtensionPoint"
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "discriminator": {
+        "propertyName": "@type"
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/definitions/DescriptiveContentID"
+    },
+    {
+      "$ref": "#/definitions/DescriptiveContentIdentifier"
+    },
+    {
+      "$ref": "#/definitions/DescriptiveContent"
+    },
+    {
+      "$ref": "#/definitions/DescriptiveContentSummary"
+    },
+    {
+      "$ref": "#/definitions/ClosedSeason"
+    },
+    {
+      "$ref": "#/definitions/BlackoutDates"
+    },
+    {
+      "$ref": "#/definitions/Renovation"
+    },
+    {
+      "$ref": "#/definitions/MeetingRoom"
+    },
+    {
+      "$ref": "#/definitions/MeetingRoomAccessory"
+    },
+    {
+      "$ref": "#/definitions/MeetingRoomCapacity"
+    },
+    {
+      "$ref": "#/definitions/MeetingRooms"
+    },
+    {
+      "$ref": "#/definitions/AvailableCapacities"
+    },
+    {
+      "$ref": "#/definitions/LoyaltyProgramInformation"
+    },
+    {
+      "$ref": "#/definitions/AffiliationInfo"
+    }
+  ]
+}

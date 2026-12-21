@@ -1,0 +1,8 @@
+{
+  "UnitConfiguration" : {
+    "quantity" : 1234,
+    "TypeOfRoom" : {
+      "value" : "Bedroom"
+    }
+  }
+}

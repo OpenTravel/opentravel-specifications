@@ -1,0 +1,10 @@
+{
+  "PowerUsage" : {
+    "quantity" : 12,
+    "percentage" : 10,
+    "PowerType" : {
+      "value" : "Diesel"
+    },
+    "PowerUOM" : "Miles"
+  }
+}
