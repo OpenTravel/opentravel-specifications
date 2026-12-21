@@ -1,3 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?><order-0500:Gratuity xmlns:order-0500="http://www.opentravel.org/OTM/order/v5" mandatoryInd="true" xmlns:ota2-0500="http://www.opentravel.org/OTM/Common/v5" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.opentravel.org/OTM/order/v5 ../../Order_5_0_0.xsd">
-    <ota2-0500:AmountOrPercentShared/>
-</order-0500:Gratuity>

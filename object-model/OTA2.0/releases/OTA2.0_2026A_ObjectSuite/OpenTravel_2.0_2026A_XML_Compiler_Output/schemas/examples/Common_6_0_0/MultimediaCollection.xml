@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?><ota2-0600:MultimediaCollection xmlns:ota2-0600="http://www.opentravel.org/OTM/Common/v6" lastUpdated="2011-01-24T09:45:00-06:00" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.opentravel.org/OTM/Common/v6 ../../Common_6_0_0.xsd">
-    <ota2-0600:MultimediaShared caption="Example String Value" language="en" lastUpdated="2011-07-04T14:15:00+06:00" objID="multimedia_1" version="Example String Value">
-        <ota2-0600:Category>Ballroom</ota2-0600:Category>
-        <ota2-0600:AdditionalDetailType>Advanced booking information</ota2-0600:AdditionalDetailType>
-        <ota2-0600:InfoType>Address</ota2-0600:InfoType>
-    </ota2-0600:MultimediaShared>
-</ota2-0600:MultimediaCollection>

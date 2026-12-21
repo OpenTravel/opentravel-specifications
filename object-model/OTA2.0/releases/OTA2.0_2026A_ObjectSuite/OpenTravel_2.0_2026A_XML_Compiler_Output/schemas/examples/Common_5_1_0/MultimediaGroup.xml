@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?><ota2-0501:MultimediaGroup xmlns:ota2-0501="http://www.opentravel.org/OTM/Common/v5_1" id="multimediaGroup_1" lastUpdated="2011-01-24T09:45:00-06:00" xmlns:ota2-0500="http://www.opentravel.org/OTM/Common/v5" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.opentravel.org/OTM/Common/v5_1 ../../Common_5_1_0.xsd">
-    <ota2-0501:MultimediaGroupRef>multimediaGroup_1</ota2-0501:MultimediaGroupRef>
-    <ota2-0501:GroupId organization="Acme" system="sysABC3344" url="http://www.w3.org/2001/XMLSchema">guid12345</ota2-0501:GroupId>
-    <ota2-0500:MultimediaShared caption="Example String Value" language="en" lastUpdated="2011-07-04T14:15:00+06:00" objID="multimedia_1" version="Example String Value">
-        <ota2-0500:Category>Ballroom</ota2-0500:Category>
-        <ota2-0500:AdditionalDetailType>Advanced booking information</ota2-0500:AdditionalDetailType>
-        <ota2-0500:InfoType>Address</ota2-0500:InfoType>
-    </ota2-0500:MultimediaShared>
-</ota2-0501:MultimediaGroup>

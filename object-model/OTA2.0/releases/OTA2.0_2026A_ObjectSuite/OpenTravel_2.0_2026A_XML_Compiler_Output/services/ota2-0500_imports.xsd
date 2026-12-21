@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.opentravel.org/OTM/Common/v5" attributeFormDefault="unqualified" elementFormDefault="qualified">
-    <xsd:include schemaLocation="CodeList_5_0_0_Trim.xsd"/>
-    <xsd:include schemaLocation="Common_5_0_0_Trim.xsd"/>
-</xsd:schema>

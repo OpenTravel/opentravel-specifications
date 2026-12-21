@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?><prod-0600:JourneyQueryProduct xmlns:prod-0600="http://www.opentravel.org/OTM/product/v6" departureDateTime="09:45:00-06:00" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.opentravel.org/OTM/product/v6 ../../Product_6_0_0.xsd">
-    <prod-0600:ArrivalPoint code="Example String Value" curbSideBaggageCheckInd="true" kioskInd="true"/>
-    <prod-0600:DeparturePoint code="Example String Value" curbSideBaggageCheckInd="true" kioskInd="true"/>
-    <prod-0600:TransportNumber carrier="Example String Value" operatingCarrier="Example String Value">Example String Value</prod-0600:TransportNumber>
-</prod-0600:JourneyQueryProduct>

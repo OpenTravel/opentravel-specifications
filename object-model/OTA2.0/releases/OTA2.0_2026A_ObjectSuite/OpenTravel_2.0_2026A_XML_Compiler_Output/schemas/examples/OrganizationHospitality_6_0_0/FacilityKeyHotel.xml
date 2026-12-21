@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?><orghs-0600:FacilityKeyHotel xmlns:orghs-0600="http://www.opentravel.org/OTM/organization/hospitality/v6" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.opentravel.org/OTM/organization/hospitality/v6 ../../OrganizationHospitality_6_0_0.xsd">
-    <orghs-0600:FacilityCode>Example String Value</orghs-0600:FacilityCode>
-    <orghs-0600:ChainCode>Example String Value</orghs-0600:ChainCode>
-    <orghs-0600:BrandCode>Example String Value</orghs-0600:BrandCode>
-</orghs-0600:FacilityKeyHotel>

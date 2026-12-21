@@ -1,3 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?><ph-0300:SecurityFeature xmlns:ph-0300="http://www.opentravel.org/OTM/product/hospitality/v3" description="Smoke alarm in room." quantity="1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.opentravel.org/OTM/product/hospitality/v3 ../../Hospitality_3_0_0.xsd">
-    <ph-0300:SecurityFeature>2nd lock on guest doors</ph-0300:SecurityFeature>
-</ph-0300:SecurityFeature>

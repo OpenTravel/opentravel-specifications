@@ -1,3 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?><ph-0300:RoomOccupancy xmlns:ph-0300="http://www.opentravel.org/OTM/product/hospitality/v3" maxOccupancy="4" minOccupancy="1" standardOccupancy="1234" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.opentravel.org/OTM/product/hospitality/v3 ../../Hospitality_3_0_0.xsd">
-    <ph-0300:AgeQualifying>Junior</ph-0300:AgeQualifying>
-</ph-0300:RoomOccupancy>

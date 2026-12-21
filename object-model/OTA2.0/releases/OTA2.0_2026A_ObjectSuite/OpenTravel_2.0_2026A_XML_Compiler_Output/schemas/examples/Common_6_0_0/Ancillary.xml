@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?><ota2-0600:Ancillary xmlns:ota2-0600="http://www.opentravel.org/OTM/Common/v6" description="Example String Value" includedInd="true" name="Example String Value" orderableInd="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.opentravel.org/OTM/Common/v6 ../../Common_6_0_0.xsd">
-    <ota2-0600:PricingType>Per unit</ota2-0600:PricingType>
-    <ota2-0600:Code codeContext="Example String Value" description="Example String Value" listURI="Example String Value" quantity="1234">Example String Value</ota2-0600:Code>
-    <ota2-0600:Proximity>Onsite</ota2-0600:Proximity>
-</ota2-0600:Ancillary>

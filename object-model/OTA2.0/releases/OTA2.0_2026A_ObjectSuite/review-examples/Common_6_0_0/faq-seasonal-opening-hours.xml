@@ -1,9 +1,0 @@
-<?xml version='1.0' encoding='UTF-8'?>
-<FAQ xmlns="http://www.opentravel.org/OTM/Common/v6" locale="en-US">
-    <FAQ_Detail>
-        <Question>When is the rooftop terrace open?</Question>
-        <Answer>The terrace is open from 8 a.m. to 8 p.m. during the summer season.</Answer>
-        <DisplayDateRange start="2027-06-01T08:00:00Z" end="2027-08-31T20:00:00Z"/>
-        <DisplayDateRange start="2028-06-01T08:00:00Z" end="2028-08-31T20:00:00Z"/>
-    </FAQ_Detail>
-</FAQ>

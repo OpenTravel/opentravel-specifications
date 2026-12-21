@@ -1,3 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?><org-0600:RestaurantInformationBeverage xmlns:org-0600="http://www.opentravel.org/OTM/organization/v6" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.opentravel.org/OTM/organization/v6 ../../Organization_6_0_0.xsd">
-    <org-0600:Beverage>Bourbon</org-0600:Beverage>
-</org-0600:RestaurantInformationBeverage>
