@@ -20,15 +20,23 @@ The 2026A publication includes XML and JSON compiler output, object documentatio
 | `FacilityResource` | [OpenAPI 3.2.1](./OpenTravel_2.0_2026A_JSON_Compiler_Output/openapi/HospitalityFacility_FacilityResource/v2_0_0/FacilityResource_2_0_0.openapi) | [Swagger 2.0](./OpenTravel_2.0_2026A_JSON_Compiler_Output/swagger/HospitalityFacility_FacilityResource/v2_0_0/FacilityResource_2.swagger) |
 | `HospitalityOffersResource` | [OpenAPI 3.2.1](./OpenTravel_2.0_2026A_JSON_Compiler_Output/openapi/HospitalityOffers_HospitalityOffersResource/v2_0_0/HospitalityOffersResource_2_0_0.openapi) | [Swagger 2.0](./OpenTravel_2.0_2026A_JSON_Compiler_Output/swagger/HospitalityOffers_HospitalityOffersResource/v2_0_0/HospitalityOffersResource_2.swagger) |
 
-## Modified libraries
-
-- `CodeList` provides enumerations shared across libraries. `Common` provides shared objects such as `Company`, `Person`, and `AmountPercent`.
-- `Order` models offers, orders, and their terms. `Organization` defines cross-industry organization and facility objects. `OrganizationHospitality` defines lodging properties, facilities, and hotel policies.
-- `Product` covers sellable products and journeys. `Hospitality` covers lodging products, including `RoomStay`, `RoomRate`, and `RatePlan`. Consult the version chart for the exact versions in the publication.
-
 ## Significant model updates
 
 The Optimizing Lodging Content for the Distribution Ecosystem HTNG workgroup included participants from HTNG, OpenTravel, and HEDNA. Its lodging content work informed corresponding updates to the OpenTravel 2.0 Object Suite.
+
+### Modified libraries
+
+| Library | Scope |
+| --- | --- |
+| `CodeList` | Provides enumerations shared across libraries. |
+| `Common` | Provides shared objects such as `Company`, `Person`, and `AmountPercent`. |
+| `Order` | Models offers, orders, and their terms. |
+| `Organization` | Defines cross-industry organization and facility objects. |
+| `OrganizationHospitality` | Defines lodging properties, facilities, and hotel policies. |
+| `Product` | Covers sellable products and journeys. |
+| `Hospitality` | Covers lodging products, including `RoomStay`, `RoomRate`, and `RatePlan`. |
+
+Consult the version chart for the exact versions in the publication.
 
 ### Common
 
