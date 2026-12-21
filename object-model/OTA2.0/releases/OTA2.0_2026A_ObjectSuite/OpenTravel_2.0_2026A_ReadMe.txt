@@ -29,7 +29,7 @@ Common
 - Alternate geolocation. In AlternateGeolocation, the required Name field identifies the alternate location system. Examples include what3words, plus codes (Open Location Code), GERS (Global Entity Reference System), and H3 (a hierarchical geospatial cell index). The required PositionCode carries the system’s string identifier. URL is optional. RelativePosition can include multiple alternate geolocations.
 - Multimedia. MultimediaDetails includes dimensionCategory and sortOrder. The Video summary and detail facets include uRL_Caption.
 - Fees and dress codes. FeeSchedule represents refundable status, quantity, minimum and maximum days, a charging unit, and a currency amount. DressCode can specify a code from DressCode_Enum.
-- FAQs. Common 6 defines FAQ and FAQ_Detail for reuse across domains. An FAQ can specify a locale and include FAQ_Detail. The detail requires Question and Answer and supports an optional category, sort order, removal indicator, and up to 10,000 DisplayDateRange entries. XML clients migrating from the October candidate must use the Common 6 namespace for the FAQ subtree.
+- FAQs. Common 6 defines FAQ and FAQ_Detail for reuse across domains. An FAQ can specify a locale and include FAQ_Detail. The detail requires Question and Answer and supports an optional category, sort order, removal indicator, and up to 5,000 DisplayDateRange entries. XML clients migrating from the October candidate must use the Common 6 namespace for the FAQ subtree.
 
 CodeList
 
@@ -45,7 +45,7 @@ OrganizationHospitality
 - Guest rooms. GuestRoom can have multiple UnitConfiguration entries. Each entry can specify a quantity and a TypeOfRoom element using UnitConfigurationType_Enum.
 - FAQs in hotel content. HotelDescriptiveContent can carry multiple FAQ entries using the Common 6 FAQ definition.
 - Rate plans. HotelDescriptiveContent can carry RatePlan entries with a name, code, and descriptions.
-- Pet fees. PetPolicy can contain zero to 10,000 Common FeeSchedule entries. JSON clients migrating from the October candidate must place individual fee schedules in the FeeSchedule array.
+- Pet fees. PetPolicy can contain zero to 5,000 Common FeeSchedule entries. JSON clients migrating from the October candidate must place individual fee schedules in the FeeSchedule array.
 - Dress codes. Recreation and RecreationFeature can each include a DressCode.
 
 Messages and resources
@@ -80,6 +80,6 @@ Implementation resources
 
 Use the model documentation and the assigned schemas for the exact field names, types, and occurrences. The OpenTravel Alliance website provides specification and code-list downloads.
 
-Java XML validation. Java 17 JAXP with the default 5,000-node content-model limit can reject schemas that enforce these occurrence bounds. The package was verified with libxml2 and with Java 17 JAXP using the finite setting -Djdk.xml.maxOccurLimit=40000. Check the parser configuration before adopting the XML profiles.
+Java XML validation. The earlier December candidate used a 10,000-entry maximum for FAQ display date ranges and pet fee schedules. For the 2026A release both fields are capped at 5,000 entries in XML and JSON. The revised package passes Java 17 JAXP validation with default secure-processing limits, as well as libxml2 validation. The 40,000-node parser configuration used for the earlier candidate is no longer required for these schemas. See issue #14 (https://github.com/OpenTravel/opentravel-specifications/issues/14).
 
 This is a review candidate. Migration and conformance review is required before production publication.
