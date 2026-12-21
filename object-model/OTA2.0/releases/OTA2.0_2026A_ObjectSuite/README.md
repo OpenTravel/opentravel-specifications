@@ -4,16 +4,13 @@
 
 The 2026A publication includes XML and JSON compiler output, object documentation, a library version chart, and assigned examples. These release notes describe changes for implementers upgrading from the 2020A Object Suite.
 
-- [`OpenTravel_2.0_2026A_XML_Compiler_Output`](./OpenTravel_2.0_2026A_XML_Compiler_Output/) contains XSDs, SOAP services and WSDL files, OpenAPI output, and shared model documentation.
-- [`OpenTravel_2.0_2026A_JSON_Compiler_Output`](./OpenTravel_2.0_2026A_JSON_Compiler_Output/) contains JSON schemas and OpenAPI and Swagger contracts with their local dependencies and examples.
-- [`library-versions.csv`](./library-versions.csv) lists the library versions and their source paths. [`manifest.json`](./manifest.json) lists the build inputs and file checksums.
-- [`example-manifest.json`](./example-manifest.json) assigns the checked [examples](./review-examples/) to their schemas and, for JSON, to their named definitions. The other generated examples are serialization illustrations.
-
-### Published schemas and model documentation
-
-- [XML schemas](./OpenTravel_2.0_2026A_XML_Compiler_Output/schemas/)
-- [JSON schemas](./OpenTravel_2.0_2026A_JSON_Compiler_Output/json/)
-- [Model documentation](./OpenTravel_2.0_2026A_XML_Compiler_Output/documentation/)
+| Publication artifact | Contents |
+| --- | --- |
+| [`OpenTravel_2.0_2026A_XML_Compiler_Output`](./OpenTravel_2.0_2026A_XML_Compiler_Output/) | [XML schemas (XSDs)](./OpenTravel_2.0_2026A_XML_Compiler_Output/schemas/), SOAP services and WSDL files, OpenAPI output, and shared [model documentation](./OpenTravel_2.0_2026A_XML_Compiler_Output/documentation/). |
+| [`OpenTravel_2.0_2026A_JSON_Compiler_Output`](./OpenTravel_2.0_2026A_JSON_Compiler_Output/) | [JSON schemas](./OpenTravel_2.0_2026A_JSON_Compiler_Output/json/) and OpenAPI and Swagger contracts with their local dependencies and examples. |
+| [`library-versions.csv`](./library-versions.csv) | Library versions and their source paths. |
+| [`manifest.json`](./manifest.json) | Build inputs and file checksums. |
+| [`example-manifest.json`](./example-manifest.json) | Assigns the checked [examples](./review-examples/) to their schemas and, for JSON, to their named definitions. The other generated examples are serialization illustrations. |
 
 ### API contracts
 
@@ -60,7 +57,7 @@ The Optimizing Lodging Content for the Distribution Ecosystem HTNG workgroup inc
 
 - Guest reviews. `HotelDescriptiveContent` can carry `GuestReview` entries. `GuestRatings` can identify a data source and recommendation percentage and contain individual `GuestRating` entries. An individual rating can carry a numeric rating, maximum rating, review count, text highlights, and a review category code.
 - Guest rooms. `GuestRoom` can have multiple `UnitConfiguration` entries. Each entry can specify a quantity and a `TypeOfRoom` element using `UnitConfigurationType_Enum`.
-- FAQs in hotel content. `HotelDescriptiveContent` can carry multiple `FAQ` entries using the `Common` 6 `FAQ` definition.
+- FAQs in hotel content. `HotelDescriptiveContent` references the reusable `Common` 6 `FAQ` definition and supports zero or more entries as repeated XML elements or a JSON array.
 - Rate plans. `HotelDescriptiveContent` can carry `RatePlan` entries with a name, code, and descriptions.
 - Pet fees. `PetPolicy` can contain zero to 5,000 `Common` `FeeSchedule` entries. In JSON, use the `FeeSchedule` array. In XML, use repeated `Common` 6 `FeeSchedule` elements. When upgrading from 2020A, review `CurrencyAmount`, `refundableInd` and `ChargeUnit` within each schedule when mapping the former `NonRefundableFee` and `ChargeFrequency` fields.
 - Dress codes. `Recreation` and `RecreationFeature` can each include a `DressCode`.
@@ -98,9 +95,7 @@ Java XML validation. `FAQ` display date ranges and pet fee schedules each suppor
 
 ## Implementation resources
 
-Use the model documentation and the assigned schemas for the exact field names, types, and occurrences. The OpenTravel Alliance website provides specification and code-list downloads. Fields typed `OTA_Code` refer to the relevant descriptive or error-code table. Named `CodeList` enumerations are defined in the OTA 2.0 model and expressed in the published schemas.
-
-[OpenTravel CodeList downloads](https://opentravel.org/download-code-list/)
+Use the model documentation and the assigned schemas for the exact field names, types, and occurrences. The OpenTravel Alliance website provides specification and [code-list downloads](https://opentravel.org/download-code-list/). Fields typed `OTA_Code` refer to the relevant descriptive or error-code table. Named `CodeList` enumerations are defined in the OTA 2.0 model and expressed in the published schemas.
 
 Before adopting 2026A, review the known compatibility issues and validate your implementation payloads against the selected published schemas.
 
@@ -116,14 +111,12 @@ The following tools accompany the 2026A release and support browsing published s
 | **OpenTravel Object Model plugin and Agent Skills** | Five portable skills help coding agents search and inspect authored OTA 2.0 models and published OTA 1.0 and OTA 2.0 schemas. They also resolve REST and SOAP operations and validate payloads where compatible operation contracts are available, and assess OTA 2.0 release candidates. For OTA 1.0 schema search and inspection, supply an extracted publication. The bundled plugin has been validated with Codex and Claude Code. Individual skills and the shared Python CLI can also be used with GitHub Copilot, Cursor, Antigravity, Kiro and other compatible agent harnesses. The skills require access to the relevant publication or approved model snapshot. | [Plugin and installation guide](https://github.com/OpenTravel/opentravel-tools/tree/main/plugins/opentravel-object-model)<br>[Agent skills](https://github.com/OpenTravel/opentravel-tools/tree/main/skills) |
 | **DEx** | DEx is entering maintenance mode. The Explorer supports browsing published specifications and the Modeler preview supports local model authoring. Editors with access to the authored libraries can continue using existing DEx installations as a fallback during the transition, following the agreed issue-based contribution workflow. The complete authored model remains access-controlled pending a separate publication decision. | [DEx transition guidance](https://github.com/OpenTravel/opentravel-tools/blob/main/apps/object-modeler/docs/dex-transition-pilot.md) |
 
-The OpenTravel Tools code and documentation are distributed under Apache License 2.0, with attribution to [inHotel](https://inhotel.io) for the contributed Explorer, Modeler and AI agent plugin software. The specifications and model data retain their applicable terms.
-
-[Tools repository and license](https://github.com/OpenTravel/opentravel-tools)
+🪪 The [OpenTravel Tools](https://github.com/OpenTravel/opentravel-tools) code and documentation are distributed under Apache License 2.0, with attribution to [inHotel](https://inhotel.io) for the contributed Explorer, Modeler and AI agent plugin software. The specifications and model data retain their applicable terms.
 
 ## How to contribute
 
 | Contribution | Guidance | Links |
 | --- | --- | --- |
+| **Report issues with the 2026A release** | Report issues with published specifications, schemas, API contracts, examples or release documentation in the specification issue tracker, and issues with the Explorer, Modeler, plugin, Agent Skills or other tooling in the tooling issue tracker. Include the affected release or tool version, the relevant file, object or operation, expected and actual behavior, and a reproducible example where possible. | [Specification issues](https://github.com/OpenTravel/opentravel-specifications/issues)<br>[Tooling issues](https://github.com/OpenTravel/opentravel-tools/issues) |
 | **Model change requests** | Contributors can use the GitHub model-change form to describe a business need, affected edition, expected behavior and an example where available. Linked issues and pull requests make decisions and changes traceable through review and publication. | [Model-change form](https://github.com/OpenTravel/opentravel-specifications/issues/new?template=model-change.yml) |
 | **Contribute to the tools** | Developers are encouraged to submit pull requests with fixes, improvements, tests and documentation for the new tools in the OpenTravel Tools repository. | [Tooling pull requests](https://github.com/OpenTravel/opentravel-tools/pulls) |
-| **Report issues with the 2026A release** | Report issues with published specifications, schemas, API contracts, examples or release documentation in the specification issue tracker, and issues with the Explorer, Modeler, plugin, Agent Skills or other tooling in the tooling issue tracker. Include the affected release or tool version, the relevant file, object or operation, expected and actual behavior, and a reproducible example where possible. | [Specification issues](https://github.com/OpenTravel/opentravel-specifications/issues)<br>[Tooling issues](https://github.com/OpenTravel/opentravel-tools/issues) |
