@@ -1,0 +1,66 @@
+OpenTravel 2.0 2026A publication README
+======================================
+
+Publication contents
+--------------------
+
+The December 2026A review candidate includes XML and JSON compiler output, object documentation, a library version chart, and assigned examples. Start at index.html for links into the package.
+
+- OpenTravel_2.0_2026A_XML_Compiler_Output contains XSDs, SOAP services and WSDL files, OpenAPI output, and shared model documentation.
+- OpenTravel_2.0_2026A_JSON_Compiler_Output contains JSON schemas and OpenAPI and Swagger contracts with their local dependencies and examples.
+- library-versions.csv lists the library versions and their source paths. manifest.json lists the build inputs and file checksums.
+- example-manifest.json assigns the checked examples to their schemas and, for JSON, to their named definitions. The other generated examples are serialization illustrations.
+
+Modified libraries
+------------------
+
+- CodeList provides enumerations shared across libraries. Common provides shared objects such as Company, Person, and AmountPercent.
+- Order models offers, orders, and their terms. Organization defines cross-industry organization and facility objects. OrganizationHospitality defines lodging properties, facilities, and hotel policies.
+- Product covers sellable products and journeys. Hospitality covers lodging products, including RoomStay, RoomRate, and RatePlan. Consult the version chart for the exact versions in the candidate.
+
+Significant model updates
+-------------------------
+
+The Optimizing Lodging Content for the Distribution Ecosystem HTNG workgroup included participants from HTNG, OpenTravel, and HEDNA. Its lodging content work informed corresponding updates to the OpenTravel 2.0 Object Suite.
+
+Common
+
+- Sustainability. Energy includes geothermalInd, hydroEnergyInd, and wasteToEnergyInd. PowerUsage can describe the percentage for a given energy source. Recycling adds wasteToEnergyGenerationInd and compostingInd. EnvironmentalImpact can carry contact information and a WasteFootprint with total waste, the waste diversion rate, and the unit of measure. Certification includes a rating and rating symbol.
+- Alternate geolocation. In AlternateGeolocation, the required Name field identifies the alternate location system. Examples include what3words, plus codes (Open Location Code), GERS (Global Entity Reference System), and H3 (a hierarchical geospatial cell index). The required PositionCode carries the system’s string identifier. URL is optional. RelativePosition can include multiple alternate geolocations.
+- Multimedia. MultimediaDetails includes dimensionCategory and sortOrder. The Video summary and detail facets include uRL_Caption.
+- Fees and dress codes. FeeSchedule represents refundable status, quantity, minimum and maximum days, a charging unit, and a currency amount. DressCode can specify a code from DressCode_Enum.
+- FAQs. Common 6 defines FAQ and FAQ_Detail for reuse across domains. An FAQ can specify a locale and include FAQ_Detail. The detail requires Question and Answer and supports an optional category, sort order, removal indicator, and up to 10,000 DisplayDateRange entries. XML clients migrating from the October candidate must use the Common 6 namespace for the FAQ subtree.
+
+CodeList
+
+- UnitConfigurationType_Enum, GuestReviewsRatingCategory_Enum, and DressCode_Enum are open enumerations. WhenCollected_Enum is closed and contains At time of booking and On property.
+
+Organization
+
+- Restaurant can include a DressCode.
+
+OrganizationHospitality
+
+- Guest reviews. HotelDescriptiveContent can carry GuestReview entries. GuestRatings can identify a data source and recommendation percentage and contain individual GuestRating entries. An individual rating can carry a numeric rating, maximum rating, review count, text highlights, and a review category code.
+- Guest rooms. GuestRoom can have multiple UnitConfiguration entries. Each entry can specify a quantity and a TypeOfRoom element using UnitConfigurationType_Enum.
+- FAQs in hotel content. HotelDescriptiveContent can carry multiple FAQ entries using the Common 6 FAQ definition.
+- Rate plans. HotelDescriptiveContent can carry RatePlan entries with a name, code, and descriptions.
+- Pet fees. PetPolicy can contain zero to 10,000 Common FeeSchedule entries. JSON clients migrating from the October candidate must place individual fee schedules in the FeeSchedule array.
+- Dress codes. Recreation and RecreationFeature can each include a DressCode.
+
+Messages and resources
+----------------------
+
+- HotelDescriptiveContentResource packages Get, Notification, and Query. These operations cover retrieving hotel descriptive content, pushing content, and querying specific content such as room or policy information.
+- HospitalityOffersResource packages FindSinglePropertyOffers and FindMultiPropertyOffers.
+- FacilityResource packages FindHospitalityAvailability, RetrieveHospitalityAvailability, and HospitalityFacilitySearch.
+- The XML services folder includes Ground, Golf, OrganizationGolf, and Order WSDLs. The original README also records HospitalityContent services and resources under the 2019A release history. Use the packaged endpoint lists and contracts to determine what ships in this candidate.
+
+Implementation resources
+------------------------
+
+Use the model documentation and the assigned schemas for the exact field names, types, and occurrences. The OpenTravel Alliance website provides specification and code-list downloads.
+
+Java XML validation. Java 17 JAXP with the default 5,000-node content-model limit can reject schemas that enforce these occurrence bounds. The package was verified with libxml2 and with Java 17 JAXP using the finite setting -Djdk.xml.maxOccurLimit=40000. Check the parser configuration before adopting the XML profiles.
+
+This is a review candidate. Migration and conformance review is required before production publication.
