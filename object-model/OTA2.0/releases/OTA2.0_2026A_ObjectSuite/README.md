@@ -36,8 +36,11 @@ The Optimizing Lodging Content for the Distribution Ecosystem HTNG workgroup inc
 ### Common
 
 - Sustainability. Energy includes geothermalInd, hydroEnergyInd, and wasteToEnergyInd. PowerUsage can describe the percentage for a given energy source. Recycling adds wasteToEnergyGenerationInd and compostingInd. EnvironmentalImpact can carry contact information and a WasteFootprint with total waste, the waste diversion rate, and the unit of measure. Certification includes a rating and rating symbol.
-- Alternate geolocation. In AlternateGeolocation, the required Name field identifies the alternate location system. Examples include what3words, plus codes (Open Location Code), GERS (Global Entity Reference System), and H3 (a hierarchical geospatial cell index). The required PositionCode carries the system’s string identifier. URL is optional. RelativePosition can include multiple alternate geolocations.
-  Use Name=GERS and PositionCode=the GERS Place ID, or Name=H3 and PositionCode=the H3 cell index. See <https://overturemaps.org/gers/> and <https://h3geo.org/docs/>.
+- Alternate geolocation. In AlternateGeolocation, the required Name field identifies the alternate location system and the required PositionCode carries its string identifier. URL is optional. RelativePosition can include multiple alternate geolocations. Examples include:
+  - what3words — three-word address.
+  - Plus codes (Open Location Code) — location code.
+  - [GERS](https://overturemaps.org/gers/) (Global Entity Reference System) — place ID.
+  - [H3](https://h3geo.org/docs/) — hierarchical geospatial cell index.
 - Multimedia. MultimediaDetails includes dimensionCategory and sortOrder. The Video summary and detail facets include uRL_Caption.
 - Fees and dress codes. FeeSchedule represents refundable status, quantity, minimum and maximum days, a charging unit, and a currency amount. DressCode can specify a code from DressCode_Enum.
 - FAQs. Common 6 defines FAQ and FAQ_Detail for reuse across domains. An FAQ can specify a locale and include FAQ_Detail. The detail requires Question and Answer and supports an optional category, sort order, removal indicator, and up to 5,000 DisplayDateRange entries. The FAQ objects are new to the 2026A Object Suite. In XML, use the Common 6 namespace <http://www.opentravel.org/OTM/Common/v6> for the FAQ subtree.
