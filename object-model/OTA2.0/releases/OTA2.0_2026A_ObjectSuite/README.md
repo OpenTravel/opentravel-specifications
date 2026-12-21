@@ -122,10 +122,8 @@ The OpenTravel Tools code and documentation are distributed under Apache License
 
 ## How to contribute
 
-- Model change requests. Contributors can use the GitHub model-change form to describe a business need, affected edition, expected behavior and example where available. Linked issues and pull requests make decisions and changes traceable through review and publication.
-  - [Model-change form](https://github.com/OpenTravel/opentravel-specifications/issues/new?template=model-change.yml)
-
-- Contribute to the tools. Developers are encouraged to submit pull requests with fixes, improvements, tests and documentation for the new tools in the OpenTravel Tools repository.
-  - [Tooling pull requests](https://github.com/OpenTravel/opentravel-tools/pulls)
-
-- Report issues with the 2026A release. Use [opentravel-specifications](https://github.com/OpenTravel/opentravel-specifications/issues) for issues with published specifications, schemas, API contracts, examples or release documentation, and [opentravel-tools](https://github.com/OpenTravel/opentravel-tools/issues) for issues with the Explorer, Modeler, plugin, Agent Skills or other tooling. Include the affected release or tool version, the relevant file, object or operation, expected and actual behavior, and a reproducible example where possible.
+| Contribution | Guidance | Links |
+| --- | --- | --- |
+| **Model change requests** | Contributors can use the GitHub model-change form to describe a business need, affected edition, expected behavior and an example where available. Linked issues and pull requests make decisions and changes traceable through review and publication. | [Model-change form](https://github.com/OpenTravel/opentravel-specifications/issues/new?template=model-change.yml) |
+| **Contribute to the tools** | Developers are encouraged to submit pull requests with fixes, improvements, tests and documentation for the new tools in the OpenTravel Tools repository. | [Tooling pull requests](https://github.com/OpenTravel/opentravel-tools/pulls) |
+| **Report issues with the 2026A release** | Report issues with published specifications, schemas, API contracts, examples or release documentation in the specification issue tracker, and issues with the Explorer, Modeler, plugin, Agent Skills or other tooling in the tooling issue tracker. Include the affected release or tool version, the relevant file, object or operation, expected and actual behavior, and a reproducible example where possible. | [Specification issues](https://github.com/OpenTravel/opentravel-specifications/issues)<br>[Tooling issues](https://github.com/OpenTravel/opentravel-tools/issues) |
