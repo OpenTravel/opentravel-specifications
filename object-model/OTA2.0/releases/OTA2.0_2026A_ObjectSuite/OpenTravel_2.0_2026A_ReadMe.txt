@@ -4,7 +4,7 @@ OpenTravel 2.0 2026A publication README
 Publication contents
 --------------------
 
-The December 2026A review candidate includes XML and JSON compiler output, object documentation, a library version chart, and assigned examples. Start at index.html for links into the package.
+The 2026A publication includes XML and JSON compiler output, object documentation, a library version chart, and assigned examples. These release notes describe changes for implementers upgrading from the 2020A Object Suite. Start at index.html for links into the package.
 
 - OpenTravel_2.0_2026A_XML_Compiler_Output contains XSDs, SOAP services and WSDL files, OpenAPI output, and shared model documentation.
 - OpenTravel_2.0_2026A_JSON_Compiler_Output contains JSON schemas and OpenAPI and Swagger contracts with their local dependencies and examples.
@@ -16,7 +16,7 @@ Modified libraries
 
 - CodeList provides enumerations shared across libraries. Common provides shared objects such as Company, Person, and AmountPercent.
 - Order models offers, orders, and their terms. Organization defines cross-industry organization and facility objects. OrganizationHospitality defines lodging properties, facilities, and hotel policies.
-- Product covers sellable products and journeys. Hospitality covers lodging products, including RoomStay, RoomRate, and RatePlan. Consult the version chart for the exact versions in the candidate.
+- Product covers sellable products and journeys. Hospitality covers lodging products, including RoomStay, RoomRate, and RatePlan. Consult the version chart for the exact versions in the publication.
 
 Significant model updates
 -------------------------
@@ -30,8 +30,8 @@ Common
   Use Name=GERS and PositionCode=the GERS Place ID, or Name=H3 and PositionCode=the H3 cell index. See https://overturemaps.org/gers/ and https://h3geo.org/docs/.
 - Multimedia. MultimediaDetails includes dimensionCategory and sortOrder. The Video summary and detail facets include uRL_Caption.
 - Fees and dress codes. FeeSchedule represents refundable status, quantity, minimum and maximum days, a charging unit, and a currency amount. DressCode can specify a code from DressCode_Enum.
-- FAQs. Common 6 defines FAQ and FAQ_Detail for reuse across domains. An FAQ can specify a locale and include FAQ_Detail. The detail requires Question and Answer and supports an optional category, sort order, removal indicator, and up to 5,000 DisplayDateRange entries. XML clients migrating from the October candidate must use the Common 6 namespace for the FAQ subtree.
-  For October draft JSON clients, update references to Common_6.schema.json#/definitions/FAQ and Common_6.schema.json#/definitions/FAQ_Detail, and update model imports accordingly.
+- FAQs. Common 6 defines FAQ and FAQ_Detail for reuse across domains. An FAQ can specify a locale and include FAQ_Detail. The detail requires Question and Answer and supports an optional category, sort order, removal indicator, and up to 5,000 DisplayDateRange entries. The FAQ objects are new to the 2026A Object Suite. In XML, use the Common 6 namespace http://www.opentravel.org/OTM/Common/v6 for the FAQ subtree.
+  In JSON, use Common_6.schema.json#/definitions/FAQ and Common_6.schema.json#/definitions/FAQ_Detail, and import Common 6 where these objects are used.
 
 CodeList
 
@@ -48,7 +48,7 @@ OrganizationHospitality
 - Guest rooms. GuestRoom can have multiple UnitConfiguration entries. Each entry can specify a quantity and a TypeOfRoom element using UnitConfigurationType_Enum.
 - FAQs in hotel content. HotelDescriptiveContent can carry multiple FAQ entries using the Common 6 FAQ definition.
 - Rate plans. HotelDescriptiveContent can carry RatePlan entries with a name, code, and descriptions.
-- Pet fees. PetPolicy can contain zero to 5,000 Common FeeSchedule entries. JSON clients migrating from the October candidate must place individual fee schedules in the FeeSchedule array.
+- Pet fees. PetPolicy can contain zero to 5,000 Common FeeSchedule entries. In JSON, use the FeeSchedule array. In XML, use repeated Common 6 FeeSchedule elements. When upgrading from 2020A, review CurrencyAmount, refundableInd and ChargeUnit within each schedule when mapping the former NonRefundableFee and ChargeFrequency fields.
 - Dress codes. Recreation and RecreationFeature can each include a DressCode.
 
 Messages and resources
@@ -57,26 +57,26 @@ Messages and resources
 - HotelDescriptiveContentResource packages Get, Notification, and Query. These operations cover retrieving hotel descriptive content, pushing content, and querying specific content such as room or policy information.
 - HospitalityOffersResource packages FindSinglePropertyOffers and FindMultiPropertyOffers.
 - FacilityResource packages FindHospitalityAvailability, RetrieveHospitalityAvailability, and HospitalityFacilitySearch.
-- The XML services folder includes Ground, Golf, OrganizationGolf, and Order WSDLs. The original README also records HospitalityContent services and resources under the 2019A release history. Use the packaged endpoint lists and contracts to determine what ships in this candidate.
+- The XML services folder includes Ground, Golf, OrganizationGolf, and Order WSDLs. Use the packaged endpoint lists and contracts to identify the supported operations.
 
-- Embedded Site. Facility and HospitalityOffers embedded OpenAPI and Swagger definitions use BasicPropertyInfo for Site, SiteSummary, and SiteDetail in 2026A. This resolves the release-specific definition selection recorded in issue #11 (https://github.com/OpenTravel/opentravel-specifications/issues/11).
+- Embedded Site. Facility and HospitalityOffers embedded OpenAPI and Swagger definitions use BasicPropertyInfo for Site, SiteSummary, and SiteDetail in 2026A. These embedded definitions expose the BasicPropertyInfo fields and facets.
 
 Package generation and verification
 -----------------------------------
 
-The 2026A artifacts were rebuilt from the authored libraries using the OpenTravel Object Modeler and OpenTravel compiler. The revised package repairs broken local XML and JSON references, including the TargetSystem.extension reference to OTM_BuiltIns.schema.json#/definitions/String_EnumExtension, and enforces the approved finite occurrence limits in XML, JSON and embedded REST definitions.
+The 2026A artifacts were generated from the authored libraries using the OpenTravel Object Modeler and OpenTravel compiler. The package includes resolved local XML and JSON references, including the TargetSystem.extension reference to OTM_BuiltIns.schema.json#/definitions/String_EnumExtension, and enforces finite occurrence limits in XML, JSON and embedded REST definitions.
 
 The package passed all 188 XSD compilations, 131 JSON Schema metaschema checks, 18 OpenAPI and Swagger document checks, and eight designated XML/JSON examples. The package manifest records build inputs and file checksums.
 
 Known issues and next iteration
 -------------------------------
 
-The following limitations predate the December 2026A candidate. Corrections are planned for the next iteration.
+The following known limitations apply to the 2026A release. Corrections are planned for the next iteration.
 
 - Common 6 cancellation deadline (issue #12). CancelPenalty references the abstract Common 6 Deadline element and type. The packaged XML schemas provide no usable direct concrete alternative for that choice, and the generated DeadlineShared example fails validation. The optional cancellation deadline cannot be represented through this XML contract as packaged. The model correction and corresponding validation examples are deferred to the next iteration.
   https://github.com/OpenTravel/opentravel-specifications/issues/12
 
-- Historical XML namespace compatibility (issue #13). Three retained-version qualified XML names (QNames) differ from the archived 2020A Object Suite and were already present in the October 2026A candidate. The following namespace suffixes are relative to http://www.opentravel.org/OTM. Each element retains its local name.
+- Historical XML namespace compatibility (issue #13). Three retained-version qualified XML names (QNames) differ from the archived 2020A Object Suite. The following namespace suffixes are relative to http://www.opentravel.org/OTM. Each element retains its local name.
 
   Common 5.0 CancelPenalty.Deadline: /order/v4 to /Common/v5.
   Common 5.0 Occupancy.RoomOccupancy: /product/hospitality/v2 to /Common/v5.
@@ -88,9 +88,10 @@ The following limitations predate the December 2026A candidate. Corrections are 
 Implementation resources
 ------------------------
 
-Use the model documentation and the assigned schemas for the exact field names, types, and occurrences. The OpenTravel Alliance website provides specification and code-list downloads.
+Use the model documentation and the assigned schemas for the exact field names, types, and occurrences. The OpenTravel Alliance website provides specification and code-list downloads. Fields typed OTA_Code refer to the relevant descriptive or error-code table. Named CodeList enumerations are defined in the OTA 2.0 model and expressed in the published schemas.
+OpenTravel CodeList downloads: https://opentravel.org/download-code-list/
 
-Java XML validation. The earlier December candidate used a 10,000-entry maximum for FAQ display date ranges and pet fee schedules. For the 2026A release both fields are capped at 5,000 entries in XML and JSON. The revised package passes Java 17 JAXP validation with default secure-processing limits, as well as libxml2 validation. The 40,000-node parser configuration used for the earlier candidate is no longer required for these schemas. See issue #14 (https://github.com/OpenTravel/opentravel-specifications/issues/14).
+Java XML validation. FAQ display date ranges and pet fee schedules each support 0 to 5,000 entries in XML and JSON in 2026A. All 188 included XSDs compile with Java 17 JAXP using default secure-processing limits and with libxml2. Both fields accept 5,000 entries and reject larger collections.
 
 New tooling and contribution workflow
 --------------------------------------
@@ -122,4 +123,4 @@ The following tools accompany the 2026A release and support browsing published s
 The OpenTravel Tools code and documentation are distributed under Apache License 2.0, with attribution to inHotel for the contributed Explorer, Modeler and plugin software. The specifications and model data retain their applicable terms.
   Tools repository and license: https://github.com/OpenTravel/opentravel-tools
 
-This is a review candidate. Migration and conformance review is required before production publication.
+Before adopting 2026A, review the known compatibility issues and validate your implementation payloads against the selected published schemas.
