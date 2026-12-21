@@ -9,7 +9,7 @@
       "failed": 0
     },
     "JSON parsing": {
-      "checked": 1165,
+      "checked": 1167,
       "failed": 0
     },
     "JSON metaschema": {
@@ -27,13 +27,17 @@
     "Designated examples": {
       "checked": 8,
       "failed": 0
+    },
+    "Independent XML validation": {
+      "checked": 192,
+      "failed": 0
     }
   },
   "errors": {},
   "validators": {
     "python": "3.11.12",
-    "libxml2": "2.14.6",
-    "jsonschema": "4.26.0",
+    "libxml2": "2.12.3",
+    "jsonschema": "4.25.1",
     "openapi-spec-validator": "0.7.2"
   },
   "integrity_score": 100,

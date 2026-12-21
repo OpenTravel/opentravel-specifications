@@ -13,7 +13,7 @@
       "LibraryStatus": "FINAL",
       "SourceFile": "/HospitalityContent_2_0_0.otm",
       "CompilerVersion": "5.0-SNAPSHOT",
-      "CompileDate": "2026-12-10T19:46:46.860+0100"
+      "CompileDate": "2026-12-21T18:02:06.778+0100"
     },
     "version": "2.0.0"
   },
@@ -16086,7 +16086,7 @@
             "items": {
               "$ref": "#/components/schemas/TimeSpan_OTA20600"
             },
-            "maxItems": 10000
+            "maxItems": 5000
           },
           "removalInd": {
             "description": "When true, this item is obsolete and should be removed from the receiving system.",
@@ -19823,7 +19823,7 @@
             "items": {
               "$ref": "#/components/schemas/FeeSchedule"
             },
-            "maxItems": 10000
+            "maxItems": 5000
           },
           "refundableDepositInd": {
             "description": "When true, the pet deposit is refundable.",

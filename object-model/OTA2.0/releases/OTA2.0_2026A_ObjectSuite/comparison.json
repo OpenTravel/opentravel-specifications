@@ -1,6 +1,6 @@
 {
   "reference_files": 4739,
-  "rebuilt_files": 5175,
+  "rebuilt_files": 5176,
   "reference_contracts": 342,
   "rebuilt_contracts": 342,
   "shared_contracts": 342,
@@ -40,12 +40,13 @@
   "missing_paths_by_category": {
     ".html": 224,
     ".gif": 4,
+    ".css": 1,
     ".docx": 1,
-    ".xml": 2,
-    ".png": 2,
-    ".xlsx": 1,
     ".json": 2,
+    ".png": 2,
+    ".xml": 2,
+    ".txt": 1,
     "": 2,
-    ".css": 1
+    ".xlsx": 1
   }
 }

@@ -8,7 +8,7 @@
                 <otm:LibraryStatus>FINAL</otm:LibraryStatus>
                 <otm:SourceFile>/CodeList_5_0_0.otm</otm:SourceFile>
                 <otm:CompilerVersion>5.0-SNAPSHOT</otm:CompilerVersion>
-                <otm:CompileDate>2026-12-10T19:46:41.911+01:00</otm:CompileDate>
+                <otm:CompileDate>2026-12-21T18:02:02.106+01:00</otm:CompileDate>
             </otm:Library>
         </xsd:appinfo>
     </xsd:annotation>

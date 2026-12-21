@@ -7,7 +7,7 @@
     "LibraryStatus": "FINAL",
     "SourceFile": "/Common_6_0_0.otm",
     "CompilerVersion": "5.0-SNAPSHOT",
-    "CompileDate": "2026-12-10T19:46:42.187+0100"
+    "CompileDate": "2026-12-21T18:02:02.381+0100"
   },
   "definitions": {
     "NameType": {
@@ -1460,7 +1460,7 @@
                 "examples": [
                   {
                     "context": "Common",
-                    "value": "Don't call after 10:00PM"
+                    "value": "Don\u0027t call after 10:00PM"
                   }
                 ]
               },
@@ -3156,8 +3156,8 @@
             "documentation": {
               "implementers": [
                 "Assigned XSD Type: {http:\\/\\/chameleon.anonymous\\/ns}StringLength1to128",
-                "Example value: ca1 = The Empire State Building at sunset.",
-                "Example value: tns = The Empire State Building at sunset."
+                "Example value: ca1 \u003d The Empire State Building at sunset.",
+                "Example value: tns \u003d The Empire State Building at sunset."
               ]
             },
             "equivalents": [
@@ -3486,8 +3486,8 @@
                 "documentation": {
                   "implementers": [
                     "Assigned XSD Type: {http:\\/\\/chameleon.anonymous\\/ns}StringLength1to16",
-                    "Example value: ca1 = 100x100",
-                    "Example value: tns = 100x100"
+                    "Example value: ca1 \u003d 100x100",
+                    "Example value: tns \u003d 100x100"
                   ]
                 }
               },
@@ -3500,8 +3500,8 @@
                 "documentation": {
                   "implementers": [
                     "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}positiveInteger",
-                    "Example value: ca1 = !",
-                    "Example value: tns = !"
+                    "Example value: ca1 \u003d !",
+                    "Example value: tns \u003d !"
                   ]
                 }
               },
@@ -3514,8 +3514,8 @@
                 "documentation": {
                   "implementers": [
                     "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}positiveInteger",
-                    "Example value: ca1 = 600",
-                    "Example value: tns = 600"
+                    "Example value: ca1 \u003d 600",
+                    "Example value: tns \u003d 600"
                   ]
                 }
               },
@@ -3572,8 +3572,8 @@
                 "documentation": {
                   "implementers": [
                     "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}string",
-                    "Example value: ca1 = John@company.com",
-                    "Example value: tns = John@company.com"
+                    "Example value: ca1 \u003d John@company.com",
+                    "Example value: tns \u003d John@company.com"
                   ]
                 }
               },
@@ -3642,8 +3642,8 @@
                 "documentation": {
                   "implementers": [
                     "Assigned XSD Type: {http:\\/\\/chameleon.anonymous\\/ns}StringLength1to16",
-                    "Example value: ca1 = 100x100",
-                    "Example value: tns = 100x100"
+                    "Example value: ca1 \u003d 100x100",
+                    "Example value: tns \u003d 100x100"
                   ]
                 }
               },
@@ -3656,8 +3656,8 @@
                 "documentation": {
                   "implementers": [
                     "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}positiveInteger",
-                    "Example value: ca1 = !",
-                    "Example value: tns = !"
+                    "Example value: ca1 \u003d !",
+                    "Example value: tns \u003d !"
                   ]
                 }
               },
@@ -3670,8 +3670,8 @@
                 "documentation": {
                   "implementers": [
                     "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}positiveInteger",
-                    "Example value: ca1 = 600",
-                    "Example value: tns = 600"
+                    "Example value: ca1 \u003d 600",
+                    "Example value: tns \u003d 600"
                   ]
                 }
               },
@@ -3728,8 +3728,8 @@
                 "documentation": {
                   "implementers": [
                     "Assigned XSD Type: {http:\\/\\/www.w3.org\\/2001\\/XMLSchema}string",
-                    "Example value: ca1 = John@company.com",
-                    "Example value: tns = John@company.com"
+                    "Example value: ca1 \u003d John@company.com",
+                    "Example value: tns \u003d John@company.com"
                   ]
                 }
               },
@@ -3915,8 +3915,8 @@
             "documentation": {
               "implementers": [
                 "Assigned XSD Type: {http:\\/\\/chameleon.anonymous\\/ns}StringLength1to64",
-                "Example value: ca1 = 394820",
-                "Example value: tns = 394820"
+                "Example value: ca1 \u003d 394820",
+                "Example value: tns \u003d 394820"
               ]
             }
           },
@@ -3988,7 +3988,7 @@
           "items": {
             "$ref": "#/definitions/TimeSpan"
           },
-          "maxItems": 10000
+          "maxItems": 5000
         },
         "removalInd": {
           "description": "When true, this item is obsolete and should be removed from the receiving system.",
