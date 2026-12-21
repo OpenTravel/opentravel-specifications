@@ -35,10 +35,10 @@
   },
   "errors": {},
   "validators": {
-    "python": "3.11.12",
-    "libxml2": "2.12.3",
-    "jsonschema": "4.25.1",
-    "openapi-spec-validator": "0.7.2"
+    "python": "3.13.0",
+    "libxml2": "2.14.6",
+    "jsonschema": "4.26.0",
+    "openapi-spec-validator": "0.9.0"
   },
   "integrity_score": 100,
   "readiness_score": 25.0,

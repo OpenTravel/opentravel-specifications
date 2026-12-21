@@ -1,5 +1,5 @@
 {
-  "openapi": "3.0.0",
+  "openapi": "3.2.1",
   "x-otm-resource": {
     "namespace": "http://www.opentravel.org/OTM/resources/HospitalityResources/v2",
     "localName": "FacilityResource"
@@ -2392,8 +2392,7 @@
             "description": "Assigned Type: ota2-0500:NonNegativeInteger",
             "type": "integer",
             "format": "int32",
-            "minimum": 0,
-            "exclusiveMinimum": false
+            "minimum": 0
           },
           "listURI": {
             "description": "Assigned Type: ota2-0500:String",
@@ -2506,8 +2505,7 @@
             },
             "type": "integer",
             "format": "int32",
-            "minimum": 0,
-            "exclusiveMinimum": false
+            "minimum": 0
           }
         }
       },
@@ -2795,7 +2793,7 @@
           "@type",
           "Surname"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -2911,7 +2909,7 @@
           "@type",
           "Surname"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -3489,7 +3487,7 @@
           "@type",
           "phoneNumber"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -3820,7 +3818,7 @@
         "required": [
           "@type"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -3922,7 +3920,7 @@
         "required": [
           "@type"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -4024,7 +4022,7 @@
         "required": [
           "@type"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -4126,7 +4124,7 @@
         "required": [
           "@type"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -4332,7 +4330,7 @@
         "required": [
           "@type"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -4380,7 +4378,7 @@
         "required": [
           "@type"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -4483,8 +4481,7 @@
             "description": "Assigned Type: ota2-0500:NonNegativeInteger",
             "type": "integer",
             "format": "int32",
-            "minimum": 0,
-            "exclusiveMinimum": false
+            "minimum": 0
           },
           "listURI": {
             "description": "Assigned Type: ota2-0500:String",
@@ -4533,7 +4530,7 @@
         "required": [
           "@type"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -4943,7 +4940,7 @@
           "@type",
           "Source"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -5079,7 +5076,7 @@
         "required": [
           "@type"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -5402,7 +5399,7 @@
         "required": [
           "@type"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -5447,7 +5444,7 @@
         "required": [
           "@type"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -5485,7 +5482,7 @@
         "required": [
           "@type"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -5891,7 +5888,7 @@
         "required": [
           "@type"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -6080,7 +6077,7 @@
           "@type",
           "Address"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -6241,7 +6238,7 @@
           "@type",
           "Address"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -6287,7 +6284,7 @@
           "@type",
           "Multimedia"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -6345,7 +6342,7 @@
         "required": [
           "@type"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -6617,7 +6614,7 @@
           "@type",
           "FormattedTextSubSection"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -6857,7 +6854,7 @@
         "required": [
           "@type"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -7502,7 +7499,7 @@
         "required": [
           "@type"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -7712,7 +7709,7 @@
         "required": [
           "@type"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -8103,7 +8100,7 @@
         "required": [
           "@type"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -8228,7 +8225,7 @@
         "required": [
           "@type"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -8353,7 +8350,7 @@
         "required": [
           "@type"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -8411,7 +8408,7 @@
         "required": [
           "@type"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -8667,7 +8664,7 @@
         "required": [
           "@type"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -8693,7 +8690,7 @@
         "required": [
           "@type"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -8719,7 +8716,7 @@
         "required": [
           "@type"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -8792,7 +8789,7 @@
         "required": [
           "@type"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -8857,7 +8854,7 @@
           "@type",
           "TextParagraph"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -8874,8 +8871,7 @@
             "description": "Assigned Type: ota2-0500:NonNegativeInteger",
             "type": "integer",
             "format": "int32",
-            "minimum": 0,
-            "exclusiveMinimum": false
+            "minimum": 0
           },
           "Description": {
             "description": "Assigned Type: ota2-0500:Description",
@@ -8963,7 +8959,7 @@
         "required": [
           "@type"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -9015,7 +9011,7 @@
         "required": [
           "@type"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -9089,7 +9085,7 @@
         "required": [
           "@type"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -9455,7 +9451,7 @@
         "required": [
           "@type"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -9512,7 +9508,7 @@
         "required": [
           "@type"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -9570,7 +9566,7 @@
         "required": [
           "@type"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -9830,7 +9826,7 @@
         "required": [
           "@type"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -9888,7 +9884,7 @@
         "required": [
           "@type"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -10312,7 +10308,7 @@
         "required": [
           "@type"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -10343,8 +10339,7 @@
             },
             "type": "integer",
             "format": "int32",
-            "minimum": 0,
-            "exclusiveMinimum": false
+            "minimum": 0
           },
           "largestSeatingCapacity": {
             "description": "The largest seating capacity available in the largest meeting room - generally this is for theatre-style room setup.",
@@ -10418,7 +10413,7 @@
         "required": [
           "@type"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -10433,36 +10428,31 @@
             "description": "Assigned Type: ota2-0500:NonNegativeInteger",
             "type": "integer",
             "format": "int32",
-            "minimum": 0,
-            "exclusiveMinimum": false
+            "minimum": 0
           },
           "accesibleGuestRoomCount": {
             "description": "Assigned Type: ota2-0500:NonNegativeInteger",
             "type": "integer",
             "format": "int32",
-            "minimum": 0,
-            "exclusiveMinimum": false
+            "minimum": 0
           },
           "meetingRoomCount": {
             "description": "Assigned Type: ota2-0500:NonNegativeInteger",
             "type": "integer",
             "format": "int32",
-            "minimum": 0,
-            "exclusiveMinimum": false
+            "minimum": 0
           },
           "accessibleMeetingRoomCount": {
             "description": "Assigned Type: ota2-0500:NonNegativeInteger",
             "type": "integer",
             "format": "int32",
-            "minimum": 0,
-            "exclusiveMinimum": false
+            "minimum": 0
           },
           "restaurantCount": {
             "description": "Assigned Type: ota2-0500:NonNegativeInteger",
             "type": "integer",
             "format": "int32",
-            "minimum": 0,
-            "exclusiveMinimum": false
+            "minimum": 0
           }
         }
       },
@@ -10520,7 +10510,7 @@
         "required": [
           "@type"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -10539,22 +10529,19 @@
                 "description": "Assigned Type: ota2-0500:NonNegativeInteger",
                 "type": "integer",
                 "format": "int32",
-                "minimum": 0,
-                "exclusiveMinimum": false
+                "minimum": 0
               },
               "par": {
                 "description": "Assigned Type: ota2-0500:NonNegativeInteger",
                 "type": "integer",
                 "format": "int32",
-                "minimum": 0,
-                "exclusiveMinimum": false
+                "minimum": 0
               },
               "totalYardage": {
                 "description": "Assigned Type: ota2-0500:NonNegativeInteger",
                 "type": "integer",
                 "format": "int32",
-                "minimum": 0,
-                "exclusiveMinimum": false
+                "minimum": 0
               },
               "yearBuilt": {
                 "description": "The year the course was built.",
@@ -10635,22 +10622,19 @@
                 "description": "Assigned Type: ota2-0500:NonNegativeInteger",
                 "type": "integer",
                 "format": "int32",
-                "minimum": 0,
-                "exclusiveMinimum": false
+                "minimum": 0
               },
               "par": {
                 "description": "Assigned Type: ota2-0500:NonNegativeInteger",
                 "type": "integer",
                 "format": "int32",
-                "minimum": 0,
-                "exclusiveMinimum": false
+                "minimum": 0
               },
               "totalYardage": {
                 "description": "Assigned Type: ota2-0500:NonNegativeInteger",
                 "type": "integer",
                 "format": "int32",
-                "minimum": 0,
-                "exclusiveMinimum": false
+                "minimum": 0
               },
               "yearBuilt": {
                 "description": "The year the course was built.",
@@ -10786,7 +10770,7 @@
         "required": [
           "@type"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -10856,7 +10840,7 @@
         "required": [
           "@type"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -10948,7 +10932,7 @@
         "required": [
           "@type"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -11060,7 +11044,7 @@
         "required": [
           "@type"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -11092,7 +11076,7 @@
         "required": [
           "@type"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -11137,7 +11121,7 @@
         "required": [
           "@type"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -11195,7 +11179,7 @@
         "required": [
           "@type"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -11286,7 +11270,7 @@
         "required": [
           "@type"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -11456,7 +11440,7 @@
           "@type",
           "GolfFacilityFeatures"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -11517,7 +11501,7 @@
         "required": [
           "@type"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -11761,7 +11745,7 @@
         "required": [
           "@type"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -11972,7 +11956,7 @@
         "required": [
           "@type"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -12000,7 +11984,7 @@
         "required": [
           "@type"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -12033,7 +12017,7 @@
           "@type",
           "FacilityIdentifier"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -12097,8 +12081,7 @@
             },
             "type": "integer",
             "format": "int32",
-            "minimum": 0,
-            "exclusiveMinimum": false
+            "minimum": 0
           },
           "maxGroupRoomQuantity": {
             "description": "Assigned Type: ota2-0500:NonNegativeInteger",
@@ -12112,8 +12095,7 @@
             },
             "type": "integer",
             "format": "int32",
-            "minimum": 0,
-            "exclusiveMinimum": false
+            "minimum": 0
           },
           "currencyCode": {
             "description": "Assigned Type: ota2-0500:CurrencyCode_ISO4217",
@@ -12197,7 +12179,7 @@
         "required": [
           "@type"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -12311,9 +12293,7 @@
             "type": "number",
             "format": "float",
             "maximum": 5,
-            "exclusiveMaximum": false,
-            "minimum": 0,
-            "exclusiveMinimum": false
+            "minimum": 0
           },
           "FeatureAccessibility": {
             "type": "array",
@@ -12356,7 +12336,7 @@
         "required": [
           "@type"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -12423,7 +12403,7 @@
           "@type",
           "DateTimeSpan"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -12445,8 +12425,7 @@
             "description": "Assigned Type: ota2-0500:NonNegativeInteger",
             "type": "integer",
             "format": "int32",
-            "minimum": 0,
-            "exclusiveMinimum": false
+            "minimum": 0
           },
           "yearReplaced": {
             "description": "The year when recreation associated equipment was last replaced.",
@@ -12527,7 +12506,7 @@
         "required": [
           "@type"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -12560,7 +12539,7 @@
         "required": [
           "@type"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -12614,7 +12593,7 @@
         "required": [
           "@type"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -12708,7 +12687,7 @@
         "required": [
           "@type"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -12782,7 +12761,7 @@
         "required": [
           "@type"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -12832,7 +12811,7 @@
         "required": [
           "@type"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -13002,7 +12981,7 @@
         "required": [
           "@type"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -13105,8 +13084,7 @@
                 "description": "Assigned Type: ota2-0500:NonNegativeInteger",
                 "type": "integer",
                 "format": "int32",
-                "minimum": 0,
-                "exclusiveMinimum": false
+                "minimum": 0
               },
               "hotelCodeContext": {
                 "description": "Assigned Type: ota2-0500:StringShort",
@@ -13418,7 +13396,7 @@
         "required": [
           "@type"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -13473,8 +13451,7 @@
                 "description": "Assigned Type: ota2-0500:NonNegativeInteger",
                 "type": "integer",
                 "format": "int32",
-                "minimum": 0,
-                "exclusiveMinimum": false
+                "minimum": 0
               },
               "hotelCodeContext": {
                 "description": "Assigned Type: ota2-0500:StringShort",
@@ -13519,7 +13496,7 @@
         "required": [
           "@type"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -13547,7 +13524,7 @@
         "required": [
           "@type"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -13575,7 +13552,7 @@
         "required": [
           "@type"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
@@ -13603,7 +13580,7 @@
         "required": [
           "@type"
         ],
-        "discriminator": {
+        "x-otm-discriminator": {
           "propertyName": "@type"
         }
       },
