@@ -56,6 +56,25 @@ Messages and resources
 - FacilityResource packages FindHospitalityAvailability, RetrieveHospitalityAvailability, and HospitalityFacilitySearch.
 - The XML services folder includes Ground, Golf, OrganizationGolf, and Order WSDLs. The original README also records HospitalityContent services and resources under the 2019A release history. Use the packaged endpoint lists and contracts to determine what ships in this candidate.
 
+- Embedded Site. Facility and HospitalityOffers embedded OpenAPI and Swagger definitions use BasicPropertyInfo for Site, SiteSummary, and SiteDetail in 2026A. This resolves the release-specific definition selection recorded in issue #11 (https://github.com/OpenTravel/opentravel-specifications/issues/11).
+
+Known issues and next iteration
+-------------------------------
+
+The following limitations predate the December 2026A candidate. Corrections are planned for the next iteration.
+
+- Common 6 cancellation deadline (issue #12). CancelPenalty references the abstract Common 6 Deadline element and type. The packaged XML schemas provide no usable direct concrete alternative for that choice, and the generated DeadlineShared example fails validation. The optional cancellation deadline cannot be represented through this XML contract as packaged. The model correction and corresponding validation examples are deferred to the next iteration.
+  https://github.com/OpenTravel/opentravel-specifications/issues/12
+
+- Historical XML namespace compatibility (issue #13). Three retained-version qualified XML names (QNames) differ from the archived 2020A Object Suite and were already present in the October 2026A candidate. The following namespace suffixes are relative to http://www.opentravel.org/OTM. Each element retains its local name.
+
+  Common 5.0 CancelPenalty.Deadline: /order/v4 to /Common/v5.
+  Common 5.0 Occupancy.RoomOccupancy: /product/hospitality/v2 to /Common/v5.
+  Hospitality 2.0 HospitalityOffers.ReferenceListProduct: /Common/v5 to /product/v5_1.
+
+  Consumers using the archived namespaces may encounter validation or mapping changes despite the retained library version numbers. Restoration or versioning of the affected contracts and an approved migration map are deferred to the next iteration.
+  https://github.com/OpenTravel/opentravel-specifications/issues/13
+
 Implementation resources
 ------------------------
 
