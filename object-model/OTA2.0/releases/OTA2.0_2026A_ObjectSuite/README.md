@@ -46,7 +46,7 @@ The Optimizing Lodging Content for the Distribution Ecosystem HTNG workgroup inc
 ### CodeList
 
 - `UnitConfigurationType_Enum`, `GuestReviewsRatingCategory_Enum`, and `DressCode_Enum` are open enumerations. `WhenCollected_Enum` is closed and contains `At time of booking` and `On property`.
-- External `CodeList` alignment. The descriptive and error-code workbook is maintained separately from the OTA 2.0 model enumerations, and some code-table labels also appear as model enum values. For example, the November 24, 2026 workbook lists `Living room`, `Kitchen`, `Maids room` and `Office` under Unit Configuration Type (`UCT`), in addition to `Bedroom`, `Bathroom` and `Family room`. The 2026A `UnitConfigurationType_Enum` contains `Bedroom`, `Bathroom` and `Family room` as named values and supports the open-enumeration `Other_` extension mechanism. Additional values may be represented using `Other_` and the extension field where agreed between trading partners. See the [latest published CodeList](https://opentravel.org/download-code-list/).
+- External `CodeList` alignment. The descriptive and error-code workbook is maintained separately from the OTA 2.0 model enumerations, and some code-table labels also appear as model enum values. Fields typed `OTA_Code` refer to the relevant descriptive or error-code table. Named `CodeList` enumerations are defined in the OTA 2.0 model and expressed in the published schemas. For example, the November 24, 2026 workbook lists `Living room`, `Kitchen`, `Maids room` and `Office` under Unit Configuration Type (`UCT`), in addition to `Bedroom`, `Bathroom` and `Family room`. The 2026A `UnitConfigurationType_Enum` contains `Bedroom`, `Bathroom` and `Family room` as named values and supports the open-enumeration `Other_` extension mechanism. Additional values may be represented using `Other_` and the extension field where agreed between trading partners. See the [latest published CodeList](https://opentravel.org/download-code-list/).
 - CodeList 2.0 XML literal encoding. The `Business center is wheelchair accessible` and `Virtual card` enumeration values have had an extraneous `U+00C2` character removed before `U+00A0`. Consumers matching the former literal values exactly may need to update their mappings.
 
 ### Organization
@@ -85,6 +85,8 @@ The following known limitations apply to the 2026A release. Corrections are plan
 
   Consumers using the archived namespaces may encounter validation or mapping changes despite the retained library version numbers. Restoration or versioning of the affected contracts and an approved migration map are deferred to the next iteration.
 
+Use the model documentation and the assigned schemas for the exact field names, types, and occurrences. Before adopting 2026A, review the known compatibility issues and validate your implementation payloads against the selected published schemas.
+
 ## Package generation and verification
 
 The 2026A artifacts were generated from the authored libraries using the OpenTravel Object Modeler and OpenTravel compiler. The package includes resolved local XML and JSON references, including the `TargetSystem.extension` reference to `OTM_BuiltIns.schema.json#/definitions/String_EnumExtension`, and enforces finite occurrence limits in XML, JSON and embedded REST definitions.
@@ -92,12 +94,6 @@ The 2026A artifacts were generated from the authored libraries using the OpenTra
 The package passed all 188 XSD compilations, 131 JSON Schema metaschema checks, 18 OpenAPI and Swagger document checks, and eight designated XML/JSON examples. The package manifest records build inputs and file checksums.
 
 Java XML validation. `FAQ` display date ranges and pet fee schedules each support 0 to 5,000 entries in XML and JSON in 2026A. All 188 included XSDs compile with Java 17 JAXP using default secure-processing limits and with libxml2. Both fields accept 5,000 entries and reject larger collections.
-
-## Implementation resources
-
-Use the model documentation and the assigned schemas for the exact field names, types, and occurrences. The OpenTravel Alliance website provides specification and [code-list downloads](https://opentravel.org/download-code-list/). Fields typed `OTA_Code` refer to the relevant descriptive or error-code table. Named `CodeList` enumerations are defined in the OTA 2.0 model and expressed in the published schemas.
-
-Before adopting 2026A, review the known compatibility issues and validate your implementation payloads against the selected published schemas.
 
 ## Tool changes
 
