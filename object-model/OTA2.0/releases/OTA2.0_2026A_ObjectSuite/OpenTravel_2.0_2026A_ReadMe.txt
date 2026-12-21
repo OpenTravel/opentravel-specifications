@@ -94,8 +94,8 @@ OpenTravel CodeList downloads: https://opentravel.org/download-code-list/
 
 Java XML validation. FAQ display date ranges and pet fee schedules each support 0 to 5,000 entries in XML and JSON in 2026A. All 188 included XSDs compile with Java 17 JAXP using default secure-processing limits and with libxml2. Both fields accept 5,000 entries and reject larger collections.
 
-New tooling and contribution workflow
---------------------------------------
+New tools
+---------
 
 The following tools accompany the 2026A release and support browsing published specifications, model authoring and development with coding agents.
 
@@ -114,13 +114,20 @@ The following tools accompany the 2026A release and support browsing published s
   Plugin and installation guide: https://github.com/OpenTravel/opentravel-tools/tree/main/plugins/opentravel-object-model
   Agent skills: https://github.com/OpenTravel/opentravel-tools/tree/main/skills
 
+The OpenTravel Tools code and documentation are distributed under Apache License 2.0, with attribution to inHotel (https://inhotel.io) for the contributed Explorer, Modeler and plugin software. The specifications and model data retain their applicable terms.
+  Tools repository and license: https://github.com/OpenTravel/opentravel-tools
+
+New contribution workflow
+-------------------------
+
 - Model change requests. Contributors can use the GitHub model-change form to describe a business need, affected edition, expected behavior and example where available. Linked issues and pull requests make decisions and changes traceable through review and publication.
   Model-change form: https://github.com/OpenTravel/opentravel-specifications/issues/new?template=model-change.yml
 
+- Report issues with the 2026A release. For issues with the published specifications, schemas, API contracts, examples or release documentation, submit an issue to opentravel-specifications. For issues with the Explorer, Modeler, plugin, Agent Skills or other tooling, submit an issue to opentravel-tools. Include the affected release or tool version, the relevant file, object or operation, expected and actual behavior, and a reproducible example where possible.
+  Specification issues: https://github.com/OpenTravel/opentravel-specifications/issues
+  Tooling issues: https://github.com/OpenTravel/opentravel-tools/issues
+
 - DEx transition. DEx is entering maintenance mode. The Explorer supports browsing published specifications and the Modeler preview supports local model authoring. Editors with access to the authored libraries can continue using existing DEx installations as a fallback during the transition, following the agreed issue-based contribution workflow. The complete authored model remains access-controlled pending a separate publication decision.
   DEx transition guidance: https://github.com/OpenTravel/opentravel-tools/blob/main/apps/object-modeler/docs/dex-transition-pilot.md
-
-The OpenTravel Tools code and documentation are distributed under Apache License 2.0, with attribution to inHotel (https://inhotel.io) for the contributed Explorer, Modeler and plugin software. The specifications and model data retain their applicable terms.
-  Tools repository and license: https://github.com/OpenTravel/opentravel-tools
 
 Before adopting 2026A, review the known compatibility issues and validate your implementation payloads against the selected published schemas.
