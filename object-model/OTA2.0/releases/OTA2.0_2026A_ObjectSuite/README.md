@@ -71,12 +71,6 @@ The Optimizing Lodging Content for the Distribution Ecosystem HTNG workgroup inc
 
 - Embedded Site. Facility and HospitalityOffers embedded OpenAPI and Swagger definitions use BasicPropertyInfo for Site, SiteSummary, and SiteDetail in 2026A. These embedded definitions expose the BasicPropertyInfo fields and facets.
 
-## Package generation and verification
-
-The 2026A artifacts were generated from the authored libraries using the OpenTravel Object Modeler and OpenTravel compiler. The package includes resolved local XML and JSON references, including the TargetSystem.extension reference to OTM_BuiltIns.schema.json#/definitions/String_EnumExtension, and enforces finite occurrence limits in XML, JSON and embedded REST definitions.
-
-The package passed all 188 XSD compilations, 131 JSON Schema metaschema checks, 18 OpenAPI and Swagger document checks, and eight designated XML/JSON examples. The package manifest records build inputs and file checksums.
-
 ## Known issues and next iteration
 
 The following known limitations apply to the 2026A release. Corrections are planned for the next iteration.
@@ -93,14 +87,22 @@ The following known limitations apply to the 2026A release. Corrections are plan
   Consumers using the archived namespaces may encounter validation or mapping changes despite the retained library version numbers. Restoration or versioning of the affected contracts and an approved migration map are deferred to the next iteration.
   <https://github.com/OpenTravel/opentravel-specifications/issues/13>
 
+## Package generation and verification
+
+The 2026A artifacts were generated from the authored libraries using the OpenTravel Object Modeler and OpenTravel compiler. The package includes resolved local XML and JSON references, including the TargetSystem.extension reference to OTM_BuiltIns.schema.json#/definitions/String_EnumExtension, and enforces finite occurrence limits in XML, JSON and embedded REST definitions.
+
+The package passed all 188 XSD compilations, 131 JSON Schema metaschema checks, 18 OpenAPI and Swagger document checks, and eight designated XML/JSON examples. The package manifest records build inputs and file checksums.
+
+Java XML validation. FAQ display date ranges and pet fee schedules each support 0 to 5,000 entries in XML and JSON in 2026A. All 188 included XSDs compile with Java 17 JAXP using default secure-processing limits and with libxml2. Both fields accept 5,000 entries and reject larger collections.
+
 ## Implementation resources
 
 Use the model documentation and the assigned schemas for the exact field names, types, and occurrences. The OpenTravel Alliance website provides specification and code-list downloads. Fields typed OTA_Code refer to the relevant descriptive or error-code table. Named CodeList enumerations are defined in the OTA 2.0 model and expressed in the published schemas.
 OpenTravel CodeList downloads: <https://opentravel.org/download-code-list/>
 
-Java XML validation. FAQ display date ranges and pet fee schedules each support 0 to 5,000 entries in XML and JSON in 2026A. All 188 included XSDs compile with Java 17 JAXP using default secure-processing limits and with libxml2. Both fields accept 5,000 entries and reject larger collections.
+Before adopting 2026A, review the known compatibility issues and validate your implementation payloads against the selected published schemas.
 
-## New tools
+## Tool changes
 
 The following tools accompany the 2026A release and support browsing published specifications, model authoring and development with coding agents.
 
@@ -119,7 +121,7 @@ The following tools accompany the 2026A release and support browsing published s
   Plugin and installation guide: <https://github.com/OpenTravel/opentravel-tools/tree/main/plugins/opentravel-object-model>
   Agent skills: <https://github.com/OpenTravel/opentravel-tools/tree/main/skills>
 
-- Tool changes. DEx is entering maintenance mode. The Explorer supports browsing published specifications and the Modeler preview supports local model authoring. Editors with access to the authored libraries can continue using existing DEx installations as a fallback during the transition, following the agreed issue-based contribution workflow. The complete authored model remains access-controlled pending a separate publication decision.
+- DEx is entering maintenance mode. The Explorer supports browsing published specifications and the Modeler preview supports local model authoring. Editors with access to the authored libraries can continue using existing DEx installations as a fallback during the transition, following the agreed issue-based contribution workflow. The complete authored model remains access-controlled pending a separate publication decision.
   DEx transition guidance: <https://github.com/OpenTravel/opentravel-tools/blob/main/apps/object-modeler/docs/dex-transition-pilot.md>
 
 The OpenTravel Tools code and documentation are distributed under Apache License 2.0, with attribution to inHotel (https://inhotel.io) for the contributed Explorer, Modeler and plugin software. The specifications and model data retain their applicable terms.
@@ -133,8 +135,4 @@ The OpenTravel Tools code and documentation are distributed under Apache License
 - Contribute to the tools. Developers are encouraged to submit pull requests with fixes, improvements, tests and documentation for the new tools in the OpenTravel Tools repository.
   Tooling pull requests: <https://github.com/OpenTravel/opentravel-tools/pulls>
 
-- Report issues with the 2026A release. For issues with the published specifications, schemas, API contracts, examples or release documentation, submit an issue to opentravel-specifications. For issues with the Explorer, Modeler, plugin, Agent Skills or other tooling, submit an issue to opentravel-tools. Include the affected release or tool version, the relevant file, object or operation, expected and actual behavior, and a reproducible example where possible.
-  Specification issues: <https://github.com/OpenTravel/opentravel-specifications/issues>
-  Tooling issues: <https://github.com/OpenTravel/opentravel-tools/issues>
-
-Before adopting 2026A, review the known compatibility issues and validate your implementation payloads against the selected published schemas.
+- Report issues with the 2026A release. Use [opentravel-specifications](https://github.com/OpenTravel/opentravel-specifications/issues) for issues with published specifications, schemas, API contracts, examples or release documentation, and [opentravel-tools](https://github.com/OpenTravel/opentravel-tools/issues) for issues with the Explorer, Modeler, plugin, Agent Skills or other tooling. Include the affected release or tool version, the relevant file, object or operation, expected and actual behavior, and a reproducible example where possible.
