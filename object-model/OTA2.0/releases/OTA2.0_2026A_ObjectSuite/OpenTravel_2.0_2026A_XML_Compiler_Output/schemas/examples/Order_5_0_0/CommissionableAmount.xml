@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="UTF-8"?><order-0500:CommissionableAmount xmlns:order-0500="http://www.opentravel.org/OTM/order/v5" taxInclusiveInd="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.opentravel.org/OTM/order/v5 ../../Order_5_0_0.xsd">
+    <order-0500:CurrencyAmountGroup currencyCode="USD" minorUnit="2">80000</order-0500:CurrencyAmountGroup>
+</order-0500:CommissionableAmount>

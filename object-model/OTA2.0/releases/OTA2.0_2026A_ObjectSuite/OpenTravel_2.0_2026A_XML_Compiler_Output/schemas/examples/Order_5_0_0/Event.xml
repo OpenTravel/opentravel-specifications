@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?><order-0500:Event xmlns:order-0500="http://www.opentravel.org/OTM/order/v5" authorizor="Example String Value" dateTime="2011-01-24T09:45:00-06:00" initiator="Example String Value" processor="Example String Value" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.opentravel.org/OTM/order/v5 ../../Order_5_0_0.xsd">
+    <order-0500:ActionRequest>
+        <order-0500:URI>Example String Value</order-0500:URI>
+        <order-0500:RequestID>Example String Value</order-0500:RequestID>
+        <order-0500:Description>Example String Value</order-0500:Description>
+    </order-0500:ActionRequest>
+    <order-0500:ResultingState>Order-Pending</order-0500:ResultingState>
+</order-0500:Event>

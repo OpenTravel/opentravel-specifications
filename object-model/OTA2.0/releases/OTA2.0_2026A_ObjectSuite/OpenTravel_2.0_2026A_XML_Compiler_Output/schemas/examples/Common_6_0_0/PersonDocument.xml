@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="UTF-8"?><ota2-0600:PersonDocument xmlns:ota2-0600="http://www.opentravel.org/OTM/Common/v6" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.opentravel.org/OTM/Common/v6 ../../Common_6_0_0.xsd">
+    <ota2-0600:DocType>NaturalizationCertificate</ota2-0600:DocType>
+</ota2-0600:PersonDocument>

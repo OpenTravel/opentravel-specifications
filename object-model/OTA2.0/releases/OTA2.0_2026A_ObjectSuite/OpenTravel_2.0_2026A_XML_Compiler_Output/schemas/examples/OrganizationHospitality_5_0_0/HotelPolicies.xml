@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="UTF-8"?><orghs-0500:HotelPolicies xmlns:orghs-0500="http://www.opentravel.org/OTM/organization/hospitality/v5" guaranteeRoomTypeViaCRCInd="true" guaranteeRoomTypeViaGDSInd="true" guaranteeRoomTypeViaPropertyInd="true" xmlns:ota2-0500="http://www.opentravel.org/OTM/Common/v5" xmlns:ota2-0501="http://www.opentravel.org/OTM/Common/v5_1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.opentravel.org/OTM/organization/hospitality/v5 ../../OrganizationHospitality_5_0_0.xsd">
+    <orghs-0500:HotelPolicy code="Example String Value" defaultValidBookingMinOffset="1234">
+        <ota2-0500:DateTimeSpanWindows>
+            <ota2-0500:TimeSpan end="2016-08-28T04:32:52Z" start="2016-08-22T19:32:52Z"/>
+        </ota2-0500:DateTimeSpanWindows>
+        <orghs-0500:DaysOfWeek>Monday</orghs-0500:DaysOfWeek>
+        <orghs-0500:HotelCancelPolicy cancelPolicyInd="true">
+            <ota2-0500:CancelPenalty numberOfNights="2345">
+                <ota2-0500:BasisType>Days</ota2-0500:BasisType>
+                <ota2-0500:DeadlineShared deadlineType="BeforeArrival"/>
+                <ota2-0500:AmountPercent amount="5000" currencyCode="USD" decimalPlaces="2" percent="5"/>
+                <ota2-0500:Description name="paragraph name" number="1234">
+                    <ota2-0500:Text language="en" textFormat="Sample Formatted text">Formatted text example.</ota2-0500:Text>
+                    <ota2-0500:Image colorSpace="Example String Value" dimensionCategory="Example String Value" format="2" objID="image_1" originalIndicatorInd="true" resolution="3456" sort="2345" version="Example String Value">
+                        <ota2-0500:Identifier organization="Acme" system="sysABC3344" url="http://www.w3.org/2001/XMLSchema">guid12345</ota2-0500:Identifier>
+                        <ota2-0500:ImageRef>image_1</ota2-0500:ImageRef>
+                        <ota2-0500:URL>http://www.OpenTravel.org/ns/OTA2/Common_v01_00</ota2-0500:URL>
+                        <ota2-0500:Details applicableEnd="2011-07-04" applicableStart="2011-01-24" author="Example String Value" copyrightEnd="2011-07-04T14:15:00+06:00" copyrightNotice="Example String Value" copyrightOwner="Example String Value" copyrightStart="2011-01-24T09:45:00-06:00" effectiveEnd="2011-01-24T09:45:00-06:00" effectiveStart="2011-12-05T06:00:00Z">Example String Value</ota2-0500:Details>
+                        <ota2-0500:MultimediaDescription caption="The Empire State Building at sunset." language="en" title="Example String Value">
+                            <ota2-0500:FormattedTextSubSection subCode="Example String Value" subSectionNumber="4567" subTitle="Example String Value"/>
+                        </ota2-0500:MultimediaDescription>
+                        <ota2-0500:DateTimeStamp create="2011-12-05T06:00:00Z" creatorID="c123456789" lastModifierID="m987654321" lastModify="2011-01-24T09:45:00-06:00" purge="2011-12-05">2011-07-04T14:15:00+06:00</ota2-0500:DateTimeStamp>
+                        <ota2-0500:Email defaultInd="true" remark="Example String Value" textFormat="Example String Value" validInd="true">
+                            <ota2-0500:Address>Example String Value</ota2-0500:Address>
+                            <ota2-0500:Type>Business</ota2-0500:Type>
+                            <ota2-0500:Privacy optInDate="2011-07-04T14:15:00+06:00" optInStatus="OptedIn" optOutDate="2011-12-05T06:00:00Z" shareMarketInd="Yes" shareSyncInd="No"/>
+                        </ota2-0500:Email>
+                        <ota2-0500:Dimensions area="3456" height="2345" length="4567" unitOfMeasureCode="2" width="1234"/>
+                        <ota2-0500:File name="Example String Value" originalName="Example String Value" size="1234"/>
+                        <ota2-0500:Geolocation altitude="Example String Value" altitudeUnitOfMeasure_Enum="Miles" formatURL="http://www.OpenTravel.org/ns/OTA2/Common_v01_00" latitude="Example String Value" longitude="Example String Value" mapURL="http://www.w3.org/2001/XMLSchema"/>
+                    </ota2-0500:Image>
+                    <ota2-0500:URL>http://www.w3.org/2001/XMLSchema</ota2-0500:URL>
+                    <ota2-0500:ParagraphListItem language="en" listItem="3456" text2="Formatted text example." textFormat="Sample Formatted text"/>
+                    <ota2-0500:DateTimeStamp create="2011-07-04T14:15:00+06:00" creatorID="c123456789" lastModifierID="m987654321" lastModify="2011-12-05T06:00:00Z" purge="2011-01-24">2011-01-24T09:45:00-06:00</ota2-0500:DateTimeStamp>
+                </ota2-0500:Description>
+            </ota2-0500:CancelPenalty>
+        </orghs-0500:HotelCancelPolicy>
+        <ota2-0501:GuaranteesAccepted addressReqInd="true" bookingSourceAllowedInd="true" corpDiscountNbrAllowedInd="true" interbankNbrReqInd="true" nameReqInd="true" noCardHolderInfoReqInd="true" phoneReqInd="true">
+            <ota2-0501:Type>Air travel card</ota2-0501:Type>
+            <ota2-0501:PaymentCardCode>VI</ota2-0501:PaymentCardCode>
+        </ota2-0501:GuaranteesAccepted>
+        <ota2-0501:PaymentsAccepted addressReqInd="true" bookingSourceAllowedInd="true" corpDiscountNbrAllowedInd="true" interbankNbrReqInd="true" nameReqInd="true" noCardHolderInfoReqInd="true" phoneReqInd="true">
+            <ota2-0501:Type>Airline payment card</ota2-0501:Type>
+            <ota2-0501:PaymentCardCode>UP</ota2-0501:PaymentCardCode>
+        </ota2-0501:PaymentsAccepted>
+        <orghs-0500:HotelPolicyInformation adultsOnlyInd="true" checkInTime="09:45:00-06:00" checkOutTime="14:15:00+06:00" couplesOnlyInd="true" defaultTaxServiceIncludedInd="true" kidsStayFreeInd="true" minGuestAge="4567" totalGuestCount="3456" usualStayFreeChildPerAdult="2345" usualStayFreeCutoffAge="1234">
+            <orghs-0500:MaxChildAge>4567</orghs-0500:MaxChildAge>
+            <ota2-0500:Description name="paragraph name" number="2345">
+                <ota2-0500:Text language="en" textFormat="Sample Formatted text">Formatted text example.</ota2-0500:Text>
+                <ota2-0500:Image colorSpace="Example String Value" dimensionCategory="Example String Value" format="2" objID="image_2" originalIndicatorInd="true" resolution="4567" sort="3456" version="Example String Value">
+                    <ota2-0500:Identifier organization="Acme" system="sysABC3344" url="http://www.OpenTravel.org/ns/OTA2/Common_v01_00">guid12345</ota2-0500:Identifier>
+                    <ota2-0500:ImageRef>image_2</ota2-0500:ImageRef>
+                    <ota2-0500:URL>http://www.w3.org/2001/XMLSchema</ota2-0500:URL>
+                    <ota2-0500:Details applicableEnd="2011-12-05" applicableStart="2011-07-04" author="Example String Value" copyrightEnd="2011-07-04T14:15:00+06:00" copyrightNotice="Example String Value" copyrightOwner="Example String Value" copyrightStart="2011-01-24T09:45:00-06:00" effectiveEnd="2011-01-24T09:45:00-06:00" effectiveStart="2011-12-05T06:00:00Z">Example String Value</ota2-0500:Details>
+                    <ota2-0500:MultimediaDescription caption="The Empire State Building at sunset." language="en" title="Example String Value">
+                        <ota2-0500:FormattedTextSubSection subCode="Example String Value" subSectionNumber="1234" subTitle="Example String Value"/>
+                    </ota2-0500:MultimediaDescription>
+                    <ota2-0500:DateTimeStamp create="2011-12-05T06:00:00Z" creatorID="c123456789" lastModifierID="m987654321" lastModify="2011-01-24T09:45:00-06:00" purge="2011-01-24">2011-07-04T14:15:00+06:00</ota2-0500:DateTimeStamp>
+                    <ota2-0500:Email defaultInd="true" remark="Example String Value" textFormat="Example String Value" validInd="true">
+                        <ota2-0500:Address>Example String Value</ota2-0500:Address>
+                        <ota2-0500:Type>Listserve</ota2-0500:Type>
+                        <ota2-0500:Privacy optInDate="2011-07-04T14:15:00+06:00" optInStatus="OptedOut" optOutDate="2011-12-05T06:00:00Z" shareMarketInd="Inherit" shareSyncInd="Yes"/>
+                    </ota2-0500:Email>
+                    <ota2-0500:Dimensions area="4567" height="3456" length="1234" unitOfMeasureCode="2" width="2345"/>
+                    <ota2-0500:File name="Example String Value" originalName="Example String Value" size="2345"/>
+                    <ota2-0500:Geolocation altitude="Example String Value" altitudeUnitOfMeasure_Enum="Kilometers" formatURL="http://www.w3.org/2001/XMLSchema" latitude="Example String Value" longitude="Example String Value" mapURL="http://www.OpenTravel.org/ns/OTA2/Common_v01_00"/>
+                </ota2-0500:Image>
+                <ota2-0500:URL>http://www.OpenTravel.org/ns/OTA2/Common_v01_00</ota2-0500:URL>
+                <ota2-0500:ParagraphListItem language="en" listItem="1234" text2="Formatted text example." textFormat="Sample Formatted text"/>
+                <ota2-0500:DateTimeStamp create="2011-07-04T14:15:00+06:00" creatorID="c123456789" lastModifierID="m987654321" lastModify="2011-12-05T06:00:00Z" purge="2011-07-04">2011-01-24T09:45:00-06:00</ota2-0500:DateTimeStamp>
+            </ota2-0500:Description>
+        </orghs-0500:HotelPolicyInformation>
+        <orghs-0500:TaxPolicies>
+            <orghs-0500:TaxPolicy nightsForTaxExemptionQuantity="2345" sequenceNbr="Example String Value" taxExcludedInd="true" taxableNightsQuantity="3456">
+                <ota2-0500:Amount description="Example String Value" percentage="10" quantity="4567" unitName="Example String Value" unitPrice="100.0000">
+                    <ota2-0500:Total currencyCode="USD" minorUnit="2">80000</ota2-0500:Total>
+                    <ota2-0500:ChargeUnit>Per unit</ota2-0500:ChargeUnit>
+                    <ota2-0500:ChargeFrequency>Per order</ota2-0500:ChargeFrequency>
+                </ota2-0500:Amount>
+                <orghs-0500:EffectiveExpire effective="2011-12-05" expire="2011-01-24" expireDateExclusiveInd="true"/>
+                <orghs-0500:TaxType_Enum/>
+                <ota2-0500:DateTimeSpanWindows>
+                    <ota2-0500:TimeSpan end="2016-08-28T04:32:52Z" start="2016-08-22T19:32:52Z"/>
+                </ota2-0500:DateTimeSpanWindows>
+                <ota2-0500:Description name="paragraph name" number="3456">
+                    <ota2-0500:Text language="en" textFormat="Sample Formatted text">Formatted text example.</ota2-0500:Text>
+                    <ota2-0500:Image colorSpace="Example String Value" dimensionCategory="Example String Value" format="2" objID="image_3" originalIndicatorInd="true" resolution="1234" sort="4567" version="Example String Value">
+                        <ota2-0500:Identifier organization="Acme" system="sysABC3344" url="http://www.w3.org/2001/XMLSchema">guid12345</ota2-0500:Identifier>
+                        <ota2-0500:ImageRef>image_3</ota2-0500:ImageRef>
+                        <ota2-0500:URL>http://www.OpenTravel.org/ns/OTA2/Common_v01_00</ota2-0500:URL>
+                        <ota2-0500:Details applicableEnd="2011-12-05" applicableStart="2011-07-04" author="Example String Value" copyrightEnd="2011-07-04T14:15:00+06:00" copyrightNotice="Example String Value" copyrightOwner="Example String Value" copyrightStart="2011-01-24T09:45:00-06:00" effectiveEnd="2011-01-24T09:45:00-06:00" effectiveStart="2011-12-05T06:00:00Z">Example String Value</ota2-0500:Details>
+                        <ota2-0500:MultimediaDescription caption="The Empire State Building at sunset." language="en" title="Example String Value">
+                            <ota2-0500:FormattedTextSubSection subCode="Example String Value" subSectionNumber="2345" subTitle="Example String Value"/>
+                        </ota2-0500:MultimediaDescription>
+                        <ota2-0500:DateTimeStamp create="2011-12-05T06:00:00Z" creatorID="c123456789" lastModifierID="m987654321" lastModify="2011-01-24T09:45:00-06:00" purge="2011-01-24">2011-07-04T14:15:00+06:00</ota2-0500:DateTimeStamp>
+                        <ota2-0500:Email defaultInd="true" remark="Example String Value" textFormat="Example String Value" validInd="true">
+                            <ota2-0500:Address>Example String Value</ota2-0500:Address>
+                            <ota2-0500:Type>Managing company</ota2-0500:Type>
+                            <ota2-0500:Privacy optInDate="2011-07-04T14:15:00+06:00" optInStatus="Unknown" optOutDate="2011-12-05T06:00:00Z" shareMarketInd="No" shareSyncInd="Inherit"/>
+                        </ota2-0500:Email>
+                        <ota2-0500:Dimensions area="1234" height="4567" length="2345" unitOfMeasureCode="2" width="3456"/>
+                        <ota2-0500:File name="Example String Value" originalName="Example String Value" size="3456"/>
+                        <ota2-0500:Geolocation altitude="Example String Value" altitudeUnitOfMeasure_Enum="Meters" formatURL="http://www.OpenTravel.org/ns/OTA2/Common_v01_00" latitude="Example String Value" longitude="Example String Value" mapURL="http://www.w3.org/2001/XMLSchema"/>
+                    </ota2-0500:Image>
+                    <ota2-0500:URL>http://www.w3.org/2001/XMLSchema</ota2-0500:URL>
+                    <ota2-0500:ParagraphListItem language="en" listItem="1234" text2="Formatted text example." textFormat="Sample Formatted text"/>
+                    <ota2-0500:DateTimeStamp create="2011-07-04T14:15:00+06:00" creatorID="c123456789" lastModifierID="m987654321" lastModify="2011-12-05T06:00:00Z" purge="2011-07-04">2011-01-24T09:45:00-06:00</ota2-0500:DateTimeStamp>
+                </ota2-0500:Description>
+            </orghs-0500:TaxPolicy>
+        </orghs-0500:TaxPolicies>
+        <orghs-0500:PetPolicies>
+            <orghs-0500:PetsAllowed_Enum>Pets allowed</orghs-0500:PetsAllowed_Enum>
+            <orghs-0500:PetPolicy maxPetQuantity="2345" refundableDepositInd="true" restrictionInd="true">
+                <orghs-0500:PetPolicy_Enum>All pets allowed</orghs-0500:PetPolicy_Enum>
+                <ota2-0500:UnitOfMeasure quantity="12">
+                    <ota2-0500:UnitOfMeasure_Enum>Millimeters</ota2-0500:UnitOfMeasure_Enum>
+                </ota2-0500:UnitOfMeasure>
+                <orghs-0500:NonRefundableFee currencyCode="USD" minorUnit="2">80000</orghs-0500:NonRefundableFee>
+                <orghs-0500:ChargeFrequency>Per tray</orghs-0500:ChargeFrequency>
+                <ota2-0500:Description name="paragraph name" number="4567">
+                    <ota2-0500:Text language="en" textFormat="Sample Formatted text">Formatted text example.</ota2-0500:Text>
+                    <ota2-0500:Image colorSpace="Example String Value" dimensionCategory="Example String Value" format="2" objID="image_4" originalIndicatorInd="true" resolution="2345" sort="1234" version="Example String Value">
+                        <ota2-0500:Identifier organization="Acme" system="sysABC3344" url="http://www.OpenTravel.org/ns/OTA2/Common_v01_00">guid12345</ota2-0500:Identifier>
+                        <ota2-0500:ImageRef>image_4</ota2-0500:ImageRef>
+                        <ota2-0500:URL>http://www.w3.org/2001/XMLSchema</ota2-0500:URL>
+                        <ota2-0500:Details applicableEnd="2011-01-24" applicableStart="2011-12-05" author="Example String Value" copyrightEnd="2011-07-04T14:15:00+06:00" copyrightNotice="Example String Value" copyrightOwner="Example String Value" copyrightStart="2011-01-24T09:45:00-06:00" effectiveEnd="2011-01-24T09:45:00-06:00" effectiveStart="2011-12-05T06:00:00Z">Example String Value</ota2-0500:Details>
+                        <ota2-0500:MultimediaDescription caption="The Empire State Building at sunset." language="en" title="Example String Value">
+                            <ota2-0500:FormattedTextSubSection subCode="Example String Value" subSectionNumber="3456" subTitle="Example String Value"/>
+                        </ota2-0500:MultimediaDescription>
+                        <ota2-0500:DateTimeStamp create="2011-12-05T06:00:00Z" creatorID="c123456789" lastModifierID="m987654321" lastModify="2011-01-24T09:45:00-06:00" purge="2011-07-04">2011-07-04T14:15:00+06:00</ota2-0500:DateTimeStamp>
+                        <ota2-0500:Email defaultInd="true" remark="Example String Value" textFormat="Example String Value" validInd="true">
+                            <ota2-0500:Address>Example String Value</ota2-0500:Address>
+                            <ota2-0500:Type>Personal</ota2-0500:Type>
+                            <ota2-0500:Privacy optInDate="2011-07-04T14:15:00+06:00" optInStatus="OptedIn" optOutDate="2011-12-05T06:00:00Z" shareMarketInd="Yes" shareSyncInd="No"/>
+                        </ota2-0500:Email>
+                        <ota2-0500:Dimensions area="2345" height="1234" length="3456" unitOfMeasureCode="2" width="4567"/>
+                        <ota2-0500:File name="Example String Value" originalName="Example String Value" size="4567"/>
+                        <ota2-0500:Geolocation altitude="Example String Value" altitudeUnitOfMeasure_Enum="Centimeters" formatURL="http://www.w3.org/2001/XMLSchema" latitude="Example String Value" longitude="Example String Value" mapURL="http://www.OpenTravel.org/ns/OTA2/Common_v01_00"/>
+                    </ota2-0500:Image>
+                    <ota2-0500:URL>http://www.OpenTravel.org/ns/OTA2/Common_v01_00</ota2-0500:URL>
+                    <ota2-0500:ParagraphListItem language="en" listItem="3456" text2="Formatted text example." textFormat="Sample Formatted text"/>
+                    <ota2-0500:DateTimeStamp create="2011-07-04T14:15:00+06:00" creatorID="c123456789" lastModifierID="m987654321" lastModify="2011-12-05T06:00:00Z" purge="2011-12-05">2011-01-24T09:45:00-06:00</ota2-0500:DateTimeStamp>
+                </ota2-0500:Description>
+            </orghs-0500:PetPolicy>
+        </orghs-0500:PetPolicies>
+        <orghs-0500:FeePolicies>
+            <orghs-0500:FeePolicy mandatoryInd="true" taxExcludedInd="true" taxableInd="true" type="Inclusive">
+                <ota2-0500:Price description="Example String Value" percentage="10" quantity="4567" unitName="Example String Value" unitPrice="100.0000">
+                    <ota2-0500:Total currencyCode="USD" minorUnit="2">80000</ota2-0500:Total>
+                    <ota2-0500:ChargeUnit>Per dozen</ota2-0500:ChargeUnit>
+                    <ota2-0500:ChargeFrequency>Per gallon</ota2-0500:ChargeFrequency>
+                </ota2-0500:Price>
+                <orghs-0500:FeeType>Adult rollaway fee</orghs-0500:FeeType>
+                <ota2-0500:Description name="paragraph name" number="1234">
+                    <ota2-0500:Text language="en" textFormat="Sample Formatted text">Formatted text example.</ota2-0500:Text>
+                    <ota2-0500:Image colorSpace="Example String Value" dimensionCategory="Example String Value" format="2" objID="image_5" originalIndicatorInd="true" resolution="3456" sort="2345" version="Example String Value">
+                        <ota2-0500:Identifier organization="Acme" system="sysABC3344" url="http://www.w3.org/2001/XMLSchema">guid12345</ota2-0500:Identifier>
+                        <ota2-0500:ImageRef>image_5</ota2-0500:ImageRef>
+                        <ota2-0500:URL>http://www.OpenTravel.org/ns/OTA2/Common_v01_00</ota2-0500:URL>
+                        <ota2-0500:Details applicableEnd="2011-07-04" applicableStart="2011-01-24" author="Example String Value" copyrightEnd="2011-07-04T14:15:00+06:00" copyrightNotice="Example String Value" copyrightOwner="Example String Value" copyrightStart="2011-01-24T09:45:00-06:00" effectiveEnd="2011-01-24T09:45:00-06:00" effectiveStart="2011-12-05T06:00:00Z">Example String Value</ota2-0500:Details>
+                        <ota2-0500:MultimediaDescription caption="The Empire State Building at sunset." language="en" title="Example String Value">
+                            <ota2-0500:FormattedTextSubSection subCode="Example String Value" subSectionNumber="4567" subTitle="Example String Value"/>
+                        </ota2-0500:MultimediaDescription>
+                        <ota2-0500:DateTimeStamp create="2011-12-05T06:00:00Z" creatorID="c123456789" lastModifierID="m987654321" lastModify="2011-01-24T09:45:00-06:00" purge="2011-12-05">2011-07-04T14:15:00+06:00</ota2-0500:DateTimeStamp>
+                        <ota2-0500:Email defaultInd="true" remark="Example String Value" textFormat="Example String Value" validInd="true">
+                            <ota2-0500:Address>Example String Value</ota2-0500:Address>
+                            <ota2-0500:Type>Property</ota2-0500:Type>
+                            <ota2-0500:Privacy optInDate="2011-07-04T14:15:00+06:00" optInStatus="OptedOut" optOutDate="2011-12-05T06:00:00Z" shareMarketInd="Inherit" shareSyncInd="Yes"/>
+                        </ota2-0500:Email>
+                        <ota2-0500:Dimensions area="3456" height="2345" length="4567" unitOfMeasureCode="2" width="1234"/>
+                        <ota2-0500:File name="Example String Value" originalName="Example String Value" size="1234"/>
+                        <ota2-0500:Geolocation altitude="Example String Value" altitudeUnitOfMeasure_Enum="Yards" formatURL="http://www.OpenTravel.org/ns/OTA2/Common_v01_00" latitude="Example String Value" longitude="Example String Value" mapURL="http://www.w3.org/2001/XMLSchema"/>
+                    </ota2-0500:Image>
+                    <ota2-0500:URL>http://www.w3.org/2001/XMLSchema</ota2-0500:URL>
+                    <ota2-0500:ParagraphListItem language="en" listItem="1234" text2="Formatted text example." textFormat="Sample Formatted text"/>
+                    <ota2-0500:DateTimeStamp create="2011-07-04T14:15:00+06:00" creatorID="c123456789" lastModifierID="m987654321" lastModify="2011-12-05T06:00:00Z" purge="2011-01-24">2011-01-24T09:45:00-06:00</ota2-0500:DateTimeStamp>
+                </ota2-0500:Description>
+                <ota2-0500:FeeDetailShared/>
+                <ota2-0500:DateTimeSpanWindows>
+                    <ota2-0500:TimeSpan end="2016-08-28T04:32:52Z" start="2016-08-22T19:32:52Z"/>
+                </ota2-0500:DateTimeSpanWindows>
+            </orghs-0500:FeePolicy>
+        </orghs-0500:FeePolicies>
+        <orghs-0500:RatePolicies>
+            <orghs-0500:RatePolicy corporateIdInd="true" minRoomNightCommittment="2345" subjectToChangeInd="true">
+                <orghs-0500:RatePlanType>Weekly</orghs-0500:RatePlanType>
+                <orghs-0500:GuestType>Contractor</orghs-0500:GuestType>
+                <orghs-0500:RateOfferType>Weekend</orghs-0500:RateOfferType>
+                <ota2-0500:Description name="paragraph name" number="2345">
+                    <ota2-0500:Text language="en" textFormat="Sample Formatted text">Formatted text example.</ota2-0500:Text>
+                    <ota2-0500:Image colorSpace="Example String Value" dimensionCategory="Example String Value" format="2" objID="image_6" originalIndicatorInd="true" resolution="4567" sort="3456" version="Example String Value">
+                        <ota2-0500:Identifier organization="Acme" system="sysABC3344" url="http://www.OpenTravel.org/ns/OTA2/Common_v01_00">guid12345</ota2-0500:Identifier>
+                        <ota2-0500:ImageRef>image_6</ota2-0500:ImageRef>
+                        <ota2-0500:URL>http://www.w3.org/2001/XMLSchema</ota2-0500:URL>
+                        <ota2-0500:Details applicableEnd="2011-12-05" applicableStart="2011-07-04" author="Example String Value" copyrightEnd="2011-07-04T14:15:00+06:00" copyrightNotice="Example String Value" copyrightOwner="Example String Value" copyrightStart="2011-01-24T09:45:00-06:00" effectiveEnd="2011-01-24T09:45:00-06:00" effectiveStart="2011-12-05T06:00:00Z">Example String Value</ota2-0500:Details>
+                        <ota2-0500:MultimediaDescription caption="The Empire State Building at sunset." language="en" title="Example String Value">
+                            <ota2-0500:FormattedTextSubSection subCode="Example String Value" subSectionNumber="1234" subTitle="Example String Value"/>
+                        </ota2-0500:MultimediaDescription>
+                        <ota2-0500:DateTimeStamp create="2011-12-05T06:00:00Z" creatorID="c123456789" lastModifierID="m987654321" lastModify="2011-01-24T09:45:00-06:00" purge="2011-01-24">2011-07-04T14:15:00+06:00</ota2-0500:DateTimeStamp>
+                        <ota2-0500:Email defaultInd="true" remark="Example String Value" textFormat="Example String Value" validInd="true">
+                            <ota2-0500:Address>Example String Value</ota2-0500:Address>
+                            <ota2-0500:Type>Reservation office</ota2-0500:Type>
+                            <ota2-0500:Privacy optInDate="2011-07-04T14:15:00+06:00" optInStatus="Unknown" optOutDate="2011-12-05T06:00:00Z" shareMarketInd="No" shareSyncInd="Inherit"/>
+                        </ota2-0500:Email>
+                        <ota2-0500:Dimensions area="4567" height="3456" length="1234" unitOfMeasureCode="2" width="2345"/>
+                        <ota2-0500:File name="Example String Value" originalName="Example String Value" size="2345"/>
+                        <ota2-0500:Geolocation altitude="Example String Value" altitudeUnitOfMeasure_Enum="Feet" formatURL="http://www.w3.org/2001/XMLSchema" latitude="Example String Value" longitude="Example String Value" mapURL="http://www.OpenTravel.org/ns/OTA2/Common_v01_00"/>
+                    </ota2-0500:Image>
+                    <ota2-0500:URL>http://www.OpenTravel.org/ns/OTA2/Common_v01_00</ota2-0500:URL>
+                    <ota2-0500:ParagraphListItem language="en" listItem="3456" text2="Formatted text example." textFormat="Sample Formatted text"/>
+                    <ota2-0500:DateTimeStamp create="2011-07-04T14:15:00+06:00" creatorID="c123456789" lastModifierID="m987654321" lastModify="2011-12-05T06:00:00Z" purge="2011-07-04">2011-01-24T09:45:00-06:00</ota2-0500:DateTimeStamp>
+                </ota2-0500:Description>
+                <orghs-0500:IdRequiredInd>true</orghs-0500:IdRequiredInd>
+            </orghs-0500:RatePolicy>
+        </orghs-0500:RatePolicies>
+        <orghs-0500:GroupPolicies maxNumberOfRooms="4567">
+            <orghs-0500:LocalDMCRole>Required</orghs-0500:LocalDMCRole>
+            <orghs-0500:GroupPolicy contractCurrency="USD" contractLanguage="???"/>
+        </orghs-0500:GroupPolicies>
+    </orghs-0500:HotelPolicy>
+</orghs-0500:HotelPolicies>

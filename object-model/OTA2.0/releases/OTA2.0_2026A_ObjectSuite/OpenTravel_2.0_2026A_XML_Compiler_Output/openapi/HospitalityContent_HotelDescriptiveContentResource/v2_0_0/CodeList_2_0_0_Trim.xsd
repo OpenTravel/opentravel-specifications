@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?><xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://www.opentravel.org/OTM/Common/v2" version="2.0.0" xmlns:ota2="http://www.opentravel.org/OTM/Common/v0" xmlns:ota2-0200="http://www.opentravel.org/OTM/Common/v2" xmlns:otm="http://www.OpenTravel.org/ns/OTA2/AppInfo_v01_00">
+    
+    <xsd:annotation>
+        <xsd:appinfo>
+            <otm:Library>
+                <otm:LibraryName>CodeList</otm:LibraryName>
+                <otm:LibraryVersion>2.0.0</otm:LibraryVersion>
+                <otm:LibraryStatus>FINAL</otm:LibraryStatus>
+                <otm:SourceFile>/CodeList_2_0_0.otm</otm:SourceFile>
+                <otm:CompilerVersion>5.0-SNAPSHOT</otm:CompilerVersion>
+                <otm:CompileDate>2026-12-21T18:01:27.787+01:00</otm:CompileDate>
+            </otm:Library>
+        </xsd:appinfo>
+    </xsd:annotation>
+    
+    <xsd:import namespace="http://www.opentravel.org/OTM/Common/v0" schemaLocation="built-ins/OTM_BuiltIns.xsd"/>
+    <xsd:import namespace="http://www.OpenTravel.org/ns/OTA2/AppInfo_v01_00" schemaLocation="built-ins/OTA2_AppInfo_v1.0.0.xsd"/>
+    
+    <xsd:simpleType name="UnitOfMeasure_Enum">
+        <xsd:annotation>
+            <xsd:documentation source="Description">The unit of measure in a code format. Refer to OpenTravel Code List Unit of Measure Code (UOM).</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="EnumerationClosed">UnitOfMeasure_Enum</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="Miles">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Same as UN/ECE 20 (statute mile) (mile) (SMI)</xsd:documentation>
+                </xsd:annotation>
+            </xsd:enumeration>
+            <xsd:enumeration value="Kilometers">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Same as UN/ECE 20 (kilometre) (km) (KMT)</xsd:documentation>
+                </xsd:annotation>
+            </xsd:enumeration>
+            <xsd:enumeration value="Meters">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Same as UN/ECE 20 (metre) (m) (MTR)</xsd:documentation>
+                </xsd:annotation>
+            </xsd:enumeration>
+            <xsd:enumeration value="Millimeters">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Same as UN/ECE 20 (millimetre) (mm) (MMT)</xsd:documentation>
+                </xsd:annotation>
+            </xsd:enumeration>
+            <xsd:enumeration value="Centimeters">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Same as UN/ECE 20 (centimetre) (cm) (CMT)</xsd:documentation>
+                </xsd:annotation>
+            </xsd:enumeration>
+            <xsd:enumeration value="Yards">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Same as UN/ECE 20 (yard) (yd) (YRD)</xsd:documentation>
+                </xsd:annotation>
+            </xsd:enumeration>
+            <xsd:enumeration value="Feet">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Same as UN/ECE 20 (foot) (ft) (FOT)</xsd:documentation>
+                </xsd:annotation>
+            </xsd:enumeration>
+            <xsd:enumeration value="Inches">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Same as UN/ECE 20 (inch) (in) (INH)</xsd:documentation>
+                </xsd:annotation>
+            </xsd:enumeration>
+            <xsd:enumeration value="Pixels">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Same as UN/ECE 20 (pixel: picture element) (E37)</xsd:documentation>
+                </xsd:annotation>
+            </xsd:enumeration>
+            <xsd:enumeration value="Block"/>
+            <xsd:enumeration value="Megabytes">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Same as UN/ECE 20 (megabyte) (MB) (4L)</xsd:documentation>
+                </xsd:annotation>
+            </xsd:enumeration>
+            <xsd:enumeration value="Gigabytes">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Same as UN/ECE 20 (gigabyte) (GB) (E34)</xsd:documentation>
+                </xsd:annotation>
+            </xsd:enumeration>
+            <xsd:enumeration value="Square feet">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Same as UN/ECE 20 (square foot) (ft2) (FTK)</xsd:documentation>
+                </xsd:annotation>
+            </xsd:enumeration>
+            <xsd:enumeration value="Square meters">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Same as UN/ECE 20 (square metre) (m2) (MTK)</xsd:documentation>
+                </xsd:annotation>
+            </xsd:enumeration>
+            <xsd:enumeration value="Pounds">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Same as UN/ECE 20 (pound) (lb) (LBR)</xsd:documentation>
+                </xsd:annotation>
+            </xsd:enumeration>
+            <xsd:enumeration value="Kilograms">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Same as UN/ECE 20 (kilogram (kg) (KGM)</xsd:documentation>
+                </xsd:annotation>
+            </xsd:enumeration>
+            <xsd:enumeration value="Square inch">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Same as UN/ECE 20 (square inch) (in2) (INK)</xsd:documentation>
+                </xsd:annotation>
+            </xsd:enumeration>
+            <xsd:enumeration value="Square yard">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Same as UN/ECE 20 (square yard) (yd2) (YDK)</xsd:documentation>
+                </xsd:annotation>
+            </xsd:enumeration>
+            <xsd:enumeration value="Acre">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Same as UN/ECE 20 (acre) (acre) (ACR)</xsd:documentation>
+                </xsd:annotation>
+            </xsd:enumeration>
+            <xsd:enumeration value="Square millimeter">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Sames as UN/ECE 20 (square millimetre) (mm2)(MMK)</xsd:documentation>
+                </xsd:annotation>
+            </xsd:enumeration>
+            <xsd:enumeration value="Square centimeter">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Same as UN/ECE 20 (square centimetre (cm2) (CMK)</xsd:documentation>
+                </xsd:annotation>
+            </xsd:enumeration>
+            <xsd:enumeration value="Hectare">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Same as UN/ECE 20 (hectare) (ha) (HAR)</xsd:documentation>
+                </xsd:annotation>
+            </xsd:enumeration>
+            <xsd:enumeration value="Ounce">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Same as UN/ECE 20 (ounce) (oz) (ONZ)</xsd:documentation>
+                </xsd:annotation>
+            </xsd:enumeration>
+            <xsd:enumeration value="Gram">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Same as UN/ECE 20 (gram) (g) (GRM)</xsd:documentation>
+                </xsd:annotation>
+            </xsd:enumeration>
+            <xsd:enumeration value="Gallons"/>
+            <xsd:enumeration value="Liters"/>
+            <xsd:enumeration value="Kilowatts"/>
+            <xsd:enumeration value="Cubic meters"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    
+</xsd:schema>
