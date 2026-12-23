@@ -1,0 +1,421 @@
+<?xml version="1.0" encoding="UTF-8"?><xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://www.opentravel.org/OTM/Common/v5" version="5.0.0" xmlns:ota2="http://www.opentravel.org/OTM/Common/v0" xmlns:ota2-0500="http://www.opentravel.org/OTM/Common/v5" xmlns:otm="http://www.OpenTravel.org/ns/OTA2/AppInfo_v01_00">
+    
+    <xsd:annotation>
+        <xsd:appinfo>
+            <otm:Library>
+                <otm:LibraryName>CodeList</otm:LibraryName>
+                <otm:LibraryVersion>5.0.0</otm:LibraryVersion>
+                <otm:LibraryStatus>FINAL</otm:LibraryStatus>
+                <otm:SourceFile>/CodeList_5_0_0.otm</otm:SourceFile>
+                <otm:CompilerVersion>5.0-SNAPSHOT</otm:CompilerVersion>
+                <otm:CompileDate>2026-12-21T18:01:27.817+01:00</otm:CompileDate>
+            </otm:Library>
+        </xsd:appinfo>
+    </xsd:annotation>
+    
+    <xsd:import namespace="http://www.opentravel.org/OTM/Common/v0" schemaLocation="built-ins/OTM_BuiltIns.xsd"/>
+    <xsd:import namespace="http://www.OpenTravel.org/ns/OTA2/AppInfo_v01_00" schemaLocation="built-ins/OTA2_AppInfo_v1.0.0.xsd"/>
+    
+    <xsd:complexType name="DisabilityFeature_Enum">
+        <xsd:annotation>
+            <xsd:documentation source="Description">Specifies information about a facility, amenity or service that is relevant to people with a disability.</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="EnumerationOpen">DisabilityFeature_Enum</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:simpleContent>
+            <xsd:extension base="ota2-0500:DisabilityFeature_Enum_Base">
+                <xsd:attribute name="extension" type="ota2:String_EnumExtension"/>
+            </xsd:extension>
+        </xsd:simpleContent>
+    </xsd:complexType>
+    
+    <xsd:simpleType name="DisabilityFeature_Enum_Base">
+        <xsd:annotation>
+            <xsd:documentation source="Description">Specifies information about a facility, amenity or service that is relevant to people with a disability.</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="EnumerationOpen">DisabilityFeature_Enum</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="Accessibility to goods and services"/>
+            <xsd:enumeration value="Accessible baths"/>
+            <xsd:enumeration value="Accessible entrance"/>
+            <xsd:enumeration value="Accessible parking"/>
+            <xsd:enumeration value="Accessible platform lifts available"/>
+            <xsd:enumeration value="Accessible rooms"/>
+            <xsd:enumeration value="Accessible self parking available"/>
+            <xsd:enumeration value="Accessible van parking"/>
+            <xsd:enumeration value="Accommodations have bath in bedroom"/>
+            <xsd:enumeration value="Adapted room doors"/>
+            <xsd:enumeration value="Adjustable height hand-held shower wand"/>
+            <xsd:enumeration value="Americans with Disabilities Act (ADA) compliance"/>
+            <xsd:enumeration value="Assistive listening devices for meetings upon request"/>
+            <xsd:enumeration value="Audible emergency alarm for sight impaired guest"/>
+            <xsd:enumeration value="Bathroom doors in inches"/>
+            <xsd:enumeration value="Bathroom doors open outwards"/>
+            <xsd:enumeration value="Bathroom vanity in guest rooms for wheelchair user's height"/>
+            <xsd:enumeration value="Bathtub grab bars"/>
+            <xsd:enumeration value="Bathtub seat"/>
+            <xsd:enumeration value="Bed types of wheelchair accessible rooms"/>
+            <xsd:enumeration value="Bedroom wheelchair access"/>
+            <xsd:enumeration value="Benches in locker rooms."/>
+            <xsd:enumeration value="Braille signage provided"/>
+            <xsd:enumeration value="Braille/large print literature"/>
+            <xsd:enumeration value="Business center"/>
+            <xsd:enumeration value="Closed caption TV"/>
+            <xsd:enumeration value="Closet rods in guest rooms for disabled person height"/>
+            <xsd:enumeration value="Complementary accessible transportation with advanced notice"/>
+            <xsd:enumeration value="Complies with Local/State/Federal laws for disabled"/>
+            <xsd:enumeration value="Concierge desk is wheelchair accessible"/>
+            <xsd:enumeration value="Describe in detail how your kitchen is accessible.">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">Include special appliances, lowered cabinets, where dishes are kept, are upper cabinets usable.</xsd:documentation>
+                </xsd:annotation>
+            </xsd:enumeration>
+            <xsd:enumeration value="Does hotel have accessible parking?"/>
+            <xsd:enumeration value="Door width in inches"/>
+            <xsd:enumeration value="Drinking fountains accessible"/>
+            <xsd:enumeration value="Elevator access to all levels"/>
+            <xsd:enumeration value="Elevator near accessible rooms"/>
+            <xsd:enumeration value="Elevators equipped for accessibility"/>
+            <xsd:enumeration value="Elevators have Braille Instructions"/>
+            <xsd:enumeration value="Emergency cord/button system in bathroom"/>
+            <xsd:enumeration value="Emergency cord/button system in bedroom"/>
+            <xsd:enumeration value="Emergency exit signs in Braille"/>
+            <xsd:enumeration value="Emergency info in Braille"/>
+            <xsd:enumeration value="Emergency instructions in pictorial form"/>
+            <xsd:enumeration value="Emergeny procedures for people with disabilites"/>
+            <xsd:enumeration value="Exercise facility is wheelchair accessible"/>
+            <xsd:enumeration value="Facilities for people with hearing impairment only"/>
+            <xsd:enumeration value="Facilities for people with vision impairment only"/>
+            <xsd:enumeration value="Feather free bedding/pillows available"/>
+            <xsd:enumeration value="Flashing door knocker available"/>
+            <xsd:enumeration value="Flat terrain between parking and entrance"/>
+            <xsd:enumeration value="Food service lines accessible"/>
+            <xsd:enumeration value="Grab bars in bathroom"/>
+            <xsd:enumeration value="Guest rooms and access routes are accessible"/>
+            <xsd:enumeration value="Hearing impaired services"/>
+            <xsd:enumeration value="Hearing induction loop system installed"/>
+            <xsd:enumeration value="Height from ground of deadbolt in guest room"/>
+            <xsd:enumeration value="Height from ground of elevator external buttons"/>
+            <xsd:enumeration value="Height from ground of elevator internal buttons"/>
+            <xsd:enumeration value="Height from ground of elevator internal handrails"/>
+            <xsd:enumeration value="Height from ground of guest bed including mattress"/>
+            <xsd:enumeration value="Height from ground of thermostat in guest room"/>
+            <xsd:enumeration value="Height from ground to light switches in bathroom"/>
+            <xsd:enumeration value="Height from ground to light switches in guest room"/>
+            <xsd:enumeration value="Height from ground to peephole in guest room door"/>
+            <xsd:enumeration value="Height of bathroom basin"/>
+            <xsd:enumeration value="Height of bathroom toilet seat"/>
+            <xsd:enumeration value="Height of controls at highest operable part for bath"/>
+            <xsd:enumeration value="Height of controls at highest operable part for roll-in shower"/>
+            <xsd:enumeration value="Height of deadbolt in guest room (in feet)"/>
+            <xsd:enumeration value="Height of deadbolt in guest room (in Inches)"/>
+            <xsd:enumeration value="Height of light switches in guest rooms (feet)"/>
+            <xsd:enumeration value="Height of light switches in guest rooms (inches)"/>
+            <xsd:enumeration value="Height of non-slip handrails adjacent to bath"/>
+            <xsd:enumeration value="Height of non-slip handrails adjacent to bathroom toilet"/>
+            <xsd:enumeration value="Height of non-slip handrails in shower area"/>
+            <xsd:enumeration value="Height of peephole in guest room (in feet)"/>
+            <xsd:enumeration value="Height of peephole in guest room (in inches)"/>
+            <xsd:enumeration value="Height of thermostat in guest room (in feet)"/>
+            <xsd:enumeration value="Height of thermostat in guest room (in inches)"/>
+            <xsd:enumeration value="Hotel entrance is accessible"/>
+            <xsd:enumeration value="Hotel restaurant is wheelchair accessible"/>
+            <xsd:enumeration value="Impairment aids available"/>
+            <xsd:enumeration value="Length/depth of clear floor space in front of bath"/>
+            <xsd:enumeration value="Length/depth of clear floor space in front of guest bathroom toilet"/>
+            <xsd:enumeration value="Lever handles on guest room doors"/>
+            <xsd:enumeration value="Light switches in guest rooms for wheelchair user's height"/>
+            <xsd:enumeration value="List available room types for disabled persons- 8 fields"/>
+            <xsd:enumeration value="Locker rooms accessible"/>
+            <xsd:enumeration value="Lower level seating required"/>
+            <xsd:enumeration value="Lowered electrical outlets"/>
+            <xsd:enumeration value="Lowered night guards on guest room doors"/>
+            <xsd:enumeration value="Number of accessible meeting rooms"/>
+            <xsd:enumeration value="Number of accessible rooms with standard tub"/>
+            <xsd:enumeration value="Number of each room type equipped for disabled persons- 8 fields"/>
+            <xsd:enumeration value="Number of roll-in showers available"/>
+            <xsd:enumeration value="Number of rooms with Braille"/>
+            <xsd:enumeration value="Number of rooms with wheelchair accessible showers"/>
+            <xsd:enumeration value="Number of wheelchair accessible rooms"/>
+            <xsd:enumeration value="Other services for persons with disabilities"/>
+            <xsd:enumeration value="Passenger has meet and assist requirement"/>
+            <xsd:enumeration value="Passenger has oxygen equipment"/>
+            <xsd:enumeration value="Pool is wheelchair accessible"/>
+            <xsd:enumeration value="Portable bathtub seats"/>
+            <xsd:enumeration value="Public areas wheelchair accessible"/>
+            <xsd:enumeration value="Public telephones accessible"/>
+            <xsd:enumeration value="Raised toilet seat with grab bars"/>
+            <xsd:enumeration value="Ramp access"/>
+            <xsd:enumeration value="Registration desk is wheelchair accessible"/>
+            <xsd:enumeration value="Restaurant/bar menus available in 14pt print"/>
+            <xsd:enumeration value="Restaurant/bar menus available in Braille"/>
+            <xsd:enumeration value="Restroom facilities accessible"/>
+            <xsd:enumeration value="Roll-in shower area with bathroom seat"/>
+            <xsd:enumeration value="Roll-in shower available"/>
+            <xsd:enumeration value="Route from accessible public entrance to business center is accessible"/>
+            <xsd:enumeration value="Route from accessible public entrance to exercise facility is accessible"/>
+            <xsd:enumeration value="Route from accessible public entrance to meeting rooms is accessible"/>
+            <xsd:enumeration value="Route from accessible public entrance to pool is accessible"/>
+            <xsd:enumeration value="Route from accessible public entrance to registration area is accessible"/>
+            <xsd:enumeration value="Route from accessible public entrance to restaurant is accessible"/>
+            <xsd:enumeration value="Route from accessible public entrance to spa is accessible"/>
+            <xsd:enumeration value="Safety bars in shower"/>
+            <xsd:enumeration value="Sales and service counters accessible"/>
+            <xsd:enumeration value="Service animals allowed on property for people with disabilities">
+                <xsd:annotation>
+                    <xsd:documentation source="Description">An animal that is individually trained to do work or perform tasks for a person with a disability.</xsd:documentation>
+                </xsd:annotation>
+            </xsd:enumeration>
+            <xsd:enumeration value="Service dogs allowed"/>
+            <xsd:enumeration value="Special needs menus"/>
+            <xsd:enumeration value="Staff proficient in sign language"/>
+            <xsd:enumeration value="Staff trained in service to disabled guests"/>
+            <xsd:enumeration value="Steps/staircases have color markings"/>
+            <xsd:enumeration value="Steps/staircases have handrails"/>
+            <xsd:enumeration value="Subtitles/closed captions available on TV"/>
+            <xsd:enumeration value="Tactile/14pt print signage throughout hotel"/>
+            <xsd:enumeration value="Telephone for hearing impaired"/>
+            <xsd:enumeration value="Television amplifier"/>
+            <xsd:enumeration value="Toilet seat in guest rooms for disabled person"/>
+            <xsd:enumeration value="TTY/TTD compatible"/>
+            <xsd:enumeration value="Valet parking accepts and parks vehicles outfitted for wheelchair users"/>
+            <xsd:enumeration value="Van accessible parking in self parking"/>
+            <xsd:enumeration value="Viabrating alarm available"/>
+            <xsd:enumeration value="Vibrating pillows available"/>
+            <xsd:enumeration value="Visual emergency alarm for hearing impaired guest"/>
+            <xsd:enumeration value="Walk-in shower"/>
+            <xsd:enumeration value="What room types have wheel-in showers? (free form stringbox)"/>
+            <xsd:enumeration value="Wheelchair accessible elevators"/>
+            <xsd:enumeration value="Wheelchair lift required"/>
+            <xsd:enumeration value="Wheelchair, passenger has own chair, buses"/>
+            <xsd:enumeration value="Wheelchair, passenger has own chair, trains"/>
+            <xsd:enumeration value="Wheelchair, passenger requires station wheelchair"/>
+            <xsd:enumeration value="Wheelchairs available"/>
+            <xsd:enumeration value="Width/diameter of wheelchair turning space in bedroom"/>
+            <xsd:enumeration value="Which floors have accessible rooms"/>
+            <xsd:enumeration value="Wide corridors"/>
+            <xsd:enumeration value="Wide entrance"/>
+            <xsd:enumeration value="Wide restaurant entrance"/>
+            <xsd:enumeration value="Width/diameter of clear floor space at main hotel entrance"/>
+            <xsd:enumeration value="Width/diameter of clear floor space at main restaurant entrance"/>
+            <xsd:enumeration value="Width/diameter of clear floor space in front of bath"/>
+            <xsd:enumeration value="Width/diameter of clear floor space in front of guest bathroom toilet"/>
+            <xsd:enumeration value="Width/diameter of clear opening space at bathroom door"/>
+            <xsd:enumeration value="Width/diameter of clear opening space at bedroom door"/>
+            <xsd:enumeration value="Width/diameter of elevator clear door opening space"/>
+            <xsd:enumeration value="Width/diameter of main corridors"/>
+            <xsd:enumeration value="Width/diameter of wheelchair turning space in bathroom"/>
+            <xsd:enumeration value="Width/diameter of wheelchair turning space in lobby/reception area"/>
+            <xsd:enumeration value="Fully automatic main entrance door"/>
+            <xsd:enumeration value="Accessible rooms can be guaranteed based on availability"/>
+            <xsd:enumeration value="Wheelchair accessible suites"/>
+            <xsd:enumeration value="Blind/low vision accessible rooms"/>
+            <xsd:enumeration value="Deaf/hard of hearing accessible rooms"/>
+            <xsd:enumeration value="Loud doorbell for hearing impared guests"/>
+            <xsd:enumeration value="Public restrooms wheelchair accessible"/>
+            <xsd:enumeration value="Bed crane/lift"/>
+            <xsd:enumeration value="Height of soap dispenser in shower"/>
+            <xsd:enumeration value="Soap dispensers in restrooms accessible"/>
+            <xsd:enumeration value="Public area restrooms accessible"/>
+            <xsd:enumeration value="Safety bed rails available"/>
+            <xsd:enumeration value="Other_"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    
+    <xsd:complexType name="ChargeUnit_Enum">
+        <xsd:annotation>
+            <xsd:documentation source="Description">Source: Charge Type (CHG) OpenTravel codelist.</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="EnumerationOpen">ChargeUnit_Enum</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:simpleContent>
+            <xsd:extension base="ota2-0500:ChargeUnit_Enum_Base">
+                <xsd:attribute name="extension" type="ota2:String_EnumExtension"/>
+            </xsd:extension>
+        </xsd:simpleContent>
+    </xsd:complexType>
+    
+    <xsd:simpleType name="ChargeUnit_Enum_Base">
+        <xsd:annotation>
+            <xsd:documentation source="Description">Source: Charge Type (CHG) OpenTravel codelist.</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="EnumerationOpen">ChargeUnit_Enum</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="Per unit"/>
+            <xsd:enumeration value="Per order"/>
+            <xsd:enumeration value="Per tray"/>
+            <xsd:enumeration value="Per dozen"/>
+            <xsd:enumeration value="Per gallon"/>
+            <xsd:enumeration value="Round trip"/>
+            <xsd:enumeration value="Per room"/>
+            <xsd:enumeration value="Per item"/>
+            <xsd:enumeration value="Per rental"/>
+            <xsd:enumeration value="Per person per night"/>
+            <xsd:enumeration value="Per person per stay"/>
+            <xsd:enumeration value="Per room per night"/>
+            <xsd:enumeration value="Per room per stay"/>
+            <xsd:enumeration value="Weekly"/>
+            <xsd:enumeration value="Per occurance"/>
+            <xsd:enumeration value="Half day"/>
+            <xsd:enumeration value="Hourly"/>
+            <xsd:enumeration value="Daily"/>
+            <xsd:enumeration value="Per function"/>
+            <xsd:enumeration value="Per minute"/>
+            <xsd:enumeration value="First use"/>
+            <xsd:enumeration value="Per person"/>
+            <xsd:enumeration value="Unit"/>
+            <xsd:enumeration value="Tray"/>
+            <xsd:enumeration value="Stay"/>
+            <xsd:enumeration value="Room"/>
+            <xsd:enumeration value="Reservation/Booking"/>
+            <xsd:enumeration value="Rental"/>
+            <xsd:enumeration value="OverMinuteCharge"/>
+            <xsd:enumeration value="Order"/>
+            <xsd:enumeration value="OneWay"/>
+            <xsd:enumeration value="OneTimeUse"/>
+            <xsd:enumeration value="MinimumCharge"/>
+            <xsd:enumeration value="MaximumCharge"/>
+            <xsd:enumeration value="Item"/>
+            <xsd:enumeration value="Gallon"/>
+            <xsd:enumeration value="Complimentary"/>
+            <xsd:enumeration value="AdditionsPerStay"/>
+            <xsd:enumeration value="Monthly"/>
+            <xsd:enumeration value="Other_"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    
+    <xsd:complexType name="GuestReviewsRatingCategory_Enum">
+        <xsd:annotation>
+            <xsd:documentation source="Description">A list of guest review categories.</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="EnumerationOpen">GuestReviewsRatingCategory_Enum</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:simpleContent>
+            <xsd:extension base="ota2-0500:GuestReviewsRatingCategory_Enum_Base">
+                <xsd:attribute name="extension" type="ota2:String_EnumExtension"/>
+            </xsd:extension>
+        </xsd:simpleContent>
+    </xsd:complexType>
+    
+    <xsd:simpleType name="GuestReviewsRatingCategory_Enum_Base">
+        <xsd:annotation>
+            <xsd:documentation source="Description">A list of guest review categories.</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="EnumerationOpen">GuestReviewsRatingCategory_Enum</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="Overall"/>
+            <xsd:enumeration value="Amenities"/>
+            <xsd:enumeration value="Breakfast"/>
+            <xsd:enumeration value="Cleanliness"/>
+            <xsd:enumeration value="Food quality"/>
+            <xsd:enumeration value="Location"/>
+            <xsd:enumeration value="Room"/>
+            <xsd:enumeration value="Room noise level"/>
+            <xsd:enumeration value="Service"/>
+            <xsd:enumeration value="Staff professionalism"/>
+            <xsd:enumeration value="Swimming pool"/>
+            <xsd:enumeration value="Value for money"/>
+            <xsd:enumeration value="Vibe"/>
+            <xsd:enumeration value="WiFi connectivity"/>
+            <xsd:enumeration value="Accessibility"/>
+            <xsd:enumeration value="Activities/recreational facilities"/>
+            <xsd:enumeration value="Dining experience"/>
+            <xsd:enumeration value="Facilities"/>
+            <xsd:enumeration value="Fitness Center"/>
+            <xsd:enumeration value="Health and safety"/>
+            <xsd:enumeration value="Laundry service"/>
+            <xsd:enumeration value="Meeting &amp; events facilities"/>
+            <xsd:enumeration value="Parking facility"/>
+            <xsd:enumeration value="Property security"/>
+            <xsd:enumeration value="Spa"/>
+            <xsd:enumeration value="Sustainability/eco-friendly practices"/>
+            <xsd:enumeration value="Transportation service"/>
+            <xsd:enumeration value="View from room"/>
+            <xsd:enumeration value="Wedding"/>
+            <xsd:enumeration value="Other_"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    
+    <xsd:complexType name="UnitConfigurationType_Enum">
+        <xsd:annotation>
+            <xsd:documentation source="Description">Specifies the rooms contained in a larger unit.</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="EnumerationOpen">UnitConfigurationType_Enum</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:simpleContent>
+            <xsd:extension base="ota2-0500:UnitConfigurationType_Enum_Base">
+                <xsd:attribute name="extension" type="ota2:String_EnumExtension"/>
+            </xsd:extension>
+        </xsd:simpleContent>
+    </xsd:complexType>
+    
+    <xsd:simpleType name="UnitConfigurationType_Enum_Base">
+        <xsd:annotation>
+            <xsd:documentation source="Description">Specifies the rooms contained in a larger unit.</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="EnumerationOpen">UnitConfigurationType_Enum</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="Bedroom"/>
+            <xsd:enumeration value="Bathroom"/>
+            <xsd:enumeration value="Family room"/>
+            <xsd:enumeration value="Other_"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    
+    <xsd:complexType name="DressCode_Enum">
+        <xsd:annotation>
+            <xsd:documentation source="Description">Specifies appropriate attire.</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="EnumerationOpen">DressCode_Enum</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:simpleContent>
+            <xsd:extension base="ota2-0500:DressCode_Enum_Base">
+                <xsd:attribute name="extension" type="ota2:String_EnumExtension"/>
+            </xsd:extension>
+        </xsd:simpleContent>
+    </xsd:complexType>
+    
+    <xsd:simpleType name="DressCode_Enum_Base">
+        <xsd:annotation>
+            <xsd:documentation source="Description">Specifies appropriate attire.</xsd:documentation>
+            <xsd:appinfo>
+                <otm:OTA2Entity type="EnumerationOpen">DressCode_Enum</otm:OTA2Entity>
+            </xsd:appinfo>
+        </xsd:annotation>
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="Business casual"/>
+            <xsd:enumeration value="Casual"/>
+            <xsd:enumeration value="Collared shirts required"/>
+            <xsd:enumeration value="Dress jeans"/>
+            <xsd:enumeration value="Formal"/>
+            <xsd:enumeration value="Jacket"/>
+            <xsd:enumeration value="Jacket and tie required"/>
+            <xsd:enumeration value="No bathing suits"/>
+            <xsd:enumeration value="No open-toed shoes"/>
+            <xsd:enumeration value="No jeans"/>
+            <xsd:enumeration value="No ripped/torn jeans"/>
+            <xsd:enumeration value="No sneakers"/>
+            <xsd:enumeration value="No vests"/>
+            <xsd:enumeration value="Shoes required"/>
+            <xsd:enumeration value="Shirts required"/>
+            <xsd:enumeration value="Slacks required"/>
+            <xsd:enumeration value="Smart casual"/>
+            <xsd:enumeration value="Resort casual"/>
+            <xsd:enumeration value="Other_"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    
+</xsd:schema>

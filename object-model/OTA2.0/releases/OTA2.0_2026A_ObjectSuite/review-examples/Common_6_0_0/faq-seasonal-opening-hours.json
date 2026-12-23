@@ -1,0 +1,19 @@
+{
+  "@type": "FAQ",
+  "locale": "en-US",
+  "FAQ_Detail": {
+    "@type": "FAQ_Detail",
+    "Question": "When is the rooftop terrace open?",
+    "Answer": "The terrace is open from 8 a.m. to 8 p.m. during the summer season.",
+    "DisplayDateRange": [
+      {
+        "start": "2027-06-01T08:00:00Z",
+        "end": "2027-08-31T20:00:00Z"
+      },
+      {
+        "start": "2028-06-01T08:00:00Z",
+        "end": "2028-08-31T20:00:00Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,450 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "title": "CodeList",
+  "x-otm-library": {
+    "LibraryName": "CodeList",
+    "LibraryVersion": "5.0.0",
+    "LibraryStatus": "FINAL",
+    "SourceFile": "/CodeList_5_0_0.otm",
+    "CompilerVersion": "5.0-SNAPSHOT",
+    "CompileDate": "2026-12-21T18:01:28.100+0100"
+  },
+  "definitions": {
+    "DisabilityFeature_Enum": {
+      "x-otm-entity": {
+        "EntityType": "EnumerationOpen",
+        "EntityName": "DisabilityFeature_Enum"
+      },
+      "description": "Specifies information about a facility, amenity or service that is relevant to people with a disability.",
+      "properties": {
+        "value": {
+          "$ref": "#/definitions/DisabilityFeature_Enum_Base"
+        },
+        "extension": {
+          "type": "string",
+          "maxLength": 128,
+          "minLength": 1
+        }
+      }
+    },
+    "DisabilityFeature_Enum_Base": {
+      "x-otm-entity": {
+        "EntityType": "EnumerationOpen",
+        "EntityName": "DisabilityFeature_Enum"
+      },
+      "description": "Specifies information about a facility, amenity or service that is relevant to people with a disability.",
+      "type": "string",
+      "enum": [
+        "Accessibility to goods and services",
+        "Accessible baths",
+        "Accessible entrance",
+        "Accessible parking",
+        "Accessible platform lifts available",
+        "Accessible rooms",
+        "Accessible self parking available",
+        "Accessible van parking",
+        "Accommodations have bath in bedroom",
+        "Adapted room doors",
+        "Adjustable height hand-held shower wand",
+        "Americans with Disabilities Act (ADA) compliance",
+        "Assistive listening devices for meetings upon request",
+        "Audible emergency alarm for sight impaired guest",
+        "Bathroom doors in inches",
+        "Bathroom doors open outwards",
+        "Bathroom vanity in guest rooms for wheelchair user\u0027s height",
+        "Bathtub grab bars",
+        "Bathtub seat",
+        "Bed types of wheelchair accessible rooms",
+        "Bedroom wheelchair access",
+        "Benches in locker rooms.",
+        "Braille signage provided",
+        "Braille/large print literature",
+        "Business center",
+        "Closed caption TV",
+        "Closet rods in guest rooms for disabled person height",
+        "Complementary accessible transportation with advanced notice",
+        "Complies with Local/State/Federal laws for disabled",
+        "Concierge desk is wheelchair accessible",
+        "Describe in detail how your kitchen is accessible.",
+        "Does hotel have accessible parking?",
+        "Door width in inches",
+        "Drinking fountains accessible",
+        "Elevator access to all levels",
+        "Elevator near accessible rooms",
+        "Elevators equipped for accessibility",
+        "Elevators have Braille Instructions",
+        "Emergency cord/button system in bathroom",
+        "Emergency cord/button system in bedroom",
+        "Emergency exit signs in Braille",
+        "Emergency info in Braille",
+        "Emergency instructions in pictorial form",
+        "Emergeny procedures for people with disabilites",
+        "Exercise facility is wheelchair accessible",
+        "Facilities for people with hearing impairment only",
+        "Facilities for people with vision impairment only",
+        "Feather free bedding/pillows available",
+        "Flashing door knocker available",
+        "Flat terrain between parking and entrance",
+        "Food service lines accessible",
+        "Grab bars in bathroom",
+        "Guest rooms and access routes are accessible",
+        "Hearing impaired services",
+        "Hearing induction loop system installed",
+        "Height from ground of deadbolt in guest room",
+        "Height from ground of elevator external buttons",
+        "Height from ground of elevator internal buttons",
+        "Height from ground of elevator internal handrails",
+        "Height from ground of guest bed including mattress",
+        "Height from ground of thermostat in guest room",
+        "Height from ground to light switches in bathroom",
+        "Height from ground to light switches in guest room",
+        "Height from ground to peephole in guest room door",
+        "Height of bathroom basin",
+        "Height of bathroom toilet seat",
+        "Height of controls at highest operable part for bath",
+        "Height of controls at highest operable part for roll-in shower",
+        "Height of deadbolt in guest room (in feet)",
+        "Height of deadbolt in guest room (in Inches)",
+        "Height of light switches in guest rooms (feet)",
+        "Height of light switches in guest rooms (inches)",
+        "Height of non-slip handrails adjacent to bath",
+        "Height of non-slip handrails adjacent to bathroom toilet",
+        "Height of non-slip handrails in shower area",
+        "Height of peephole in guest room (in feet)",
+        "Height of peephole in guest room (in inches)",
+        "Height of thermostat in guest room (in feet)",
+        "Height of thermostat in guest room (in inches)",
+        "Hotel entrance is accessible",
+        "Hotel restaurant is wheelchair accessible",
+        "Impairment aids available",
+        "Length/depth of clear floor space in front of bath",
+        "Length/depth of clear floor space in front of guest bathroom toilet",
+        "Lever handles on guest room doors",
+        "Light switches in guest rooms for wheelchair user\u0027s height",
+        "List available room types for disabled persons- 8 fields",
+        "Locker rooms accessible",
+        "Lower level seating required",
+        "Lowered electrical outlets",
+        "Lowered night guards on guest room doors",
+        "Number of accessible meeting rooms",
+        "Number of accessible rooms with standard tub",
+        "Number of each room type equipped for disabled persons- 8 fields",
+        "Number of roll-in showers available",
+        "Number of rooms with Braille",
+        "Number of rooms with wheelchair accessible showers",
+        "Number of wheelchair accessible rooms",
+        "Other services for persons with disabilities",
+        "Passenger has meet and assist requirement",
+        "Passenger has oxygen equipment",
+        "Pool is wheelchair accessible",
+        "Portable bathtub seats",
+        "Public areas wheelchair accessible",
+        "Public telephones accessible",
+        "Raised toilet seat with grab bars",
+        "Ramp access",
+        "Registration desk is wheelchair accessible",
+        "Restaurant/bar menus available in 14pt print",
+        "Restaurant/bar menus available in Braille",
+        "Restroom facilities accessible",
+        "Roll-in shower area with bathroom seat",
+        "Roll-in shower available",
+        "Route from accessible public entrance to business center is accessible",
+        "Route from accessible public entrance to exercise facility is accessible",
+        "Route from accessible public entrance to meeting rooms is accessible",
+        "Route from accessible public entrance to pool is accessible",
+        "Route from accessible public entrance to registration area is accessible",
+        "Route from accessible public entrance to restaurant is accessible",
+        "Route from accessible public entrance to spa is accessible",
+        "Safety bars in shower",
+        "Sales and service counters accessible",
+        "Service animals allowed on property for people with disabilities",
+        "Service dogs allowed",
+        "Special needs menus",
+        "Staff proficient in sign language",
+        "Staff trained in service to disabled guests",
+        "Steps/staircases have color markings",
+        "Steps/staircases have handrails",
+        "Subtitles/closed captions available on TV",
+        "Tactile/14pt print signage throughout hotel",
+        "Telephone for hearing impaired",
+        "Television amplifier",
+        "Toilet seat in guest rooms for disabled person",
+        "TTY/TTD compatible",
+        "Valet parking accepts and parks vehicles outfitted for wheelchair users",
+        "Van accessible parking in self parking",
+        "Viabrating alarm available",
+        "Vibrating pillows available",
+        "Visual emergency alarm for hearing impaired guest",
+        "Walk-in shower",
+        "What room types have wheel-in showers? (free form stringbox)",
+        "Wheelchair accessible elevators",
+        "Wheelchair lift required",
+        "Wheelchair, passenger has own chair, buses",
+        "Wheelchair, passenger has own chair, trains",
+        "Wheelchair, passenger requires station wheelchair",
+        "Wheelchairs available",
+        "Width/diameter of wheelchair turning space in bedroom",
+        "Which floors have accessible rooms",
+        "Wide corridors",
+        "Wide entrance",
+        "Wide restaurant entrance",
+        "Width/diameter of clear floor space at main hotel entrance",
+        "Width/diameter of clear floor space at main restaurant entrance",
+        "Width/diameter of clear floor space in front of bath",
+        "Width/diameter of clear floor space in front of guest bathroom toilet",
+        "Width/diameter of clear opening space at bathroom door",
+        "Width/diameter of clear opening space at bedroom door",
+        "Width/diameter of elevator clear door opening space",
+        "Width/diameter of main corridors",
+        "Width/diameter of wheelchair turning space in bathroom",
+        "Width/diameter of wheelchair turning space in lobby/reception area",
+        "Fully automatic main entrance door",
+        "Accessible rooms can be guaranteed based on availability",
+        "Wheelchair accessible suites",
+        "Blind/low vision accessible rooms",
+        "Deaf/hard of hearing accessible rooms",
+        "Loud doorbell for hearing impared guests",
+        "Public restrooms wheelchair accessible",
+        "Bed crane/lift",
+        "Height of soap dispenser in shower",
+        "Soap dispensers in restrooms accessible",
+        "Public area restrooms accessible",
+        "Safety bed rails available",
+        "Other_"
+      ]
+    },
+    "ChargeUnit_Enum": {
+      "x-otm-entity": {
+        "EntityType": "EnumerationOpen",
+        "EntityName": "ChargeUnit_Enum"
+      },
+      "description": "Source: Charge Type (CHG) OpenTravel codelist.",
+      "properties": {
+        "value": {
+          "$ref": "#/definitions/ChargeUnit_Enum_Base"
+        },
+        "extension": {
+          "type": "string",
+          "maxLength": 128,
+          "minLength": 1
+        }
+      }
+    },
+    "ChargeUnit_Enum_Base": {
+      "x-otm-entity": {
+        "EntityType": "EnumerationOpen",
+        "EntityName": "ChargeUnit_Enum"
+      },
+      "description": "Source: Charge Type (CHG) OpenTravel codelist.",
+      "type": "string",
+      "enum": [
+        "Per unit",
+        "Per order",
+        "Per tray",
+        "Per dozen",
+        "Per gallon",
+        "Round trip",
+        "Per room",
+        "Per item",
+        "Per rental",
+        "Per person per night",
+        "Per person per stay",
+        "Per room per night",
+        "Per room per stay",
+        "Weekly",
+        "Per occurance",
+        "Half day",
+        "Hourly",
+        "Daily",
+        "Per function",
+        "Per minute",
+        "First use",
+        "Per person",
+        "Unit",
+        "Tray",
+        "Stay",
+        "Room",
+        "Reservation/Booking",
+        "Rental",
+        "OverMinuteCharge",
+        "Order",
+        "OneWay",
+        "OneTimeUse",
+        "MinimumCharge",
+        "MaximumCharge",
+        "Item",
+        "Gallon",
+        "Complimentary",
+        "AdditionsPerStay",
+        "Monthly",
+        "Other_"
+      ]
+    },
+    "GuestReviewsRatingCategory_Enum": {
+      "x-otm-entity": {
+        "EntityType": "EnumerationOpen",
+        "EntityName": "GuestReviewsRatingCategory_Enum"
+      },
+      "description": "A list of guest review categories.",
+      "properties": {
+        "value": {
+          "$ref": "#/definitions/GuestReviewsRatingCategory_Enum_Base"
+        },
+        "extension": {
+          "type": "string",
+          "maxLength": 128,
+          "minLength": 1
+        }
+      }
+    },
+    "GuestReviewsRatingCategory_Enum_Base": {
+      "x-otm-entity": {
+        "EntityType": "EnumerationOpen",
+        "EntityName": "GuestReviewsRatingCategory_Enum"
+      },
+      "description": "A list of guest review categories.",
+      "type": "string",
+      "enum": [
+        "Overall",
+        "Amenities",
+        "Breakfast",
+        "Cleanliness",
+        "Food quality",
+        "Location",
+        "Room",
+        "Room noise level",
+        "Service",
+        "Staff professionalism",
+        "Swimming pool",
+        "Value for money",
+        "Vibe",
+        "WiFi connectivity",
+        "Accessibility",
+        "Activities/recreational facilities",
+        "Dining experience",
+        "Facilities",
+        "Fitness Center",
+        "Health and safety",
+        "Laundry service",
+        "Meeting \u0026 events facilities",
+        "Parking facility",
+        "Property security",
+        "Spa",
+        "Sustainability/eco-friendly practices",
+        "Transportation service",
+        "View from room",
+        "Wedding",
+        "Other_"
+      ]
+    },
+    "UnitConfigurationType_Enum": {
+      "x-otm-entity": {
+        "EntityType": "EnumerationOpen",
+        "EntityName": "UnitConfigurationType_Enum"
+      },
+      "description": "Specifies the rooms contained in a larger unit.",
+      "properties": {
+        "value": {
+          "$ref": "#/definitions/UnitConfigurationType_Enum_Base"
+        },
+        "extension": {
+          "type": "string",
+          "maxLength": 128,
+          "minLength": 1
+        }
+      }
+    },
+    "UnitConfigurationType_Enum_Base": {
+      "x-otm-entity": {
+        "EntityType": "EnumerationOpen",
+        "EntityName": "UnitConfigurationType_Enum"
+      },
+      "description": "Specifies the rooms contained in a larger unit.",
+      "type": "string",
+      "enum": [
+        "Bedroom",
+        "Bathroom",
+        "Family room",
+        "Other_"
+      ]
+    },
+    "DressCode_Enum": {
+      "x-otm-entity": {
+        "EntityType": "EnumerationOpen",
+        "EntityName": "DressCode_Enum"
+      },
+      "description": "Specifies appropriate attire.",
+      "properties": {
+        "value": {
+          "$ref": "#/definitions/DressCode_Enum_Base"
+        },
+        "extension": {
+          "type": "string",
+          "maxLength": 128,
+          "minLength": 1
+        }
+      }
+    },
+    "DressCode_Enum_Base": {
+      "x-otm-entity": {
+        "EntityType": "EnumerationOpen",
+        "EntityName": "DressCode_Enum"
+      },
+      "description": "Specifies appropriate attire.",
+      "type": "string",
+      "enum": [
+        "Business casual",
+        "Casual",
+        "Collared shirts required",
+        "Dress jeans",
+        "Formal",
+        "Jacket",
+        "Jacket and tie required",
+        "No bathing suits",
+        "No open-toed shoes",
+        "No jeans",
+        "No ripped/torn jeans",
+        "No sneakers",
+        "No vests",
+        "Shoes required",
+        "Shirts required",
+        "Slacks required",
+        "Smart casual",
+        "Resort casual",
+        "Other_"
+      ]
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/definitions/DisabilityFeature_Enum"
+    },
+    {
+      "$ref": "#/definitions/DisabilityFeature_Enum_Base"
+    },
+    {
+      "$ref": "#/definitions/ChargeUnit_Enum"
+    },
+    {
+      "$ref": "#/definitions/ChargeUnit_Enum_Base"
+    },
+    {
+      "$ref": "#/definitions/GuestReviewsRatingCategory_Enum"
+    },
+    {
+      "$ref": "#/definitions/GuestReviewsRatingCategory_Enum_Base"
+    },
+    {
+      "$ref": "#/definitions/UnitConfigurationType_Enum"
+    },
+    {
+      "$ref": "#/definitions/UnitConfigurationType_Enum_Base"
+    },
+    {
+      "$ref": "#/definitions/DressCode_Enum"
+    },
+    {
+      "$ref": "#/definitions/DressCode_Enum_Base"
+    }
+  ]
+}

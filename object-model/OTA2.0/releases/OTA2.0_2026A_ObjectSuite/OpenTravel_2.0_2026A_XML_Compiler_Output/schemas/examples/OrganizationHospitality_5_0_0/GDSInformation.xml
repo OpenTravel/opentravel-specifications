@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?><orghs-0500:GDS_Information xmlns:orghs-0500="http://www.opentravel.org/OTM/organization/hospitality/v5" masterChainCode="Example String Value" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.opentravel.org/OTM/organization/hospitality/v5 ../../OrganizationHospitality_5_0_0.xsd">
+    <orghs-0500:GDS_Codes>
+        <orghs-0500:GDS_Code chainCode="Example String Value" gDS_Name="Example String Value" gDS_PropertyCode="Example String Value"/>
+    </orghs-0500:GDS_Codes>
+    <orghs-0500:GDS_Status code="Example String Value" name="Example String Value">
+        <orghs-0500:HotelStatus>Closed</orghs-0500:HotelStatus>
+    </orghs-0500:GDS_Status>
+</orghs-0500:GDS_Information>

@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="UTF-8"?><prod-0600:Meal xmlns:prod-0600="http://www.opentravel.org/OTM/product/v6" mealCode="B" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.opentravel.org/OTM/product/v6 ../../Product_6_0_0.xsd">
+    <prod-0600:ClassOfService code="Example String Value" count="1234" name="Example String Value"/>
+</prod-0600:Meal>

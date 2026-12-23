@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="UTF-8"?><ota2-0600:TextCategory xmlns:ota2-0600="http://www.opentravel.org/OTM/Common/v6" caption="Example String Value" category="2" removalInd="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.opentravel.org/OTM/Common/v6 ../../Common_6_0_0.xsd">
+    <ota2-0600:Text language="en" textFormat="Sample Formatted text">Formatted text example.</ota2-0600:Text>
+</ota2-0600:TextCategory>

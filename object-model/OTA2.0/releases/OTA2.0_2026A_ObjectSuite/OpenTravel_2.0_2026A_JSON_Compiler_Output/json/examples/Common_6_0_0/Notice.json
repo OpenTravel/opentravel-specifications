@@ -1,0 +1,37 @@
+{
+  "NoticeSummary" : {
+    "objID" : "notice_1",
+    "created" : "2011-01-24",
+    "Identifier" : {
+      "value" : "guid12345",
+      "url" : "http://www.w3.org/2001/XMLSchema",
+      "system" : "sysABC3344",
+      "organization" : "Acme"
+    },
+    "NoticeRef" : "notice_1",
+    "Message" : [ {
+      "value" : "Some fee text.",
+      "language" : "en"
+    } ],
+    "EffectiveDates" : {
+      "value" : null,
+      "effective" : "2011-07-04",
+      "expire" : "2011-12-05",
+      "expireDateExclusiveInd" : true
+    },
+    "Type" : {
+      "value" : "Alert"
+    },
+    "RelatedURL" : {
+      "value" : "http://www.OpenTravel.org/ns/OTA2/Common_v01_00",
+      "type" : "Example String Value",
+      "defaultInd" : true
+    },
+    "RelatedResource" : {
+      "value" : "guid12345",
+      "url" : "http://www.w3.org/2001/XMLSchema",
+      "system" : "sysABC3344",
+      "organization" : "Acme"
+    }
+  }
+}

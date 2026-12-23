@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?><prod-0600:LocationPointChoiceAddress xmlns:prod-0600="http://www.opentravel.org/OTM/product/v6" name="Example String Value" xmlns:ota2-0600="http://www.opentravel.org/OTM/Common/v6" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.opentravel.org/OTM/product/v6 ../../Product_6_0_0.xsd">
+    <ota2-0600:Location>
+        <ota2-0600:Address role="Home">
+            <ota2-0600:AddressLine>111 Travers St, Dun Laoghaire Co. Dublin Ireland</ota2-0600:AddressLine>
+            <ota2-0600:BldgRoom buldingInd="true">Bldg H</ota2-0600:BldgRoom>
+            <ota2-0600:Number pO_Box="98567499" ruralRouteNmbr="88" streetDirection="NNW" streetNmbrSuffix="B">563</ota2-0600:Number>
+            <ota2-0600:Street>Travers Street</ota2-0600:Street>
+            <ota2-0600:City>Dublin</ota2-0600:City>
+            <ota2-0600:County>Fairfax</ota2-0600:County>
+            <ota2-0600:StateProv name="Texas">TX</ota2-0600:StateProv>
+            <ota2-0600:Country name="Ireland">IR</ota2-0600:Country>
+            <ota2-0600:PostalCode>32165-9999</ota2-0600:PostalCode>
+        </ota2-0600:Address>
+        <ota2-0600:Position altitude="Example String Value" altitudeUnitOfMeasure_Enum="Miles" formatURL="http://www.OpenTravel.org/ns/OTA2/Common_v01_00" latitude="Example String Value" longitude="Example String Value" mapURL="http://www.w3.org/2001/XMLSchema"/>
+    </ota2-0600:Location>
+    <prod-0600:Identifier organization="Acme" system="sysABC3344" url="http://www.w3.org/2001/XMLSchema">guid12345</prod-0600:Identifier>
+    <prod-0600:Notes language="en" textFormat="Sample Formatted text">Formatted text example.</prod-0600:Notes>
+</prod-0600:LocationPointChoiceAddress>

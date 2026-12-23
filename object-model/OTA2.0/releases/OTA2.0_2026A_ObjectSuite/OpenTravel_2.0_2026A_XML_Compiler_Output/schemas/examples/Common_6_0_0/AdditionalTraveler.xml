@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?><ota2-0600:AdditionalTraveler xmlns:ota2-0600="http://www.opentravel.org/OTM/Common/v6" relationship="Example String Value" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.opentravel.org/OTM/Common/v6 ../../Common_6_0_0.xsd">
+    <ota2-0600:TravelerIdentifier objID="traveler_1">
+        <ota2-0600:Identifier organization="Acme" system="sysABC3344" url="http://www.w3.org/2001/XMLSchema">guid12345</ota2-0600:Identifier>
+        <ota2-0600:OtherID organization="Acme" system="sysABC3344" url="http://www.OpenTravel.org/ns/OTA2/Common_v01_00">guid12345</ota2-0600:OtherID>
+        <ota2-0600:PersonRef>a111</ota2-0600:PersonRef>
+        <ota2-0600:TravelerRef>traveler_1</ota2-0600:TravelerRef>
+    </ota2-0600:TravelerIdentifier>
+    <ota2-0600:Privacy optInDate="2011-01-24T09:45:00-06:00" optInStatus="OptedIn" optOutDate="2011-07-04T14:15:00+06:00" shareMarketInd="Yes" shareSyncInd="No"/>
+</ota2-0600:AdditionalTraveler>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?><orghs-0500:HotelDescriptiveRequestInfo xmlns:orghs-0500="http://www.opentravel.org/OTM/organization/hospitality/v5" languageRequested="???" xmlns:ota2-0501="http://www.opentravel.org/OTM/Common/v5_1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.opentravel.org/OTM/organization/hospitality/v5 ../../OrganizationHospitality_5_0_0.xsd">
+    <ota2-0501:BasicHotelPropertyInfo brandCode="FS" chainCode="MC" cityCode="WAS" code="WASJW" name="JW Marriott Washington DC"/>
+    <orghs-0500:HotelRequestInfo hotelStatus="Example String Value" sendDataInd="true">
+        <orghs-0500:HotelStatusCode>Closed</orghs-0500:HotelStatusCode>
+    </orghs-0500:HotelRequestInfo>
+    <orghs-0500:FacilityRequestInfo sendGuestRoomsInd="true" sendMeetingRoomsInd="true" sendRestaurantsInd="true"/>
+    <orghs-0500:PolicyRequestInfo sendPoliciesInd="true"/>
+    <orghs-0500:AreaRequestInfo sendAttractionsInd="true" sendRecreationsInd="true" sendRefPointsInd="true"/>
+    <orghs-0500:AffiliationRequestInfo sendAwardsInd="true" sendBrandInd="true" sendDistribSystemsInd="true" sendLoyalProgramsInd="true"/>
+</orghs-0500:HotelDescriptiveRequestInfo>

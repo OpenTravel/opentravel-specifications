@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="UTF-8"?><ota2-0500:RoomOccupancy xmlns:ota2-0500="http://www.opentravel.org/OTM/Common/v5" maxOccupancy="4" minOccupancy="1" standardOccupancy="1234" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.opentravel.org/OTM/Common/v5 ../../Common_5_0_0.xsd">
+    <ota2-0500:AgeQualifying>Junior</ota2-0500:AgeQualifying>
+</ota2-0500:RoomOccupancy>

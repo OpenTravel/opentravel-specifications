@@ -1,0 +1,16 @@
+{
+  "FeeSchedule" : {
+    "quantity" : 1234,
+    "minNumberOfDays" : 2345,
+    "maxNumberOfDays" : 3456,
+    "refundableInd" : true,
+    "ChargeUnit" : {
+      "value" : "Per unit"
+    },
+    "CurrencyAmount" : {
+      "value" : 80000,
+      "currencyCode" : "USD",
+      "minorUnit" : 2
+    }
+  }
+}

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?><ota2-0600:FeeSchedule xmlns:ota2-0600="http://www.opentravel.org/OTM/Common/v6" maxNumberOfDays="3456" minNumberOfDays="2345" quantity="1234" refundableInd="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.opentravel.org/OTM/Common/v6 ../../Common_6_0_0.xsd">
+    <ota2-0600:ChargeUnit>Per unit</ota2-0600:ChargeUnit>
+    <ota2-0600:CurrencyAmount currencyCode="USD" minorUnit="2">80000</ota2-0600:CurrencyAmount>
+</ota2-0600:FeeSchedule>
